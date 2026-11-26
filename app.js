@@ -60,7 +60,7 @@ function contactList(hello) {
   return [
     ['wa', 'WhatsApp', waLink(hello)],
     ['call', t('call'), waDigits ? `tel:+${waDigits}` : ''],
-    ['mail', ar ? 'إيميل' : 'Email', C.email ? `mailto:${C.email}` : ''],
+    ['mail', ar ? 'إيميل' : 'Email', C.email ? gmail(C.email) : ''],
     ['ig', 'Instagram', C.instagram], ['tt', 'TikTok', C.tiktok], ['yt', 'YouTube', C.youtube],
     ['in', 'LinkedIn', C.linkedin], ['be', 'Behance', C.behance], ['x', 'X', C.x],
     ['cal', ar ? 'احجز مكالمة' : 'Book a call', C.calendly]
@@ -238,7 +238,9 @@ function message(bold) {
   const dz = window.MO_DISCOUNT; if (dz) groups.push(`${lab(S.discLabel || 'Discount')} ${(S.discLine || '{pct}% {code}').replace('{pct}', dz.pct).replace('{code}', dz.code)}`);
   return [S.msg.hello, ...groups, S.msg.thanks].join('\n\n');
 }
-function mailLink() { const S = FS(); return C.email ? `mailto:${C.email}?subject=${encodeURIComponent(S.mailSubject.replace('{name}', formState.name || ''))}&body=${encodeURIComponent(message(false))}` : ''; }
+/* Gmail compose in the browser, with the address, subject and brief already filled in */
+function gmail(to, subject, body) { let u = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}`; if (subject) u += `&su=${encodeURIComponent(subject)}`; if (body) u += `&body=${encodeURIComponent(body)}`; return u; }
+function mailLink() { const S = FS(); return C.email ? gmail(C.email, S.mailSubject.replace('{name}', formState.name || ''), message(false)) : ''; }
 function togglePreview() {
   readStep(); const p = $('#preview'), S = FS();
   p.hidden = !p.hidden; p.textContent = message(false);
@@ -246,9 +248,9 @@ function togglePreview() {
 }
 function submit(via) {
   readStep(); if (!validate()) return;
-  if (via === 'mail' && C.email) location.href = mailLink();
+  if (via === 'mail' && C.email) window.open(mailLink(), '_blank', 'noopener');
   else if (waDigits) { if (window.moTrack) window.moTrack('brief_sent_whatsapp'); window.open(waLink(message(true)), '_blank', 'noopener'); }
-  else if (C.email) location.href = mailLink();
+  else if (C.email) window.open(mailLink(), '_blank', 'noopener');
   step = steps().length; renderStep(); toForm();
 }
 function copyText(text, btn) {
@@ -263,7 +265,7 @@ function renderDone() {
   $('#skip').hidden = true; $('#next').hidden = true;
   $('#back').style.visibility = 'visible'; $('#back').textContent = S.edit;
   const body = wa ? S.doneWa.replace('{wa}', `<span dir="ltr">+${waDigits}</span>`) : mail ? S.doneMail : S.doneNone;
-  $('#steps').innerHTML = `<div class="done"><p class="q" id="q" tabindex="-1">${S.doneH}</p><p class="help">${body}</p><p class="help">${S.doneNext}</p><div class="send">${wa ? `<a class="btn" href="${wa}" target="_blank" rel="noopener">${S.again}</a>` : ''}<button class="btn${wa ? ' btn-ghost' : ''}" type="button" id="copyBrief">${S.copy}</button>${mail ? `<a class="btn btn-ghost" href="${mail}">${wa ? S.mailInstead : S.submitMail}</a>` : ''}</div><pre class="msg">${esc(message(false))}</pre></div>`;
+  $('#steps').innerHTML = `<div class="done"><p class="q" id="q" tabindex="-1">${S.doneH}</p><p class="help">${body}</p><p class="help">${S.doneNext}</p><div class="send">${wa ? `<a class="btn" href="${wa}" target="_blank" rel="noopener">${S.again}</a>` : ''}<button class="btn${wa ? ' btn-ghost' : ''}" type="button" id="copyBrief">${S.copy}</button>${mail ? `<a class="btn btn-ghost" href="${esc(mail)}" target="_blank" rel="noopener">${wa ? S.mailInstead : S.submitMail}</a>` : ''}</div><pre class="msg">${esc(message(false))}</pre></div>`;
   $('#copyBrief').onclick = e => copyText(message(!!wa), e.currentTarget);
   if (C.instagram && !$('#igBrief')) {
     const send = $('#steps .send');

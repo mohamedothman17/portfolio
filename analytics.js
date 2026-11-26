@@ -23,7 +23,7 @@ document.addEventListener('click', e => {
   const sec = a.closest('section'), from = sec ? (sec.id || sec.className.split(' ')[0]) : 'nav';
   if (a.matches('a[href="#brief"]')) moTrack('cta_brief', { from });
   else if (a.matches('a[href*="wa.me"]')) moTrack(a.closest('#form') ? 'brief_sent_whatsapp' : 'contact_whatsapp', { from });
-  else if (a.matches('a[href^="mailto:"]')) moTrack('contact_email', { from });
+  else if (a.matches('a[href^="mailto:"], a[href*="mail.google.com"]')) moTrack('contact_email', { from });
   else if (a.matches('#mailInstead')) moTrack('brief_sent_email');
   else if (a.matches('#next')) moTrack('brief_next', { step: ($('#stepCount') || {}).textContent || '' });
   else if (a.matches('#moreWork')) moTrack('work_more');

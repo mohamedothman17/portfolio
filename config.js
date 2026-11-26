@@ -12,7 +12,7 @@ window.CONFIG = {
 
   whatsapp: "201027886089",     // رقمك دولي من غير + ولا مسافات ومن غير الصفر اللي بعد 20، مثال: 201012345678
                                 // الرقم التاني الاحتياطي: 201003785865 (حطه هنا مكان الأول لو عايز تغير)
-  email: "mohamedothman0174@gmail.com",
+  email: "mohamedothmanai.edit@gmail.com",
   instagram: "https://www.instagram.com/othman00o/",
   tiktok: "",       // https://www.tiktok.com/@yourname
   youtube: "",      // https://youtube.com/@yourname
