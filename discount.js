@@ -1,50 +1,67 @@
-/* The prize machine: one spin, a real random discount for a hesitant visitor.
-   The discount only stays when the visitor starts the brief (enters data) or sends it.
-   Odds, the valid days and the triggers live in content.js (CONTENT.discount). */
+/* The gift card: one random extra for a hesitant visitor's first project.
+   It is intermittent reinforcement without a discount: the visitor does not know
+   which extra the card holds until it opens. The gift only stays when the visitor
+   starts the brief (enters data) or sends it.
+   Gifts, odds, valid days and triggers live in content.js (CONTENT.discount). */
 (() => {
 const X = window.CONTENT || {}, D = X.discount;
 if (!D || !D.on) return;
 const $ = s => document.querySelector(s);
 const lang = () => document.documentElement.lang === 'ar' ? 'ar' : 'en';
-const T = (k, p) => (D.t[lang()][k] || '').replace('{pct}', p ? p.pct : '').replace('{code}', p ? p.code : '');
 const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 const ss = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} } };
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const gifts = D.gifts || [];
+const track = (n, x) => { try { if (window.moTrack) window.moTrack(n, x); } catch (e) {} };
+
+/* what the card holds, in the current language (older saved prizes were discounts) */
+function label(p) {
+  if (!p) return '';
+  if (p.g != null && gifts[p.g]) return gifts[p.g][lang() === 'ar' ? 1 : 0];
+  if (p.pct != null) return lang() === 'ar' ? `خصم ${p.pct}%` : `${p.pct}% off`;
+  return '';
+}
+const T = (k, p) => (D.t[lang()][k] || '').replace('{pct}', p ? label(p) : '').replace('{code}', p ? p.code : '');
 
 let prize = null;
 try { const p = JSON.parse(ls.get('mo_prize') || 'null'); if (p && p.locked && p.until > Date.now()) prize = p; } catch (e) {}
 if (!prize) { try { prize = JSON.parse(ss.get('mo_prize') || 'null'); } catch (e) {} }
-const publish = () => { window.MO_DISCOUNT = prize; document.dispatchEvent(new CustomEvent('mo:discount')); };
+const publish = () => { window.MO_DISCOUNT = prize ? { pct: label(prize), code: prize.code } : null; document.dispatchEvent(new CustomEvent('mo:discount')); };
 publish();
 
-function pick() { const total = D.odds.reduce((s, o) => s + o[1], 0); let r = Math.random() * total; for (const [v, w] of D.odds) { if ((r -= w) < 0) return v; } return D.odds[0][0]; }
+function pick() { const total = gifts.reduce((s, g) => s + g[2], 0); let r = Math.random() * total; for (let i = 0; i < gifts.length; i++) { if ((r -= gifts[i][2]) < 0) return i; } return 0; }
 function makeCode() { const a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let c = ''; for (let i = 0; i < 4; i++) c += a[Math.floor(Math.random() * a.length)]; return 'MO-' + c; }
 
 /* ---------- markup ---------- */
 document.body.insertAdjacentHTML('beforeend', `
-<div class="prize" id="prize" role="dialog" aria-modal="true" aria-labelledby="prizeH" hidden>
-  <div class="prize-box">
-    <button class="prize-x" type="button" id="prizeX">×</button>
-    <p class="prize-tag" id="prizeTag"></p>
-    <h3 id="prizeH"></h3>
-    <p class="prize-sub" id="prizeSub"></p>
-    <div class="reels" aria-hidden="true"><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div></div>
-    <button class="btn prize-spin" type="button" id="prizeSpin"></button>
-    <div class="prize-result" id="prizeResult" hidden>
-      <p class="prize-win" id="prizeWin" aria-live="polite"></p>
-      <p class="prize-terms" id="prizeTerms"></p>
-      <div class="btn-row"><a class="btn" href="#brief" id="prizeLock"></a><button class="btn btn-ghost" type="button" id="prizeLater"></button></div>
+<div class="gift" id="gift" role="dialog" aria-modal="true" aria-labelledby="giftH" hidden>
+  <div class="gift-box">
+    <button class="gift-x" type="button" id="giftX">×</button>
+    <p class="gift-tag" id="giftTag"></p>
+    <h3 id="giftH"></h3>
+    <p class="gift-sub" id="giftSub"></p>
+    <div class="gift-card" aria-hidden="true"><div class="gift-inner">
+      <div class="gift-face gift-front"><span class="gift-seal">MO</span></div>
+      <div class="gift-face gift-back"><p class="gift-win" id="giftWin"></p></div>
+    </div></div>
+    <p class="sr" id="giftLive" aria-live="polite"></p>
+    <button class="btn" type="button" id="giftOpen"></button>
+    <div class="gift-result" id="giftResult" hidden>
+      <p class="gift-terms" id="giftTerms"></p>
+      <div class="btn-row"><a class="btn" href="#brief" id="giftLock"></a><button class="btn btn-ghost" type="button" id="giftLater"></button></div>
     </div>
   </div>
 </div>
-<button class="prize-chip" id="prizeChip" type="button" hidden></button>`);
+<button class="gift-chip" id="giftChip" type="button" hidden></button>`);
 
-const box = $('#prize'), chip = $('#prizeChip');
+const box = $('#gift'), chip = $('#giftChip');
+let opening = false;
 function texts() {
-  $('#prizeTag').textContent = T('tag'); $('#prizeH').textContent = T('title'); $('#prizeSub').textContent = T('sub');
-  $('#prizeSpin').textContent = T('spin'); $('#prizeX').setAttribute('aria-label', T('close'));
-  $('#prizeLock').textContent = T('lock'); $('#prizeLater').textContent = T('later'); $('#prizeTerms').textContent = T('terms');
-  if (prize) $('#prizeWin').textContent = T('win', prize);
+  $('#giftTag').textContent = T('tag'); $('#giftH').textContent = T('title'); $('#giftSub').textContent = T('sub');
+  if (!opening) $('#giftOpen').textContent = T('spin');
+  $('#giftX').setAttribute('aria-label', T('close'));
+  $('#giftLock').textContent = T('lock'); $('#giftLater').textContent = T('later'); $('#giftTerms').textContent = T('terms');
+  if (prize) $('#giftWin').textContent = label(prize);
   renderChip();
 }
 function renderChip() {
@@ -53,69 +70,54 @@ function renderChip() {
   chip.textContent = prize.locked ? T('chipLocked', prize) : T('chipWait', prize);
 }
 
-/* ---------- the reels ---------- */
-const SYM = ['★', '▶', '◆', '♥', '5', '10', '15', '20', '%', '$'];
-function fillReel(strip, final, n) {
-  const items = []; for (let i = 0; i < n - 1; i++) items.push(SYM[Math.floor(Math.random() * SYM.length)]);
-  items.push(final); strip.innerHTML = items.map(s => `<span>${s}</span>`).join('');
-}
-function spin() {
-  const btn = $('#prizeSpin'); btn.disabled = true; btn.textContent = T('spinning');
-  const pct = pick(); prize = { pct, code: makeCode(), locked: false, until: Date.now() + D.validDays * 864e5 };
-  const finals = ['★', String(pct), '%'];
-  const strips = [...box.querySelectorAll('.strip')];
-  let done = 0, landed = false;
-  const finish = () => { if (landed) return; landed = true; strips.forEach((st, j) => { const hh = st.firstElementChild.getBoundingClientRect().height || 64; st.getAnimations && st.getAnimations().forEach(a => a.cancel()); st.style.transform = `translateY(${-(st.children.length - 1) * hh}px)`; }); land(); };
-  setTimeout(finish, 2400);
-  strips.forEach((s, i) => {
-    const n = 14 + i * 6; fillReel(s, finals[i], n);
-    const h = s.firstElementChild.getBoundingClientRect().height || 64;
-    const end = () => { if (++done === strips.length) finish(); };
-    if (reduced || !s.animate) { s.style.transform = `translateY(${-(n - 1) * h}px)`; end(); return; }
-    s.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${-(n - 1) * h}px)` }],
-      { duration: 900 + i * 450, easing: `steps(${n - 1}, end)`, fill: 'forwards' }).onfinish = end;
-  });
+/* ---------- opening the card: a short wait, then the turn ---------- */
+function reveal() {
+  if (opening) return; opening = true;
+  const btn = $('#giftOpen'); btn.disabled = true; btn.textContent = T('spinning');
+  prize = { g: pick(), code: makeCode(), locked: false, until: Date.now() + D.validDays * 864e5 };
+  $('#giftWin').textContent = label(prize); track('gift_opened', { g: prize.g });
+  setTimeout(() => box.classList.add('open'), reduced ? 0 : 450);
+  setTimeout(land, reduced ? 0 : 1350);
 }
 function land() {
   ss.set('mo_prize', JSON.stringify(prize)); publish();
-  $('#prizeSpin').hidden = true; $('#prizeResult').hidden = false; texts();
-  box.classList.add('won'); $('#prizeLock').focus();
+  $('#giftOpen').hidden = true; $('#giftResult').hidden = false; texts();
+  $('#giftLive').textContent = label(prize); $('#giftLock').focus();
 }
 
-/* ---------- open, close, lock ---------- */
+/* ---------- open, close, keep ---------- */
 let lastFocus = null;
 function open() {
   if (!box.hidden) return;
-  ls.set('mo_spin_shown', '1'); texts(); lastFocus = document.activeElement;
-  box.hidden = false; requestAnimationFrame(() => box.classList.add('on')); $('#prizeSpin').focus();
+  ls.set('mo_spin_shown', '1'); track('gift_shown'); texts(); lastFocus = document.activeElement;
+  box.hidden = false; requestAnimationFrame(() => box.classList.add('on')); $('#giftOpen').focus();
 }
 function close() { box.classList.remove('on'); box.hidden = true; renderChip(); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
 function lock() {
   if (!prize || prize.locked) return;
   prize.locked = true; prize.until = Date.now() + D.validDays * 864e5;
-  ls.set('mo_prize', JSON.stringify(prize)); ss.set('mo_prize', JSON.stringify(prize)); publish(); renderChip();
+  ls.set('mo_prize', JSON.stringify(prize)); ss.set('mo_prize', JSON.stringify(prize)); publish(); renderChip(); track('gift_kept', { g: prize.g });
 }
-$('#prizeSpin').onclick = spin;
-$('#prizeX').onclick = close; $('#prizeLater').onclick = close;
-$('#prizeLock').addEventListener('click', () => close());
+$('#giftOpen').onclick = reveal;
+$('#giftX').onclick = close; $('#giftLater').onclick = close;
+$('#giftLock').addEventListener('click', () => close());
 box.addEventListener('click', e => { if (e.target === box) close(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) close(); });
 chip.onclick = () => { const b = $('#brief'); if (b) b.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); };
-/* entering data in the brief, or sending it, keeps the discount */
+/* entering data in the brief, or sending it, keeps the gift */
 const form = $('#form');
 if (form) { form.addEventListener('input', lock); form.addEventListener('change', lock); }
-document.addEventListener('click', e => { if (e.target.closest('#next, #mailInstead, #prizeLock')) { if (e.target.closest('#prizeLock')) return; lock(); } });
-new MutationObserver(texts).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+document.addEventListener('click', e => { if (e.target.closest('#next, #mailInstead')) lock(); });
+new MutationObserver(() => { texts(); publish(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 texts();
 
 /* ---------- when a visitor hesitates ---------- */
 const seen = () => ls.get('mo_spin_shown') === '1' || !!prize;
-const t0 = Date.now(); let engaged = false, fired = false;
+const t0 = Date.now(); let engaged = false, fired = false, lastInput = Date.now();
 if (form) form.addEventListener('input', () => { engaged = true; lastInput = Date.now(); });
-let lastInput = Date.now();
 function hesitant() { if (fired || seen() || Date.now() - t0 < D.minMs) return; fired = true; open(); }
 document.addEventListener('mouseout', e => { if (!e.relatedTarget && e.clientY < 8 && !engaged) hesitant(); });
-const pk = $('#packages');
+const pk = $('#packages') || $('#guarantee');
 if (pk) {
   let dwell = 0, timer = null;
   new IntersectionObserver(es => es.forEach(en => {

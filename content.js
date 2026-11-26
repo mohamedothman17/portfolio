@@ -1,9 +1,12 @@
 /* All website copy lives here (English + Arabic). Edit text freely; keep the quotes. */
 const D = id => `https://drive.google.com/file/d/${id}/view`;
 window.CONTENT = {
-filters: ['all', 'brand', 'ai', 'anim', 'cars', 'football', 'vlog'],
+filters: ['all', 'brand', 'ai', 'anim', 'cars', 'football', 'vlog', 'long'],
 shown: 10,
-discount: {"on": true, "odds": [[5, 35], [10, 35], [15, 22], [20, 8]], "validDays": 7, "minMs": 20000, "priceDwellMs": 12000, "formIdleMs": 30000, "lateMs": 90000, "t": {"en": {"tag": "Bonus round", "title": "Still deciding? Try your luck.", "sub": "One spin, one real discount on your first project.", "spin": "Spin", "spinning": "Spinning…", "win": "{pct}% off your first project", "terms": "It is real and it is yours. It stays once you start your brief, for 7 days. First project only, one spin per visitor.", "lock": "Keep it: start my brief", "later": "Maybe later", "close": "Close", "chipWait": "{pct}% off is waiting. Start your brief to keep it.", "chipLocked": "{pct}% off kept · code {code}"}, "ar": {"tag": "جولة الحظ", "title": "للحين محتار؟ جرّب حظك.", "sub": "لفّة وحدة، وخصم حقيقي على أول مشروع.", "spin": "لفّ", "spinning": "جاري اللف…", "win": "خصم {pct}% على أول مشروع", "terms": "الخصم حقيقي ولك. يثبت أول ما تبدأ تعبي البريف، ويبقى 7 أيام. لأول مشروع فقط، ولفّة وحدة لكل زائر.", "lock": "ثبّته: ابدأ البريف", "later": "بعدين", "close": "إغلاق", "chipWait": "خصم {pct}% بانتظارك. ابدأ البريف عشان تثبّته.", "chipLocked": "خصم {pct}% مثبت · الكود {code}"}}},
+discount: {"on": true, "mode": "gift", "gifts": [["a second hook version to test", "نسخة هوك ثانية للاختبار", 35], ["a custom thumbnail", "صورة مصغرة مخصصة", 30], ["a third round of changes", "جولة تعديل ثالثة", 20], ["a version cut for a second platform", "نسخة بمقاس منصة ثانية", 10], ["your first cut in 12 hours", "أول نسخة خلال 12 ساعة", 5]], "validDays": 7, "minMs": 20000, "priceDwellMs": 12000, "formIdleMs": 30000, "lateMs": 90000, "t": {"en": {"tag": "For your first project", "title": "A gift, chosen at random.", "sub": "Every first project comes with one extra. Open the card to see yours.", "spin": "Open the card", "spinning": "Opening", "win": "{pct}", "terms": "It is yours once you start your brief, for 7 days. First project only, one card per visitor.", "lock": "Keep it: start my brief", "later": "Maybe later", "close": "Close", "chipWait": "Your gift: {pct}. Start your brief to keep it.", "chipLocked": "Gift kept: {pct} · code {code}"}, "ar": {"tag": "لأول مشروع معي", "title": "هدية، تنختار عشوائيًا.", "sub": "كل أول مشروع يجي معه شي إضافي. افتح الكرت وشوف هديتك.", "spin": "افتح الكرت", "spinning": "جاري الفتح", "win": "{pct}", "terms": "الهدية لك أول ما تبدأ تعبي البريف، وتبقى 7 أيام. لأول مشروع فقط، وكرت واحد لكل زائر.", "lock": "ثبّتها: ابدأ البريف", "later": "بعدين", "close": "إغلاق", "chipWait": "هديتك: {pct}. ابدأ البريف عشان تثبّتها.", "chipLocked": "الهدية مثبتة: {pct} · الكود {code}"}}},
+cases: {"en": [{"id": "fahmawy", "tag": "Fahmawy · football challenge Shorts", "big": "18.6M", "bigL": "views on YouTube", "stats": [["80+", "challenge Shorts edited"], ["2,335,635", "views on the biggest one"], ["4", "Shorts past one million"]], "did": "Lineups, player auctions, best and worst rankings and giveaway challenges, with the payoff saved for the final seconds.", "u": "https://www.youtube.com/@Fa7mawii_/shorts"}, {"id": "ibrahim", "tag": "Ibrahim · football story Shorts", "big": "6.9M", "bigL": "views on YouTube since April 2026", "stats": [["183", "Shorts since April 2026"], ["429,771", "views on the biggest one"], ["247,881", "views on the second"]], "did": "Arabic football stories with player cut outs, kinetic captions and animated scoreboards built in After Effects.", "u": "https://www.youtube.com/@Brhumfb/shorts"}], "ar": [{"id": "fahmawy", "tag": "فهماوي · شورتس تحديات كورة", "big": "18.6 مليون", "bigL": "مشاهدة على يوتيوب", "stats": [["+80", "شورت تحديات منتجتها"], ["2,335,635", "مشاهدة على أكبر واحد"], ["4", "شورتس عدّت المليون"]], "did": "تشكيلات ومزادات لاعبين وترتيب الأفضل والأسوأ وتحديات بجوائز، مع ترك النتيجة لآخر ثواني.", "u": "https://www.youtube.com/@Fa7mawii_/shorts"}, {"id": "ibrahim", "tag": "إبراهيم · شورتس قصص كورة", "big": "6.9 مليون", "bigL": "مشاهدة على يوتيوب من أبريل 2026", "stats": [["183", "شورت من أبريل 2026"], ["429,771", "مشاهدة على أكبر واحد"], ["247,881", "مشاهدة على الثاني"]], "did": "قصص كورة بالعربي بقص صور اللاعبين وكابشن متحرك ولوحات نقاط متحركة على After Effects.", "u": "https://www.youtube.com/@Brhumfb/shorts"}]},
+bts: [{"k": "noonad", "en": ["noon Food · comedy ad", "Phone footage from the shoot, then the ad: the timing, the sound and each joke placed where it lands."], "ar": ["noon Food · إعلان كوميدي", "لقطات الجوال من التصوير، وبعدها الإعلان: التوقيت والصوت وكل نكتة في مكانها."]}, {"k": "eyewa", "en": ["Eyewa · in store ad", "Horizontal 4K shot in the store, turned into a vertical ad with a hook, text and pace."], "ar": ["Eyewa · إعلان من المحل", "لقطات 4K عرضية من المحل، صارت إعلان طولي بهوك وكتابة وإيقاع."]}, {"k": "deepal", "en": ["Deepal G318 · car ad", "Raw shots of the car in the showroom, cut into the ad with sound design and colour."], "ar": ["Deepal G318 · إعلان سيارة", "لقطات خام للسيارة في المعرض، صارت إعلان بمؤثرات صوت وألوان."]}, {"k": "deliveroo", "en": ["Deliveroo · World Cup prediction", "A long take of the creator talking, cut down into an illustrated ad."], "ar": ["Deliveroo · توقعات كأس العالم", "لقطة طويلة لصانع المحتوى وهو يتكلم، صارت إعلان مرسوم."]}],
+xt: {"en": {"did": "What I did", "see": "See the channel", "kicker": "Behind the edit", "unlocked": "unlocked", "watch": "Watch it", "raw": "Raw footage, as shot", "final": "Final edit", "bar0": "Behind the edit: the raw footage unlocks while you watch the work.", "barN": "Behind the edit · {n} of {t} unlocked.", "more": "Keep watching to unlock the rest.", "all": "All unlocked.", "locked": "Locked", "close": "Close"}, "ar": {"did": "اللي سويته", "see": "شوف القناة", "kicker": "ورا المونتاج", "unlocked": "انفتح لك", "watch": "شوفه", "raw": "اللقطات الخام مثل ما تصورت", "final": "النسخة النهائية", "bar0": "ورا المونتاج: اللقطات الخام تنفتح وانت تتفرج على الشغل.", "barN": "ورا المونتاج · انفتح {n} من {t}.", "more": "كمل تفرج عشان تفتح الباقي.", "all": "انفتحت كلها.", "locked": "مقفول", "close": "إغلاق"}},
 proof: {"en": [{"img": "proof1.jpg", "q": "First, tell him thank you, he did a great job. Let him edit at his own pace so the work comes out even better.", "who": "Mahmoud Fahmawy, brand ads, UAE"}, {"img": "proof2.jpg", "q": "Asked how likely he is to recommend me, from 1 to 10: “Honestly, 10.”", "who": "Mahmoud Fahmawy, brand ads, UAE"}, {"img": "proof3.jpg", "q": "Honestly, I am the one who is happy working with you. God willing, we keep going together. 10/10.", "who": "Ibrahim, football creator, UAE"}], "ar": [{"img": "proof1.jpg", "q": "«أول شي احكيلو شكراً إلك وما قصرت… خلي يمنتج على راحتو عشان يطلع أحلى شغل»", "who": "محمود فهماوي، إعلانات براندات، الإمارات"}, {"img": "proof2.jpg", "q": "سألته من 1 لـ 10 قد إيه يرشحني لحد ثاني، ورد: «والله 10»", "who": "محمود فهماوي، إعلانات براندات، الإمارات"}, {"img": "proof3.jpg", "q": "«والله أنا اللي يسعدني صراحة بكل أمانة، إن شاء الله مكملين مع بعض» وتقييمه 10/10", "who": "إبراهيم، صانع محتوى كورة، الإمارات"}]},
 lfFacts: { en: ['5:41 long', '16:9 for YouTube', 'Data cards with sources', 'English captions'], ar: ['مدته 5:41', '16:9 ليوتيوب', 'كروت أرقام بالمصدر', 'كابشن إنجليزي'] },
 work: [
@@ -17,6 +20,7 @@ work: [
  {k:'arsenal', c:'football', full:D('1T0qvSskKQOEcBJYhSvUsekFRKY2U5hdL'), en:['Arsenal · the story of the cannon','Club history in After Effects: logo animation, archive cards, a timeline.'], ar:['أرسنال · قصة المدفع','تاريخ النادي على After Effects: أنيميشن الشعار وكروت أرشيف وخط زمني.']},
  {k:'madridtrip', c:'vlog', full:'', en:["Madrid · travel vlog", "The city, the Bernabéu tour and the crowd, filmed on a phone and cut at 70 cuts a minute."], ar:["مدريد · فلوج سفر", "المدينة وجولة البرنابيو والجمهور، تصوير جوال ومقصوص بـ 70 قطع في الدقيقة."]},
  {k:'rivaldokaka', c:'football', full:'', live:{"u": "https://www.youtube.com/shorts/7fFkDYI_qqY", "en": "30,559 views on YouTube", "ar": "30,559 مشاهدة على يوتيوب", "s": "30.5K views"}, en:["Rivaldo and Kaká · where did they play together?", "A football question answered in 26 seconds, with player cards and club badges on the beat."], ar:["ريفالدو وكاكا · وين لعبوا مع بعض؟", "سؤال كورة يتجاوب في 26 ثانية، بكروت اللاعبين وشعارات الأندية على الإيقاع."]},
+ {k:'longform', c:'long', full:'media/longv01.mp4', en:['The 2027 Social Security changes · long YouTube explainer', '5 minutes 41 seconds: a presenter, numbered sections, data cards with the source on screen and captions, built in Remotion.'], ar:['تغييرات الضمان الاجتماعي 2027 · فيديو يوتيوب طويل', 'شرح مدته 5 دقائق و41 ثانية: مقدم وأقسام مرقمة وكروت أرقام عليها المصدر وكابشن، معمول على Remotion.']},
  {k:'kroos', c:'football', full:'', en:["Toni Kroos · football story", "Stamps, cut outs and motion graphics around one talking head."], ar:["توني كروس · قصة كورة", "طوابع وقص صور وموشن جرافيك حول المقدم."]},
  {k:'noonad', c:'brand', full:'', en:["noon Food · comedy ad", "A sketch on a lit set with the match on the TV and the order inside the story."], ar:["نون فود · إعلان كوميدي", "سكتش على ديكور مضاء والمباراة على الشاشة والطلب داخل القصة."]},
  {k:'merengue', c:'football', full:D('1Au1qM0wcyTe9NNJOO4jW2XMr4iAao79I'), en:['Real Madrid · where "Merengue" came from','Documentary style with archive photos and kinetic Arabic captions.'], ar:['ريال مدريد · أصل كلمة ميرنجي','أسلوب وثائقي بصور أرشيف وكابشن عربي متحرك.']},
@@ -59,18 +63,18 @@ t: {
   edSub:'Every cut decides whether someone keeps watching. I studied why people stop scrolling and why they stay, and I build each opening on it.',
   bnH:"What you get when you work with me",
   askQuote:"Ask for a quote",
-  title:'Video editor with 25M+ views on client videos', navCta:'Start my project',
+  title:'Video editor with 25M+ YouTube views on client videos', navCta:'Start my project',
   kicker:'Mohamed Othman, video editor for brands, football and AI ads',
-  h1a:'Edits that stop the scroll.', h1b:'25M+ views prove it.',
+  h1a:'Edits that stop the scroll.', h1b:'25M+ views on YouTube.',
   heroSub:'I edit brand ads, football stories and AI ads so people keep watching past the first seconds. For teams and creators in the Gulf, Europe and the US.',
   heroNote:'First cut in 24 hours. Fixed price before any work starts.',
   cta1:'Start my project', cta2:'Watch the work', concept1:"AI concepts: Lay's, Tesla",
   probH:'You paid for the shoot. People scrolled past before the product showed up.',
   probP:'The footage is fine, the creator is good and the ads are live. Then the views stop at the opening, and the money behind the video goes with them. In my experience it happens in one of three places.',
   probClose:'I fix all three in the edit: a sharper opening, a faster path to the point, and the offer placed where people are still watching. When you want numbers instead of opinions, I cut the same video with different openings so you can test which one holds.',
-  workH:'The work behind the 25 million', f_all:'All', f_brand:'Brand ads', f_ai:'AI', f_cars:'Cars', f_football:'Football', f_vlog:'Vlog', f_anim:'Animation and 3D', watch:'Watch with sound', heroProof:'Checked on YouTube: 18.6 million views on the Shorts I edited for one client and 6.9 million for another. The biggest one alone: 2,335,635.', prH:'What clients said after the first cut', prSub:'Real WhatsApp messages from clients, cropped so no numbers or other chats show.', prOpen:'See the message', lfH:'Long YouTube videos', lfSub:'A 5 minute 41 second explainer on the 2027 Social Security changes: a presenter, numbered sections, data cards with the source on screen and captions, built in Remotion.', thMoreH:'More thumbnails', moreWork:'Show more work', lessWork:'Show the top 10', contactH:'Every way to reach me', call:'Call',
+  brandsH:'Ads I edited for', skip:'Skip to content', privacy:'Privacy', tagline:'You get a few seconds before the thumb moves on. I edit so those seconds earn the rest of the video.', f_long:'Long form', csH:'Two channels, in numbers', csSub:'Counted on YouTube only, checked in November 2026.', reelCap:'30 seconds of openings from client videos', workH:'The work behind the 25 million', f_all:'All', f_brand:'Brand ads', f_ai:'AI', f_cars:'Cars', f_football:'Football', f_vlog:'Vlog', f_anim:'Animation and 3D', watch:'Watch with sound', heroProof:'YouTube only, other platforms not counted: 18.6 million views on the Shorts I edited for one client and 6.9 million for another. The biggest single Short: 2,335,635.', prH:'What clients said after the first cut', prSub:'Real WhatsApp messages from clients, cropped so no numbers or other chats show.', prOpen:'See the message', lfH:'Long YouTube videos', lfSub:'A 5 minute 41 second explainer on the 2027 Social Security changes: a presenter, numbered sections, data cards with the source on screen and captions, built in Remotion.', thMoreH:'More thumbnails', moreWork:'Show more work', lessWork:'Show the top 10', contactH:'Every way to reach me', call:'Call',
   svcH:'What I can do for you', svcSub:'Editing is the core. Around it sit the ideas, the hooks, the thumbnails and the testing that decide whether the edit gets watched.',
-  styleNote:'Every project gets its own fixed quote, based on the style, the length and the deadline. Pick a package below, or tell me about your project and I will send you a quote before anything starts.',
+  styleNote:'Every project gets its own fixed quote, based on the style, the length and the deadline. Tell me about your project and you get the quote in writing before anything starts.',
   pkH:'Plans and prices', pkSub:'Every plan includes captions, sound and colour, a first cut in 24 hours and 2 rounds of changes. The price is fixed before we start.',
   pickTier:'Choose this', rec:'Recommended',
   fairH:'Why the first project is low risk',
@@ -95,18 +99,18 @@ t: {
   edSub:'كل قطع يقرر إذا المشاهد بيكمل أو لا. درست ليش الناس توقف السكرول وليش تكمل، وأبني كل بداية على هذا.',
   bnH:"وش تاخذ لما تشتغل معي",
   askQuote:"اطلب السعر",
-  title:'مونتير بأكثر من 25 مليون مشاهدة على فيديوهات العملاء', navCta:'ابدأ مشروعي',
+  title:'مونتير بأكثر من 25 مليون مشاهدة على يوتيوب لفيديوهات العملاء', navCta:'ابدأ مشروعي',
   kicker:'محمد عثمان، مونتير إعلانات وكورة و AI',
-  h1a:'مونتاج يوقف السكرول.', h1b:'والدليل: +25 مليون مشاهدة.',
+  h1a:'مونتاج يوقف السكرول.', h1b:'+25 مليون مشاهدة على يوتيوب.',
   heroSub:'أمنتج إعلانات البراندات وقصص الكورة وإعلانات الـ AI عشان الناس تكمل الفيديو بعد أول ثواني. لفرق وصناع محتوى في الخليج وأوروبا وأمريكا.',
   heroNote:'أول نسخة خلال 24 ساعة، وسعر ثابت قبل ما يبدأ أي شغل.',
   cta1:'ابدأ مشروعي', cta2:'شوف الشغل', concept1:"أفكار AI: Lay's وTesla",
   probH:'دفعت على التصوير، والناس عدّت قبل ما يظهر المنتج.',
   probP:'اللقطات حلوة، وصانع المحتوى ممتاز، والإعلان شغال. بس المشاهدات توقف عند البداية، والفلوس اللي ورا الفيديو تروح معها. ومن تجربتي، المشكلة تكون في واحد من ثلاث أماكن.',
   probClose:'أصلح الثلاثة في المونتاج: بداية أقوى، وطريق أسرع للفكرة، والعرض في اللحظة اللي المشاهد للحين متابع فيها. ولما تبي أرقام بدل الآراء، أقص نفس الفيديو ببدايات مختلفة عشان تختبر أي وحدة تمسك أكثر.',
-  workH:'الشغل اللي ورا الـ 25 مليون', f_all:'الكل', f_brand:'إعلانات', f_ai:'AI', f_cars:'سيارات', f_football:'كورة', f_vlog:'فلوج', f_anim:'أنيميشن و3D', watch:'شوفه بالصوت', heroProof:'موثّق على يوتيوب: 18.6 مليون مشاهدة على الشورتس اللي منتجتها لعميل، و6.9 مليون لعميل ثاني. وأكبر واحد منها لحاله 2,335,635.', prH:'كلام العملاء بعد أول نسخة', prSub:'رسائل واتساب حقيقية من العملاء، مقصوصة بحيث ما يظهر أي رقم أو محادثة ثانية.', prOpen:'شوف الرسالة', lfH:'فيديوهات يوتيوب طويلة', lfSub:'شرح مدته 5 دقائق و41 ثانية عن تغييرات الضمان الاجتماعي الأمريكي 2027: مقدم وأقسام مرقمة وكروت أرقام عليها المصدر وكابشن، معمول على Remotion.', thMoreH:'صور مصغرة ثانية', moreWork:'اعرض شغل أكثر', lessWork:'اعرض أقوى 10 بس', contactH:'كل طرق التواصل', call:'اتصال',
+  brandsH:'إعلانات منتجتها لـ', skip:'تخطّى للمحتوى', privacy:'الخصوصية', tagline:'عندك ثواني قبل ما الإبهام يكمل سكرول. أنا أمنتج عشان الثواني دي تكسب لك باقي الفيديو.', f_long:'فيديوهات طويلة', csH:'قناتين بالأرقام', csSub:'محسوبة من يوتيوب بس، وراجعتها في نوفمبر 2026.', reelCap:'30 ثانية من افتتاحيات فيديوهات العملاء', workH:'الشغل اللي ورا الـ 25 مليون', f_all:'الكل', f_brand:'إعلانات', f_ai:'AI', f_cars:'سيارات', f_football:'كورة', f_vlog:'فلوج', f_anim:'أنيميشن و3D', watch:'شوفه بالصوت', heroProof:'من يوتيوب بس، من غير باقي المنصات: 18.6 مليون مشاهدة على الشورتس اللي منتجتها لعميل، و6.9 مليون لعميل ثاني. وأكبر شورت لحاله 2,335,635.', prH:'كلام العملاء بعد أول نسخة', prSub:'رسائل واتساب حقيقية من العملاء، مقصوصة بحيث ما يظهر أي رقم أو محادثة ثانية.', prOpen:'شوف الرسالة', lfH:'فيديوهات يوتيوب طويلة', lfSub:'شرح مدته 5 دقائق و41 ثانية عن تغييرات الضمان الاجتماعي الأمريكي 2027: مقدم وأقسام مرقمة وكروت أرقام عليها المصدر وكابشن، معمول على Remotion.', thMoreH:'صور مصغرة ثانية', moreWork:'اعرض شغل أكثر', lessWork:'اعرض أقوى 10 بس', contactH:'كل طرق التواصل', call:'اتصال',
   svcH:'وش أقدر أسوي لك', svcSub:'المونتاج هو الأساس، وحوله الأفكار والهوكات والاختبار، وهذي اللي تحدد إذا الفيديو بينشاف.',
-  styleNote:'كل مشروع له سعر ثابت خاص فيه، حسب الستايل والمدة والموعد. اختر باقة من تحت، أو كلمني عن مشروعك وأرسل لك السعر قبل ما يبدأ أي شي.',
+  styleNote:'كل مشروع له سعر ثابت خاص فيه، حسب الستايل والمدة والموعد. كلمني عن مشروعك وأرسل لك السعر مكتوب قبل ما يبدأ أي شي.',
   pkH:'الباقات والأسعار', pkSub:'كل باقة فيها الكابشن والصوت والألوان، وأول نسخة خلال 24 ساعة، وجولتين تعديل. والسعر ثابت قبل ما نبدأ.',
   pickTier:'اختر هذي', rec:'موصى بها',
   fairH:'ليش أول مشروع معي بدون مخاطرة',
@@ -122,48 +126,7 @@ forList: {
  en: [['01','The opening looks like every other ad.'],['02','The story starts late.'],['03','The offer arrives after people have left.']],
  ar: [['01','البداية تشبه كل إعلان ثاني.'],['02','القصة تبدأ متأخرة.'],['03','العرض يظهر بعد ما يكون المشاهد راح.']]
 },
-services: {
- en: [
-  {n:'Short videos that hold attention', d:'Reels, Shorts and TikTok with a strong opening, tight pacing, captions, clean sound and colour.'},
-  {n:'Sponsored ads that fit your channel', d:'Creator integrations and brand ads cut to the brief, with the product shown clearly.'},
-  {n:'AI ads without a shoot', d:'A full ad built with Kling, Seedance and Veo, for products or ideas that are hard or costly to film.'},
-  {n:'AI scenes inside your real footage', d:'Shots that would need a big production budget, made with AI and blended into what you filmed.'},
-  {n:'Hook trial versions', d:'One video recut with 2 or 3 different openings so you can see which one keeps people watching.'},
-  {n:'Ad variants for paid testing', d:'The same ad with other openings or lengths, ready to run against each other.'},
-  {n:'Hook writing', d:'Five opening lines for one video, in Arabic or English, written for your audience.'},
-  {n:'Content ideas', d:'Ten video ideas for your niche, each with a hook and a short outline.'},
-  {n:'Monthly content plan', d:'A month in one calendar: topics, hooks, format and posting order.'},
-  {n:'Trend monitoring', d:'A weekly note on the formats, sounds and topics rising in your niche, and what you could make from them.'},
-  {n:'Motion graphics and football stories', d:'Story pieces built in After Effects, like club history videos.'},
-  {n:'Instagram comment to DM', d:'Someone comments a keyword and gets a DM with your link or offer automatically.'},
-  {n:'Reels for local businesses', d:'8 reels a month for a cafe, clinic or shop, with ideas and hooks planned for you.'},
-  {n:'Long form YouTube', d:'10 to 20 minute videos edited for pacing, with graphics where they help the story.'},
-  {n:'Thumbnails and covers for A/B tests', d:'Two or three thumbnail options per video, for YouTube Test and Compare or for reel covers.'},
-  {n:'3D in Blender', d:'Products, logos and scenes built in 3D, then cut into your edit.'},
-  {n:'Animated explainers', d:'2D characters in 3D worlds, or illustrated stories, for finance, education and brand explainers.'},
-  {n:'Full time remote editor', d:'One editor working on your content full time.'}
- ],
- ar: [
-  {n:'فيديوهات قصيرة تشد الانتباه', d:'ريلز وشورتس وتيك توك بافتتاحية قوية وإيقاع مضبوط، مع كابشن وصوت نظيف وألوان متناسقة.'},
-  {n:'إعلانات رعاية تناسب قناتك', d:'إعلان داخل محتواك أو إعلان للبراند، يظهر فيه المنتج بوضوح مثل ما يطلب البريف.'},
-  {n:'إعلانات بالذكاء الاصطناعي بدون تصوير', d:'إعلان كامل بأدوات Kling وSeedance وVeo، للمنتجات أو الأفكار اللي يصعب تصويرها أو تكلف كثير.'},
-  {n:'مشاهد AI داخل لقطاتك الحقيقية', d:'لقطات كانت تحتاج ميزانية إنتاج كبيرة، أصنعها بالذكاء الاصطناعي وأدمجها في فيديوك.'},
-  {n:'نسخ تجريبية بهوكات مختلفة', d:'نفس الفيديو بافتتاحيتين أو ثلاث، عشان تعرف أي افتتاحية تخلي المشاهد يكمل أطول.'},
-  {n:'نسخ إعلانية للاختبار الممول', d:'نفس الإعلان بافتتاحيات أو مدد مختلفة، جاهزة للمقارنة في الإعلانات الممولة.'},
-  {n:'كتابة الهوك', d:'خمس جمل افتتاحية لفيديو واحد، بالعربي أو الإنجليزي، مكتوبة لجمهورك.'},
-  {n:'أفكار محتوى', d:'عشر أفكار فيديو في مجالك، لكل فكرة هوك وملخص قصير.'},
-  {n:'خطة محتوى شهرية', d:'شهر كامل في تقويم واحد: المواضيع والهوكات وشكل كل فيديو وترتيب النشر.'},
-  {n:'متابعة الترند', d:'ملاحظة أسبوعية عن الأشكال والأصوات والمواضيع الصاعدة في مجالك، ووش تقدر تسوي منها.'},
-  {n:'موشن جرافيك وقصص كورة', d:'فيديوهات سرد بالموشن على After Effects، مثل فيديوهات تاريخ الأندية.'},
-  {n:'رسائل تلقائية من تعليقات Instagram', d:'كل من يعلق بكلمة محددة توصله رسالة خاصة تلقائية فيها رابطك أو عرضك.'},
-  {n:'ريلز للأعمال المحلية', d:'8 ريلز شهريًا لمقهى أو عيادة أو متجر، مع الأفكار والهوكات جاهزة لك.'},
-  {n:'مونتاج يوتيوب طويل', d:'فيديوهات من 10 إلى 20 دقيقة بإيقاع مضبوط، مع رسومات وين ما تخدم القصة.'},
-  {n:'صور مصغرة وأغلفة لاختبار A/B', d:'خيارين أو ثلاث لكل فيديو، لاختبار Test and Compare في يوتيوب أو كغلاف للريلز.'},
-  {n:'3D على Blender', d:'منتجات وشعارات ومشاهد مبنية 3D، وبعدها داخل المونتاج.'},
-  {n:'فيديوهات شرح متحركة', d:'شخصيات 2D في عالم 3D، أو قصص مرسومة، لشرح المال والتعليم والبراندات.'},
-  {n:'محرر متفرغ عن بعد', d:'محرر واحد يشتغل على محتواك بدوام كامل.'}
- ]
-},
+services: {"en": [{"n": "Short videos that hold attention", "d": "Reels, Shorts and TikTok with a strong opening, tight pacing, captions, clean sound and colour. Long YouTube videos too, with the same pacing."}, {"n": "Brand and sponsored ads", "d": "Creator integrations and brand ads cut to the brief, with the product shown clearly, plus versions with other openings or lengths for paid testing."}, {"n": "AI ads and AI scenes", "d": "A full ad built with Kling, Seedance and Veo, or AI shots blended into what you filmed, for ideas that are hard or costly to shoot."}, {"n": "Football stories, motion and 3D", "d": "Story pieces built in After Effects, animated scoreboards, 2D explainers and 3D in Blender."}, {"n": "Hooks, thumbnails and testing", "d": "Opening lines written for your audience, the same video cut with 2 or 3 openings, and thumbnail options for YouTube Test and Compare."}], "ar": [{"n": "فيديوهات قصيرة تشد الانتباه", "d": "ريلز وشورتس وتيك توك بافتتاحية قوية وإيقاع مضبوط، مع كابشن وصوت نظيف وألوان متناسقة. وفيديوهات يوتيوب الطويلة بنفس الإيقاع."}, {"n": "إعلانات البراندات والرعاية", "d": "إعلان داخل محتواك أو إعلان للبراند، يظهر فيه المنتج بوضوح مثل ما يطلب البريف، مع نسخ بافتتاحيات أو مدد مختلفة للإعلانات الممولة."}, {"n": "إعلانات ومشاهد بالذكاء الاصطناعي", "d": "إعلان كامل بأدوات Kling وSeedance وVeo، أو لقطات AI أدمجها في فيديوك، للأفكار اللي يصعب تصويرها أو تكلف كثير."}, {"n": "قصص كورة وموشن و3D", "d": "قصص بالموشن على After Effects، ولوحات نقاط متحركة، وشرح 2D، و3D على Blender."}, {"n": "هوكات وصور مصغرة واختبار", "d": "جمل افتتاحية مكتوبة لجمهورك، ونفس الفيديو بافتتاحيتين أو ثلاث، وخيارات صور مصغرة لاختبار Test and Compare في يوتيوب."}]},
 tiers: {
  en: [
   {n:'Content Partner', p:'$2,400 / month', sep:'Booked separately: <s>$3,490</s>', anchor:1, f:'For creators and brands who want one person handling content from idea to final file.', i:['30 short videos','Monthly content plan: topics, hooks, format, posting order','Weekly trend notes for your niche','A written hook for every video','Hook tests on 8 videos, 2 extra openings each','Instagram comment to DM setup','One planning call a month'], why:'Ideas, trends, editing and testing sit with one person who knows your channel.'},
@@ -248,9 +211,8 @@ form: {
     {id:'account', type:'url', optional:1, label:'Link to your account or website', ph:'instagram.com/yourbrand', help:'Instagram, TikTok, YouTube or a website. A public link works best.'},
     {id:'ref', type:'url', optional:1, label:'A video whose feel you like', ph:'Paste a link', help:'It can be a competitor, a brand you admire, or one of mine. If you share Google Drive or WeTransfer, set it so anyone with the link can view.'},
     {id:'notes', type:'textarea', optional:1, label:'Anything else I should know?', ph:'For example: the goal, the offer, the footage you have, languages, anything to avoid.'}]},
-   {label:'Timing and budget', q:'What is your timeline?', help:'A real date helps me tell you honestly if it fits. If it is flexible, say so.', fields:[
-    {id:'when', type:'chips', err:'Pick a timeframe, even a rough one.', options:['Within a week','Within two weeks','Within a month','Later, I am planning ahead','Every month, ongoing','No fixed date']},
-    {id:'budget', type:'chips', optional:1, label:'Roughly what budget range are you working with?', help:'In US dollars. Per month for ongoing work, or per project for a single video. A range helps me suggest a scope that fits. It is not a quote and it does not commit you to anything.', options:['$300 to $600','$600 to $1,000','$1,000 to $1,800','$1,800 to $3,000','$3,000 or more','Not sure yet, suggest a scope for me','I would rather discuss it first']}]},
+   {label:'Timing', q:'What is your timeline?', help:'A real date helps me tell you honestly if it fits. If it is flexible, say so.', fields:[
+    {id:'when', type:'chips', err:'Pick a timeframe, even a rough one.', options:['Within a week','Within two weeks','Within a month','Later, I am planning ahead','Every month, ongoing','No fixed date']}]},
    {label:'Where to reply', q:'Where should I reply?', fields:[
     {id:'name', type:'text', label:'Your name', ph:'First name is fine', help:'Add your brand name too if you like.', err:'Add a name so I know who to reply to.', ac:'name'},
     {id:'location', type:'text', optional:1, label:'Where are you based?', ph:'City or country', help:'So I reply at a sensible hour for you.'},
@@ -261,7 +223,7 @@ form: {
   ],
   msg: {
    hello:'Hello, I found your portfolio and I would like to talk about a video project.', thanks:'Thank you.',
-   groups:[[['Need','need'],['Content type','type'],['Platforms','platforms'],['Account','account'],['Reference video','ref'],['Details','notes'],['Timeline','when'],['Budget range','budget'],['Package','pkg']],[['Name','name'],['Based in','location'],['Reply by','replyText']]]
+   groups:[[['Need','need'],['Content type','type'],['Platforms','platforms'],['Account','account'],['Reference video','ref'],['Details','notes'],['Timeline','when'],['Package','pkg']],[['Name','name'],['Based in','location'],['Reply by','replyText']]]
   },
   replyMsg:['WhatsApp, in this chat','Email: {email}','Phone call: {phone}'], replyBest:', best time {t}',
   mailSubject:'Video project inquiry from {name}',
@@ -270,7 +232,7 @@ form: {
   doneMail:'Your email app should now be open with the message filled in. Press send there to finish. It is not sent until you do.',
   doneNone:'Contact details are not set on this page yet. Copy the message and send it through Instagram.',
   doneNext:'What happens next: I read your message myself and reply with a few questions or a rough plan. Then you decide whether to go ahead. There is no pressure either way.',
-  again:'Open WhatsApp again', discLabel:'Discount', discLine:'{pct}% off the first project, code {code}', ig:'Send on Instagram', copy:'Copy message', copied:'Copied', edit:'Edit my answers'
+  again:'Open WhatsApp again', discLabel:'Gift', discLine:'{pct} with the first project, code {code}', ig:'Send on Instagram', copy:'Copy message', copied:'Copied', edit:'Edit my answers'
  },
  ar: {
   sep:'، ', count:'الخطوة {a} من {b}: {label}', countLast:'الخطوة الأخيرة: {label}', optional:'(اختياري)', required:'اختر أو اكتب هنا عشان تكمل.',
@@ -290,9 +252,8 @@ form: {
     {id:'account', type:'url', optional:1, label:'رابط حسابك أو موقعك', ph:'instagram.com/yourbrand', help:'إنستقرام أو تيك توك أو يوتيوب أو موقع. الرابط العام أفضل.'},
     {id:'ref', type:'url', optional:1, label:'فيديو يعجبك ستايله', ph:'الصق الرابط', help:'ممكن يكون لمنافس أو براند تحبه أو واحد من أعمالي. ولو رابط Google Drive أو WeTransfer، خله متاح لأي أحد عنده الرابط.'},
     {id:'notes', type:'textarea', optional:1, label:'فيه شي ثاني لازم أعرفه؟', ph:'مثلًا: الهدف، العرض، اللقطات اللي عندك، اللغات، أو أشياء تبي تتجنبها.'}]},
-   {label:'الوقت والميزانية', q:'متى تحتاجه؟', help:'الموعد الحقيقي يخليني أقول لك بصراحة إذا يمشي. وإذا الوقت مرن، اختر كذا.', fields:[
-    {id:'when', type:'chips', err:'اختر وقت، حتى لو تقريبي.', options:['خلال أسبوع','خلال أسبوعين','خلال شهر','بعدين، أخطط من الحين','كل شهر، شغل مستمر','ما فيه موعد محدد']},
-    {id:'budget', type:'chips', optional:1, label:'وش الميزانية التقريبية؟', help:'بالدولار الأمريكي. شهريًا للشغل المستمر، أو للمشروع لو فيديو واحد. النطاق يساعدني أقترح شغل يناسبك، وهو مو عرض سعر ولا يلزمك بشي.', options:['300 إلى 600 دولار','600 إلى 1,000 دولار','1,000 إلى 1,800 دولار','1,800 إلى 3,000 دولار','3,000 دولار أو أكثر','ما حددت، اقترح علي نطاق','أفضل نتكلم فيها أول']}]},
+   {label:'الوقت', q:'متى تحتاجه؟', help:'الموعد الحقيقي يخليني أقول لك بصراحة إذا يمشي. وإذا الوقت مرن، اختر كذا.', fields:[
+    {id:'when', type:'chips', err:'اختر وقت، حتى لو تقريبي.', options:['خلال أسبوع','خلال أسبوعين','خلال شهر','بعدين، أخطط من الحين','كل شهر، شغل مستمر','ما فيه موعد محدد']}]},
    {label:'وين أرد عليك', q:'وين أرد عليك؟', fields:[
     {id:'name', type:'text', label:'اسمك', ph:'الاسم الأول يكفي', help:'وتقدر تضيف اسم البراند.', err:'اكتب اسمك عشان أعرف أرد على مين.', ac:'name'},
     {id:'location', type:'text', optional:1, label:'وين مقرك؟', ph:'المدينة أو الدولة', help:'عشان أرد عليك في وقت يناسبك.'},
@@ -303,7 +264,7 @@ form: {
   ],
   msg: {
    hello:'السلام عليكم، شفت أعمالك وحاب أتكلم معك عن مشروع فيديو.', thanks:'شكرًا لك.',
-   groups:[[['المطلوب','need'],['نوع المحتوى','type'],['المنصات','platforms'],['الحساب','account'],['فيديو مرجعي','ref'],['تفاصيل','notes'],['الوقت','when'],['الميزانية','budget'],['الباقة','pkg']],[['الاسم','name'],['المكان','location'],['طريقة الرد','replyText']]]
+   groups:[[['المطلوب','need'],['نوع المحتوى','type'],['المنصات','platforms'],['الحساب','account'],['فيديو مرجعي','ref'],['تفاصيل','notes'],['الوقت','when'],['الباقة','pkg']],[['الاسم','name'],['المكان','location'],['طريقة الرد','replyText']]]
   },
   replyMsg:['واتساب، في هذي المحادثة','إيميل: {email}','مكالمة: {phone}'], replyBest:'، أفضل وقت {t}',
   mailSubject:'استفسار عن مشروع فيديو من {name}',
@@ -312,7 +273,7 @@ form: {
   doneMail:'المفروض الإيميل انفتح والرسالة مكتوبة فيه. اضغط إرسال هناك عشان توصلني، وما تنرسل قبل كذا.',
   doneNone:'بيانات التواصل للحين ما انضافت للصفحة. انسخ الرسالة وأرسلها على إنستقرام.',
   doneNext:'وبعدها: أقرأ رسالتك بنفسي وأرد بأسئلة قليلة أو خطة مبدئية، وأنت تقرر إذا تبي تكمل. بدون أي ضغط.',
-  again:'افتح واتساب مرة ثانية', discLabel:'الخصم', discLine:'{pct}% على أول مشروع، الكود {code}', ig:'أرسل على إنستقرام', copy:'انسخ الرسالة', copied:'تم النسخ', edit:'عدّل إجاباتي'
+  again:'افتح واتساب مرة ثانية', discLabel:'الهدية', discLine:'{pct} مع أول مشروع، الكود {code}', ig:'أرسل على إنستقرام', copy:'انسخ الرسالة', copied:'تم النسخ', edit:'عدّل إجاباتي'
  }
 }
 };

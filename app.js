@@ -24,16 +24,16 @@ function render() {
   $('#filters').innerHTML = X.filters.map(f => `<button role="tab" type="button" data-f="${f}" aria-selected="${f === F}">${X.t[L]['f_' + f]}</button>`).join('');
   $$('#filters button').forEach(b => b.onclick = () => { F = b.dataset.f; render(); buildTrack(); });
   $('#ratecard').innerHTML = X.services[L].map(s => `<li><h3>${s.n}</h3><p>${s.d}</p>${s.p ? `<span class="price">${s.p}</span>` : ''}</li>`).join('');
-  $('#styleList').innerHTML = X.styles.map((s, i) => `<li><button type="button" data-s="${i}" aria-pressed="false"><b>${String(i + 1).padStart(2, '0')}</b><span>${s[L][0]}</span></button></li>`).join('');
+  if ($('#styleList')) $('#styleList').innerHTML = X.styles.map((s, i) => `<li><button type="button" data-s="${i}" aria-pressed="false"><b>${String(i + 1).padStart(2, '0')}</b><span>${s[L][0]}</span></button></li>`).join('');
   $$('#styleList button').forEach(b => { const go = () => setStyle(+b.dataset.s); b.onclick = go; b.onmouseenter = () => { if (!coarse) go(); }; b.onfocus = go; });
-  setStyle(curStyle, true);
+  if ($('#styleList')) setStyle(curStyle, true);
   $('#edgeList').innerHTML = X.edge[L].map((e, i) => `<li><span class="mtc">0${i + 1}</span><h3>${e[0]}</h3><p>${e[1]}</p></li>`).join('');
   $('#benefits').innerHTML = X.benefits[L].map(x => `<li>${x}</li>`).join('');
-  $('#tiers').innerHTML = X.tiers[L].map((p, i) => `<div class="tier${p.anchor ? ' anchor' : ''}${p.rec ? ' is-rec' : ''}">${p.rec ? `<span class="badge">${t('rec')}</span>` : ''}<h3>${p.n}</h3><div class="tprice">${p.p}</div>${p.sep ? `<p class="tsep">${p.sep}</p>` : ''}<p class="tfor">${p.f}</p><ul>${p.i.map(x => `<li>${x}</li>`).join('')}</ul>${p.why ? `<p class="twhy">${p.why}</p>` : ''}<a class="btn" href="#brief" data-pk="${i}">${t('pickTier')}</a></div>`).join('');
+  if ($('#tiers')) $('#tiers').innerHTML = X.tiers[L].map((p, i) => `<div class="tier${p.anchor ? ' anchor' : ''}${p.rec ? ' is-rec' : ''}">${p.rec ? `<span class="badge">${t('rec')}</span>` : ''}<h3>${p.n}</h3><div class="tprice">${p.p}</div>${p.sep ? `<p class="tsep">${p.sep}</p>` : ''}<p class="tfor">${p.f}</p><ul>${p.i.map(x => `<li>${x}</li>`).join('')}</ul>${p.why ? `<p class="twhy">${p.why}</p>` : ''}<a class="btn" href="#brief" data-pk="${i}">${t('pickTier')}</a></div>`).join('');
   $$('#tiers [data-pk]').forEach(a => a.addEventListener('click', () => { formState.pkg = +a.dataset.pk; if (step >= steps().length) step = 0; renderStep(); }));
   $('#fairList').innerHTML = X.fair[L].map(x => `<li>${x}</li>`).join('');
-  $('#stackList').innerHTML = X.stack[L].map(g => `<li><b>${g[0]}</b>${g[1].map(x => `<span>${x}</span>`).join('')}</li>`).join('');
-  $('#markers').innerHTML = X.process[L].map((p, i) => `<li><span class="mtc">${['00:00:00:00', '00:00:48:00', '00:01:12:00', '00:02:00:00'][i]}</span><h3>${p[0]}</h3><p>${p[1]}</p></li>`).join('');
+  if ($('#stackList')) $('#stackList').innerHTML = X.stack[L].map(g => `<li><b>${g[0]}</b>${g[1].map(x => `<span>${x}</span>`).join('')}</li>`).join('');
+  if ($('#markers')) $('#markers').innerHTML = X.process[L].map((p, i) => `<li><span class="mtc">${['00:00:00:00', '00:00:48:00', '00:01:12:00', '00:02:00:00'][i]}</span><h3>${p[0]}</h3><p>${p[1]}</p></li>`).join('');
   $('#faqList').innerHTML = X.faq[L].map(q => `<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
   if ($('#lfFacts') && X.lfFacts) $('#lfFacts').innerHTML = X.lfFacts[L].map(f => `<li>${f}</li>`).join('');
   if ($('#proofList') && X.proof) $('#proofList').innerHTML = X.proof[L].map(p => `<figure class="pcard"><a href="media/${p.img}" target="_blank" rel="noopener" aria-label="${esc(t('prOpen'))}"><img src="media/${p.img}" alt="" loading="lazy"></a><blockquote>${p.q}</blockquote><figcaption>${p.who}</figcaption></figure>`).join('');
@@ -51,7 +51,7 @@ function setStyle(i, quiet) {
   $('#styleCap').textContent = s[L][1];
   if (!quiet && hasGSAP && !reduced) gsap.fromTo(v, { opacity: .35, scale: .97 }, { opacity: 1, scale: 1, duration: .5, ease: 'power3.out', overwrite: 'auto' });
 }
-new IntersectionObserver(es => es.forEach(e => { const v = $('#styleVid'); styleSeen = e.isIntersecting; if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: .25 }).observe($('.style-monitor'));
+if ($('.style-monitor')) new IntersectionObserver(es => es.forEach(e => { const v = $('#styleVid'); styleSeen = e.isIntersecting; if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: .25 }).observe($('.style-monitor'));
 
 /* ---------- contacts from config ---------- */
 function waLink(text) { return waDigits ? `https://wa.me/${waDigits}?text=${encodeURIComponent(text)}` : ''; }
@@ -103,7 +103,7 @@ function buildTrack() {
 }
 function setActive(i) {
   const list = items(); if (!list.length) return;
-  i = Math.max(0, Math.min(list.length - 1, i)); if (i === active) return; active = i;
+  i = Math.max(0, Math.min(list.length - 1, i)); if (i === active) return; active = i; document.dispatchEvent(new CustomEvent('mo:clip', { detail: { k: list[i].k } }));
   $$('.clipcard', track).forEach((c, j) => { const v = $('video', c); c.classList.toggle('on', j === i); if (j === i) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); });
   const w = list[i];
   $('#nowTag').textContent = `${X.t[L]['f_' + w.c]}  ${String(i + 1).padStart(2, '0')}/${String(list.length).padStart(2, '0')}`;
@@ -131,7 +131,7 @@ function setupScroll() {
 
 /* ---------- lightbox ---------- */
 let lastFocus = null;
-function openLB(w) { lastFocus = document.activeElement; const v = $('#lbv'); v.src = `media/${w.k}.mp4`; v.muted = false; v.play().catch(() => {}); $('#lbFull').href = w.full || '#'; $('#lbFull').hidden = !w.full; $('#lb').classList.add('on'); $('#lbX').focus(); if (lenis) lenis.stop(); }
+function openLB(w) { document.dispatchEvent(new CustomEvent('mo:watch', { detail: { k: w.k } })); lastFocus = document.activeElement; const v = $('#lbv'); v.src = `media/${w.k}.mp4`; v.muted = false; v.play().catch(() => {}); $('#lbFull').href = w.full || '#'; $('#lbFull').hidden = !w.full; $('#lb').classList.add('on'); $('#lbX').focus(); if (lenis) lenis.stop(); }
 function closeLB() { $('#lbv').pause(); $('#lb').classList.remove('on'); if (lenis) lenis.start(); if (lastFocus) lastFocus.focus(); }
 $('#lbX').onclick = closeLB; $('#lb').onclick = e => { if (e.target.id === 'lb') closeLB(); };
 addEventListener('keydown', e => { if (e.key === 'Escape' && $('#lb').classList.contains('on')) closeLB(); });
@@ -247,7 +247,7 @@ function togglePreview() {
 function submit(via) {
   readStep(); if (!validate()) return;
   if (via === 'mail' && C.email) location.href = mailLink();
-  else if (waDigits) window.open(waLink(message(true)), '_blank', 'noopener');
+  else if (waDigits) { if (window.moTrack) window.moTrack('brief_sent_whatsapp'); window.open(waLink(message(true)), '_blank', 'noopener'); }
   else if (C.email) location.href = mailLink();
   step = steps().length; renderStep(); toForm();
 }
@@ -336,7 +336,7 @@ function intro() {
     .to('#playhead', { opacity: 0, duration: .2 })
     .add(() => stackVids.forEach(v => v.paused && v.play().catch(() => {})));
   // mouse parallax on the stack
-  if (!coarse) addEventListener('pointermove', e => { const dx = (e.clientX / innerWidth - .5), dy = (e.clientY / innerHeight - .5); gsap.to('#stack', { rotateY: dx * 10, rotateX: -dy * 8, duration: .8, ease: 'power3.out', overwrite: 'auto' }); });
+  if (!coarse) addEventListener('pointermove', e => { const dx = (e.clientX / innerWidth - .5), dy = (e.clientY / innerHeight - .5); gsap.to('#stack', { rotateY: dx * 3, rotateX: -dy * 2, duration: .8, ease: 'power3.out', overwrite: 'auto' }); });
   // headings reveal once
   gsap.utils.toArray('.hooklab figure, .thumbs figure, .edge-list li').forEach((el, i) => gsap.from(el, { y: 60, opacity: 0, duration: .9, delay: (i % 5) * .08, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }));
   gsap.utils.toArray('.statement, .styles h2, .tests h2, .edge h2, .services h2, .packages h2, .ai h2, .process h2, .faq h2, .brief h2').forEach(h => gsap.from(h, { y: 40, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 85%', once: true } }));
