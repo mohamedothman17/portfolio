@@ -1,16 +1,71 @@
-/* Case studies, and "behind the edit": raw footage that unlocks at unpredictable moments
-   while a visitor watches the work (a variable ratio schedule). Copy lives in content.js
-   (CONTENT.cases, CONTENT.bts, CONTENT.xt). Unlocked items stay unlocked in this browser. */
+/* Extras: buyer paths in the hero, brand ads from raw to final (open for everyone),
+   the two channel case studies, the process strip, the about links, the mobile action
+   bar and the tagline that lights up word by word. Copy lives in content.js. */
 (() => {
-const X = window.CONTENT || {};
-const $ = (s, r = document) => r.querySelector(s);
+const X = window.CONTENT || {}, C = window.CONFIG || {};
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const lang = () => document.documentElement.lang === 'ar' ? 'ar' : 'en';
+const t = k => ((X.t || {})[lang()] || {})[k] || '';
 const T = k => ((X.xt || {})[lang()] || {})[k] || '';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const track = (n, d) => { try { if (window.moTrack) window.moTrack(n, d); } catch (e) {} };
-const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const work = k => (X.work || []).find(w => w.k === k);
+const open = k => document.dispatchEvent(new CustomEvent('mo:open', { detail: { k } }));
+const waDigits = String(C.whatsapp || '').replace(/\D/g, '');
+const waLink = () => waDigits ? `https://wa.me/${waDigits}?text=${encodeURIComponent(t('waHello'))}` : '#brief';
 
-/* ---------- case studies ---------- */
+/* videos play only while on screen */
+const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: .3 });
+const watchVideos = root => $$('video[data-lazy]', root).forEach(v => vio.observe(v));
+
+/* ---------- WhatsApp buttons ---------- */
+function renderWa() { ['#heroWa', '#mbarWa'].forEach(s => { const a = $(s); if (a) { a.href = waLink(); a.hidden = !waDigits; } }); }
+
+/* ---------- buyer paths under the hero ---------- */
+const PATHS = { brand: 'pBrand', creator: 'pCreator', agency: 'pAgency' };
+let path = 'brand';
+function renderPaths() {
+  const tabs = $('#pathTabs'), row = $('#pathRow'); if (!tabs || !row || !X.paths) return;
+  tabs.innerHTML = Object.keys(X.paths).map(p => `<button type="button" role="tab" aria-selected="${p === path}" data-p="${p}">${esc(t(PATHS[p]))}</button>`).join('');
+  $$('button', tabs).forEach(b => b.onclick = () => { path = b.dataset.p; renderPaths(); track('path', { p: path }); });
+  row.innerHTML = X.paths[path].map(k => {
+    const w = work(k); if (!w) return '';
+    return `<button type="button" class="pathcard" data-w="${k}"><img src="media/${k}.jpg" alt="" loading="lazy"><span>${esc(w[lang()][0])}</span></button>`;
+  }).join('');
+  $$('.pathcard', row).forEach(b => b.onclick = () => open(b.dataset.w));
+  const pp = $('#pathProof'); if (pp) pp.textContent = t(PATHS[path] + 'P');
+}
+
+/* ---------- brand ads: one video, raw on the left half, final on the right, same moment ---------- */
+function renderBrandCases() {
+  const box = $('#bcList'); if (!box || !X.bcases) return;
+  const L = lang();
+  box.innerHTML = X.bcases.map(c => {
+    const b = (X.bts || []).find(x => x.k === c.k), w = work(c.k);
+    const title = (w ? w[L][0] : b && b[L] ? b[L][0] : c.k);
+    return `<article class="bc" data-w="${c.k}">
+      <figure class="bc-split">
+        <div class="bc-labels" dir="ltr"><span>${esc(t('bcRawCap'))}</span><span>${esc(t('bcFinalCap'))}</span></div>
+        <video data-lazy muted loop playsinline preload="none" poster="media/split-${c.k}.jpg" src="media/split-${c.k}.mp4"></video>
+      </figure>
+      <div class="bc-meta">
+        <span class="bc-tag">${esc(t('bcTag'))}</span>
+        <h3>${esc(title)}</h3>
+        <dl>
+          <div><dt>${esc(t('bcRawL'))}</dt><dd>${esc(c.raw[L])}</dd></div>
+          <div><dt>${esc(t('bcDidL'))}</dt><dd>${esc(c.did[L])}</dd></div>
+          <div><dt>${esc(t('bcResL'))}</dt><dd>${esc(t('bcRes'))}</dd></div>
+        </dl>
+        ${w && !c.nowatch ? `<button type="button" class="link bc-open" data-w="${c.k}">${esc(t('watch'))}</button>` : ''}
+      </div>
+    </article>`;
+  }).join('');
+  $$('.bc-open', box).forEach(b => b.onclick = () => open(b.dataset.w));
+  watchVideos(box);
+}
+
+/* ---------- the two channel case studies ---------- */
 function renderCases() {
   const box = $('#caseList'); if (!box || !X.cases) return;
   box.innerHTML = X.cases[lang()].map(c => `<article class="case">
@@ -23,106 +78,36 @@ function renderCases() {
   </article>`).join('');
 }
 
-/* ---------- behind the edit ---------- */
-const B = X.bts || [];
-const item = k => B.find(b => b.k === k);
-let unlocked = [];
-try { unlocked = JSON.parse(ls.get('mo_bts') || '[]').filter(k => item(k)); } catch (e) {}
-const rand = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-let need = unlocked.length ? rand(3, 5) : rand(2, 3), count = 0, dwell = null;
-const seenClips = new Set();
+/* ---------- process strip ---------- */
+function renderProcess() {
+  const ol = $('#procSteps'); if (!ol || !X.process) return;
+  const L = lang(), marks = L === 'ar' ? ['00:00', '24 ساعة', 'جولتين', 'التسليم'] : ['00:00', '24 h', '2 rounds', 'Delivery'];
+  ol.innerHTML = X.process[L].map((p, i) => `<li><span class="mono">${marks[i] || ''}</span><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></li>`).join('');
+}
 
-if (B.length) document.body.insertAdjacentHTML('beforeend', `
-<div class="bts-toast" id="btsToast" role="status" hidden>
-  <div><p class="bts-kicker" id="btsToastK"></p><p class="bts-toast-t" id="btsToastT"></p></div>
-  <button class="btn btn-sm" type="button" id="btsToastGo"></button>
-  <button class="bts-x" type="button" id="btsToastX">×</button>
-</div>
-<div class="bts" id="bts" role="dialog" aria-modal="true" aria-labelledby="btsH" hidden>
-  <div class="bts-box">
-    <button class="bts-x" type="button" id="btsX">×</button>
-    <p class="bts-kicker" id="btsK"></p>
-    <h3 id="btsH"></h3>
-    <p class="bts-note" id="btsNote"></p>
-    <div class="bts-pair">
-      <figure><video id="btsRaw" muted loop playsinline preload="none"></video><figcaption id="btsRawCap"></figcaption></figure>
-      <figure><video id="btsFinal" muted loop playsinline preload="none"></video><figcaption id="btsFinalCap"></figcaption></figure>
-    </div>
-    <div class="bts-tabs" id="btsTabs"></div>
-    <p class="bts-progress" id="btsProg"></p>
-  </div>
-</div>`);
+/* ---------- about: contact buttons ---------- */
+function renderAbout() {
+  const box = $('#aboutLinks'); if (!box) return;
+  const L = lang(), links = [];
+  if (C.instagram) links.push(['Instagram', C.instagram]);
+  if (C.email) links.push([L === 'ar' ? 'إيميل' : 'Email', `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(C.email)}`]);
+  if (waDigits) links.push([t('waBtn'), waLink()]);
+  box.innerHTML = links.map(l => `<a class="btn btn-ghost" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join('');
+}
 
-function progressText() {
-  const n = unlocked.length, t = B.length;
-  return (n ? T('barN').replace('{n}', n).replace('{t}', t) : T('bar0')) + ' ' + (n === t ? T('all') : T('more'));
-}
-function renderBar() {
-  const bar = $('#btsBar'); if (!bar || !B.length) return;
-  bar.hidden = false;
-  bar.innerHTML = `<p>${esc(progressText())}</p><div class="bts-chips">${B.map(b => unlocked.includes(b.k)
-    ? `<button type="button" class="bts-chip" data-k="${b.k}">${esc(b[lang()][0])}</button>`
-    : `<span class="bts-chip is-locked" aria-label="${esc(T('locked'))}">${esc(T('locked'))}</span>`).join('')}</div>`;
-  bar.querySelectorAll('button[data-k]').forEach(b => b.onclick = () => openBts(b.dataset.k));
-}
-let toastTimer = null;
-function toast(b) {
-  const el = $('#btsToast'); if (!el) return;
-  $('#btsToastK').textContent = T('kicker') + ' · ' + T('unlocked');
-  $('#btsToastT').textContent = b[lang()][0];
-  $('#btsToastGo').textContent = T('watch'); $('#btsToastX').setAttribute('aria-label', T('close'));
-  $('#btsToastGo').onclick = () => { hideToast(); openBts(b.k); };
-  el.hidden = false; requestAnimationFrame(() => el.classList.add('on'));
-  clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, 10000);
-}
-function hideToast() { const el = $('#btsToast'); if (!el) return; el.classList.remove('on'); setTimeout(() => { el.hidden = true; }, 300); }
-
-let cur = null, lastFocus = null;
-function openBts(k) {
-  const b = item(k); if (!b || !unlocked.includes(k)) return;
-  cur = k; const box = $('#bts');
-  $('#btsK').textContent = T('kicker'); $('#btsH').textContent = b[lang()][0]; $('#btsNote').textContent = b[lang()][1];
-  $('#btsRawCap').textContent = T('raw'); $('#btsFinalCap').textContent = T('final'); $('#btsX').setAttribute('aria-label', T('close'));
-  const raw = $('#btsRaw'), fin = $('#btsFinal');
-  raw.poster = `media/bts-${k}.jpg`; raw.src = `media/bts-${k}.mp4`;
-  fin.poster = `media/${k}.jpg`; fin.src = `media/${k}.mp4`;
-  [raw, fin].forEach(v => { v.preload = 'auto'; v.play().catch(() => {}); });
-  $('#btsTabs').innerHTML = B.map(x => unlocked.includes(x.k)
-    ? `<button type="button" data-k="${x.k}" aria-pressed="${x.k === k}">${esc(x[lang()][0])}</button>`
-    : `<span class="is-locked">${esc(T('locked'))}</span>`).join('');
-  $('#btsTabs').querySelectorAll('button').forEach(t => t.onclick = () => openBts(t.dataset.k));
-  $('#btsProg').textContent = progressText();
-  if (box.hidden) { lastFocus = document.activeElement; box.hidden = false; requestAnimationFrame(() => box.classList.add('on')); $('#btsX').focus(); }
-  track('bts_watch', { k });
-}
-function closeBts() {
-  const box = $('#bts'); if (!box || box.hidden) return;
-  box.classList.remove('on'); box.hidden = true; ['#btsRaw', '#btsFinal'].forEach(s => $(s).pause());
-  if (lastFocus && lastFocus.focus) lastFocus.focus();
-}
-function unlockNext(current) {
-  const locked = B.filter(b => !unlocked.includes(b.k)); if (!locked.length) return;
-  const pick = locked.find(b => b.k === current) || locked[Math.floor(Math.random() * locked.length)];
-  unlocked.push(pick.k); ls.set('mo_bts', JSON.stringify(unlocked));
-  track('bts_unlock', { k: pick.k }); toast(pick); renderBar();
-}
-if (B.length) {
-  /* a clip counts once the visitor stays on it for a moment; the unlock comes after a random number of clips */
-  document.addEventListener('mo:clip', e => {
-    clearTimeout(dwell); const k = e.detail && e.detail.k; if (!k) return;
-    dwell = setTimeout(() => {
-      if (seenClips.has(k)) return; seenClips.add(k);
-      if (++count >= need) { count = 0; need = rand(3, 5); unlockNext(k); }
-    }, 1200);
-  });
-  document.addEventListener('mo:watch', e => { const k = e.detail && e.detail.k; if (++count >= need) { count = 0; need = rand(3, 5); unlockNext(k); } });
-  $('#btsX').onclick = closeBts; $('#btsToastX').onclick = hideToast;
-  $('#bts').addEventListener('click', e => { if (e.target.id === 'bts') closeBts(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape') closeBts(); });
+/* ---------- mobile action bar: shows after the hero, hides at the brief ---------- */
+const bar = $('#mbar');
+if (bar) {
+  let heroOut = false, briefIn = false;
+  const upd = () => { const on = heroOut && !briefIn; bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', String(!on)); $$('a', bar).forEach(a => a.tabIndex = on ? 0 : -1); };
+  const cta = $('.hero-cta');
+  if (cta) new IntersectionObserver(es => { const e = es[0]; heroOut = !e.isIntersecting && e.boundingClientRect.top < 0; upd(); }).observe(cta);
+  const br = $('#brief');
+  if (br) new IntersectionObserver(es => { briefIn = es[0].isIntersecting; upd(); }, { threshold: .05 }).observe(br);
+  upd();
 }
 
 /* ---------- tagline reveal: each word turns on as it crosses 70% of the screen ---------- */
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function splitTagline() {
   const el = $('#tagline'); if (!el || el.dataset.split === el.textContent) return;
   const words = el.textContent.trim().split(/\s+/);
@@ -133,12 +118,11 @@ let ticking = false;
 function lightWords() {
   ticking = false; const el = $('#tagline'); if (!el) return;
   const line = innerHeight * .7;
-  el.querySelectorAll('.w').forEach(w => w.classList.toggle('on', reduced || w.getBoundingClientRect().top < line));
+  $$('.w', el).forEach(w => w.classList.toggle('on', reduced || w.getBoundingClientRect().top < line));
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(lightWords); } }, { passive: true });
 
-function renderAll() { renderCases(); renderBar(); splitTagline(); if (cur && !$('#bts').hidden) openBts(cur); }
+function renderAll() { renderWa(); renderPaths(); renderBrandCases(); renderCases(); renderProcess(); renderAbout(); splitTagline(); }
 new MutationObserver(renderAll).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 renderAll();
-window.MO_BTS_UNLOCK = () => unlockNext(null);   // for testing from the console
 })();

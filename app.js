@@ -5,7 +5,8 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hasGSAP = !!window.gsap && !!window.ScrollTrigger;
 const coarse = matchMedia('(pointer: coarse)').matches;
 const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
-let L = store.get('lang') || ((navigator.language || '').startsWith('ar') ? 'ar' : 'en');
+const savedL = store.get('lang');
+let L = (savedL === 'ar' || savedL === 'en') ? savedL : ((navigator.language || '').startsWith('ar') ? 'ar' : 'en');
 let F = 'all', active = -1, formState = {}, step = 0, lenis = null;
 if (reduced) document.documentElement.classList.add('reduced');
 if (hasGSAP) gsap.registerPlugin(ScrollTrigger);
@@ -90,6 +91,7 @@ function renderMore() {
   b.textContent = showAll ? t('lessWork') : `${t('moreWork')} (+${extra})`;
   b.setAttribute('aria-expanded', String(showAll));
 }
+let workNear = false;
 function buildTrack() {
   track.innerHTML = items().map((w, i) => `<div class="clipcard" data-i="${i}" data-c="${w.c}" tabindex="0" role="button" aria-label="${esc(w[L][0])}"><video src="media/${w.k}.mp4" poster="media/${w.k}.jpg" muted loop playsinline preload="none"></video><div class="bar">${w.k.toUpperCase()}.mp4${w.live ? `<b class="bar-live">${w.live.s}</b>` : ''}</div></div>`).join('');
   $$('.clipcard', track).forEach(c => {
@@ -104,7 +106,7 @@ function buildTrack() {
 function setActive(i) {
   const list = items(); if (!list.length) return;
   i = Math.max(0, Math.min(list.length - 1, i)); if (i === active) return; active = i; document.dispatchEvent(new CustomEvent('mo:clip', { detail: { k: list[i].k } }));
-  $$('.clipcard', track).forEach((c, j) => { const v = $('video', c); c.classList.toggle('on', j === i); if (j === i) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); });
+  $$('.clipcard', track).forEach((c, j) => { const v = $('video', c); c.classList.toggle('on', j === i); if (j === i) { if (workNear) { v.preload = 'auto'; v.play().catch(() => {}); } } else v.pause(); });
   const w = list[i];
   $('#nowTag').textContent = `${X.t[L]['f_' + w.c]}  ${String(i + 1).padStart(2, '0')}/${String(list.length).padStart(2, '0')}`;
   $('#nowTitle').textContent = w[L][0]; $('#nowDesc').textContent = w[L][1];
@@ -265,7 +267,7 @@ function renderDone() {
   $('#skip').hidden = true; $('#next').hidden = true;
   $('#back').style.visibility = 'visible'; $('#back').textContent = S.edit;
   const body = wa ? S.doneWa.replace('{wa}', `<span dir="ltr">+${waDigits}</span>`) : mail ? S.doneMail : S.doneNone;
-  $('#steps').innerHTML = `<div class="done"><p class="q" id="q" tabindex="-1">${S.doneH}</p><p class="help">${body}</p><p class="help">${S.doneNext}</p><div class="send">${wa ? `<a class="btn" href="${wa}" target="_blank" rel="noopener">${S.again}</a>` : ''}<button class="btn${wa ? ' btn-ghost' : ''}" type="button" id="copyBrief">${S.copy}</button>${mail ? `<a class="btn btn-ghost" href="${esc(mail)}" target="_blank" rel="noopener">${wa ? S.mailInstead : S.submitMail}</a>` : ''}</div><pre class="msg">${esc(message(false))}</pre></div>`;
+  $('#steps').innerHTML = `<div class="done"><p class="q" id="q" tabindex="-1">${S.doneH}</p><p class="help">${body}</p><p class="help">${S.doneNext}</p><div class="send">${wa ? `<a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">${S.again}</a>` : ''}<button class="btn${wa ? ' btn-ghost' : ''}" type="button" id="copyBrief">${S.copy}</button>${mail ? `<a class="btn btn-ghost" href="${esc(mail)}" target="_blank" rel="noopener">${wa ? S.mailInstead : S.submitMail}</a>` : ''}</div><pre class="msg">${esc(message(false))}</pre></div>`;
   $('#copyBrief').onclick = e => copyText(message(!!wa), e.currentTarget);
   if (C.instagram && !$('#igBrief')) {
     const send = $('#steps .send');
@@ -366,6 +368,9 @@ $('#moreWork') && ($('#moreWork').onclick = () => {
 });
 $('#lang').onclick = () => { if (step < steps().length) readStep(); L = L === 'en' ? 'ar' : 'en'; store.set('lang', L); render(); buildTrack(); };
 render(); buildTrack(); intro(); onScroll();
+new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && !workNear) { workNear = true; const v = $('.clipcard.on video'); if (v) { v.preload = 'auto'; v.play().catch(() => {}); } } }, { rootMargin: '600px 0px' }).observe($('#work'));
+/* cards elsewhere on the page (buyer paths, brand cases) open the same video window */
+document.addEventListener('mo:open', e => { const w = X.work.find(x => x.k === (e.detail || {}).k); if (w) openLB(w); });
 // rebuild the timeline only when crossing the mobile breakpoint (mobile browsers fire resize while scrolling)
 let rz, wasMobile = matchMedia('(max-width:600px)').matches;
 addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { const m = matchMedia('(max-width:600px)').matches; if (m !== wasMobile) { wasMobile = m; buildTrack(); } }, 200); });

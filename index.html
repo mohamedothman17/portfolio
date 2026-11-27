@@ -2,12 +2,21 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Video Editor for Brands, Football and AI Ads</title>
-<meta name="description" content="Video editor with 25M+ YouTube views on client videos. Brand ads, football stories and AI ads, first cut in 24 hours.">
-<meta property="og:title" content="Video Editor for Brands, Football and AI Ads">
-<meta property="og:description" content="Edits that stop the scroll. 25M+ views on YouTube.">
-<meta property="og:image" content="media/logo-square.png">
+<title>Mohamed Othman · Video editor, 25M+ YouTube views on Shorts I edited</title>
+<meta name="description" content="Mohamed Othman, video editor for brands, creators and agencies. Brand ads, football stories and AI ads. 25M+ YouTube views on Shorts I edited for two creator channels.">
+<link rel="canonical" href="https://mohamedothman17.github.io/portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohamedothman17.github.io/portfolio/">
+<meta property="og:title" content="Mohamed Othman · Video editor">
+<meta property="og:description" content="Edits that stop the scroll. 25M+ YouTube views on Shorts I edited.">
+<meta property="og:image" content="https://mohamedothman17.github.io/portfolio/media/og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mohamed Othman, video editor. Edits that stop the scroll.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mohamed Othman","jobTitle":"Video editor","url":"https://mohamedothman17.github.io/portfolio/","image":"https://mohamedothman17.github.io/portfolio/media/og-1200x630.jpg","sameAs":["https://www.instagram.com/othman00o/"],"knowsLanguage":["ar","en"],"address":{"@type":"PostalAddress","addressCountry":"EG"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Zain:wght@400;700&display=swap" rel="stylesheet">
@@ -24,7 +33,7 @@
 </div>
 
 <header class="hud">
-  <a class="hud-name" href="#top"><img src="media/logo.png" alt="" width="40" height="30"><span id="hudName">YOUR NAME</span></a>
+  <a class="hud-name" href="#top"><img src="media/logo.png" alt="" width="40" height="30"><span id="hudName">Mohamed Othman</span></a>
   <div class="hud-right">
     <span class="rec" aria-hidden="true"></span>
     <span class="tc" id="tc" aria-label="timecode">00:00:00:00</span>
@@ -38,21 +47,33 @@
 <section class="hero" aria-labelledby="h1">
   <div class="tracks" aria-hidden="true"><i>V2</i><i>V1</i><i>A1</i></div>
   <div class="hero-copy">
-    <p class="kicker" data-k="kicker"></p>
-    <h1 id="h1"><span class="clip" data-k="h1a"></span><span class="clip" data-k="h1b"></span></h1>
-    <p class="hero-sub" data-k="heroSub"></p>
-    <p class="hero-proof" data-k="heroProof"></p>
+    <p class="kicker" data-k="kicker">Mohamed Othman · video editor for brands, creators and agencies</p>
+    <h1 id="h1"><span class="clip" data-k="h1a">Edits that stop the scroll.</span><span class="clip" data-k="h1b">25M+ YouTube views on Shorts I edited.</span></h1>
+    <p class="hero-sub" data-k="heroSub">I edit brand ads, football stories and AI ads so people keep watching past the first seconds.</p>
+    <div class="stats">
+      <div class="stat"><b>25M+</b><span data-k="st1l"></span></div>
+      <div class="stat"><b>2,335,635</b><span data-k="st2l"></span></div>
+      <div class="stat"><b data-k="st3v">24 h</b><span data-k="st3l"></span></div>
+    </div>
+    <p class="stat-foot" data-k="heroProof"></p>
     <div class="hero-cta">
-      <a class="btn magnetic" href="#brief" data-k="cta1"></a>
-      <a class="btn btn-ghost magnetic" href="#work" data-k="cta2"></a>
+      <a class="btn magnetic" href="#brief" data-k="cta1">Start my project</a>
+      <a class="btn btn-ghost wa-btn" id="heroWa" href="#brief" target="_blank" rel="noopener"><img src="media/icons/whatsapp.svg" alt="" width="20" height="20"><span data-k="waBtn">WhatsApp</span></a>
     </div>
     <p class="hero-note" data-k="heroNote"></p>
     <div class="hero-contacts" id="heroContacts"></div>
+    <noscript><p class="noscript">Email: mohamedothmanai.edit@gmail.com · WhatsApp: +201027886089</p></noscript>
   </div>
   <div class="hero-stack" id="stack" aria-hidden="true">
-    <video class="reel" src="media/reel.mp4" poster="media/reel.jpg" muted loop playsinline preload="auto"></video>
+    <video class="reel" src="media/reel.mp4" poster="media/reel.jpg" muted loop playsinline preload="metadata"></video>
   </div>
   <p class="reel-cap" data-k="reelCap"></p>
+  <div class="paths" id="paths">
+    <p class="paths-q" data-k="pathsQ"></p>
+    <div class="paths-tabs" role="tablist" id="pathTabs"></div>
+    <div class="paths-row" id="pathRow"></div>
+    <p class="paths-proof" id="pathProof"></p>
+  </div>
   <div class="playhead" id="playhead" aria-hidden="true"></div>
 </section>
 
@@ -112,7 +133,24 @@
   </div>
   </div>
   <div class="more wrap"><button class="btn btn-ghost" id="moreWork" type="button" hidden></button></div>
-  <div class="bts-bar wrap" id="btsBar" hidden></div>
+</section>
+
+<!-- BRAND ADS: raw to final, open for everyone -->
+<section class="bcases wrap" id="brandcases" aria-labelledby="bcH">
+  <div class="sec-head">
+    <p class="kicker" data-k="bcK"></p>
+    <h2 id="bcH" data-k="bcH"></h2>
+  </div>
+  <div class="bc-list" id="bcList"></div>
+  <div class="hooks">
+    <h3 data-k="hkH"></h3>
+    <p class="lede" data-k="hkS"></p>
+    <div class="hk-grid">
+      <figure><video src="media/hookA.mp4" poster="media/hookA.jpg" muted loop playsinline preload="none" class="lazyplay"></video><figcaption data-k="hkA"></figcaption></figure>
+      <figure><video src="media/hookB.mp4" poster="media/hookB.jpg" muted loop playsinline preload="none" class="lazyplay"></video><figcaption data-k="hkB"></figcaption></figure>
+      <figure><video src="media/hookC.mp4" poster="media/hookC.jpg" muted loop playsinline preload="none" class="lazyplay"></video><figcaption data-k="hkC"></figcaption></figure>
+    </div>
+  </div>
 </section>
 
 <!-- CASES: two channels in numbers -->
@@ -130,6 +168,32 @@
   <div class="proof-grid" id="proofList"></div>
 </section>
 
+<!-- ABOUT: who is behind the edits -->
+<section class="about" id="about" aria-labelledby="abH">
+  <div class="wrap about-grid">
+    <div class="about-photo"><img src="media/logo-square.png" alt="Mohamed Othman logo" width="512" height="512" loading="lazy"></div>
+    <div>
+      <p class="kicker" data-k="abK"></p>
+      <h2 id="abH">Mohamed Othman</h2>
+      <p class="about-bio" data-k="abBio"></p>
+      <div class="about-facts">
+        <div><b data-k="abLangH"></b><span data-k="abLang"></span></div>
+        <div><b data-k="abBaseH"></b><span data-k="abBase"></span></div>
+      </div>
+      <div class="about-tools"><span>Premiere Pro</span><span>After Effects</span><span>Photoshop</span><span>Audition</span><span>Blender</span><span>Kling</span><span>Seedance</span><span>Veo</span><span>Remotion</span><span>Topaz Video AI</span></div>
+      <div class="about-links" id="aboutLinks"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS: from brief to delivery -->
+<section class="process2 wrap" id="process" aria-labelledby="procH2">
+  <p class="kicker" data-k="procK"></p>
+  <h2 id="procH2" data-k="procH2"></h2>
+  <p class="proc-status" data-k="procStatus"></p>
+  <ol class="proc-steps" id="procSteps"></ol>
+</section>
+
 <!-- SERVICES: five core services, then the low risk promise -->
 <section class="services wrap" id="services" aria-labelledby="svcH">
   <div class="sec-head">
@@ -143,6 +207,7 @@
     <h2 id="fairH" data-k="fairH"></h2>
     <ul id="fairList"></ul>
   </div>
+  <div class="extra1"><b data-k="exH"></b><span class="opt" data-k="ex1"></span><span class="opt" data-k="ex2"></span><span class="opt" data-k="ex3"></span><small data-k="exNote"></small></div>
 </section>
 
 <!-- FAQ -->
@@ -192,6 +257,11 @@
   </div>
 </div>
 
+<div class="mbar" id="mbar" aria-hidden="true">
+  <a class="btn" href="#brief" data-k="cta1">Start my project</a>
+  <a class="btn btn-ghost" id="mbarWa" href="#brief" target="_blank" rel="noopener"><img src="media/icons/whatsapp.svg" alt="" width="20" height="20"><span data-k="waBtn">WhatsApp</span></a>
+</div>
+
 <script src="config.js"></script>
 <script src="content.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
@@ -199,7 +269,6 @@
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="app.js"></script>
 <script src="analytics.js"></script>
-<script src="discount.js"></script>
 <script src="extras.js"></script>
 </body>
 </html>
