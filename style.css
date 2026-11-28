@@ -1022,3 +1022,7 @@ html[lang=ar] .bc-labels span{letter-spacing:0;text-transform:none;font-size:13p
 /* load speed: the slate lifts by itself after ~2 s even if the scripts are slow (app.js skips the entrance then) */
 .slate{animation:slateLift .4s ease 1.8s forwards}
 @keyframes slateLift{to{opacity:0;visibility:hidden;pointer-events:none}}
+
+/* thumbnails as their own section, right after the work timeline */
+.thumbsec{padding-block:clamp(70px,9vw,120px)}
+.thumbsec .th-sets{text-align:start}
