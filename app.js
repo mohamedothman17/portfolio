@@ -37,6 +37,8 @@ function render() {
   if ($('#markers')) $('#markers').innerHTML = X.process[L].map((p, i) => `<li><span class="mtc">${['00:00:00:00', '00:00:48:00', '00:01:12:00', '00:02:00:00'][i]}</span><h3>${p[0]}</h3><p>${p[1]}</p></li>`).join('');
   $('#faqList').innerHTML = X.faq[L].map(q => `<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
   if ($('#lfFacts') && X.lfFacts) $('#lfFacts').innerHTML = X.lfFacts[L].map(f => `<li>${f}</li>`).join('');
+  if ($('#thumbSets') && X.thumbs) $('#thumbSets').innerHTML = X.thumbs.map(s => { const w = s.k ? X.work.find(x => x.k === s.k) : null; const h = w ? w[L][0] : s[L]; if (!h) return ''; const [iw, ih] = s.sq ? [720, 720] : [1280, 720]; return `<div class="th-set"><div class="th-head"><h4>${h}</h4>${w ? `<button class="link th-watch" type="button" data-w="${s.k}">${t('watch')}</button>` : ''}</div><div class="thumbs${s.sq ? ' thumbs--sq' : ''}">${s.v.map(v => `<figure><a href="media/thumbs/${v.f}" target="_blank" rel="noopener" aria-label="${esc(`${t('thOpen')}: ${v[L]}`)}"><img src="media/thumbs/${v.f}" alt="${esc(`${h}${L === 'ar' ? '، ' : ', '}${v[L]}: ${v.txt}`)}" width="${iw}" height="${ih}" loading="lazy" decoding="async"></a><figcaption>${v[L]}</figcaption></figure>`).join('')}</div></div>`; }).join('');
+  $$('#thumbSets .th-watch').forEach(b => b.onclick = () => { const w = X.work.find(x => x.k === b.dataset.w); if (w) openLB(w); });
   if ($('#proofList') && X.proof) $('#proofList').innerHTML = X.proof[L].map(p => `<figure class="pcard"><a href="media/${p.img}" target="_blank" rel="noopener" aria-label="${esc(t('prOpen'))}"><img src="media/${p.img}" alt="" loading="lazy"></a><blockquote>${p.q}</blockquote><figcaption>${p.who}</figcaption></figure>`).join('');
   renderContacts(); renderStep();
   $('#footText').textContent = t('foot');
@@ -326,10 +328,13 @@ $$('.lazyplay').forEach(v => io.observe(v));
 function intro() {
   const stackVids = $$('#stack video');
   if (!hasGSAP || reduced) { $('#slate').remove(); stackVids.forEach(v => v.play().catch(() => {})); return; }
+  // slow connection: the CSS safety net (style.css, .slate) has already lifted the slate, so skip the entrance and show the page as it is
+  if (performance.now() > 1800) { const s = $('#slate'); if (s) s.remove(); stackVids.forEach(v => v.play().catch(() => {})); }
+  else {
   const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
   const o = { s: 0 };
-  tl.to(o, { s: 1.0, duration: .9, ease: 'none', onUpdate: () => $('#slateTc').textContent = fmt(o.s) })
-    .to('#slate', { yPercent: -100, duration: .8, ease: 'power3.inOut' })
+  tl.to(o, { s: 1.0, duration: .55, ease: 'none', onUpdate: () => $('#slateTc').textContent = fmt(o.s) })
+    .to('#slate', { yPercent: -100, duration: .6, ease: 'power3.inOut' })
     .set('#slate', { display: 'none' })
     .from('h1 .clip', { xPercent: L === 'ar' ? -60 : 60, opacity: 0, duration: 1, stagger: .12 }, '-=.35')
     .fromTo('h1 .clip', { fontVariationSettings: '"wdth" 125' }, { fontVariationSettings: '"wdth" 70', duration: 1.2, stagger: .12, ease: 'expo.out' }, '<')
@@ -339,6 +344,7 @@ function intro() {
     .to('#playhead', { x: () => innerWidth + 20, duration: 1.6, ease: 'power2.inOut', onUpdate() { const x = gsap.getProperty('#playhead', 'x'); stackVids.forEach(v => { const r = v.getBoundingClientRect(); if (x >= r.left && v.paused) v.play().catch(() => {}); }); } }, '-=.5')
     .to('#playhead', { opacity: 0, duration: .2 })
     .add(() => stackVids.forEach(v => v.paused && v.play().catch(() => {})));
+  }
   // mouse parallax on the stack
   if (!coarse) addEventListener('pointermove', e => { const dx = (e.clientX / innerWidth - .5), dy = (e.clientY / innerHeight - .5); gsap.to('#stack', { rotateY: dx * 3, rotateX: -dy * 2, duration: .8, ease: 'power3.out', overwrite: 'auto' }); });
   // headings reveal once

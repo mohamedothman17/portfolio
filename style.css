@@ -1003,3 +1003,22 @@ html[lang=ar] .proc-steps li{padding:22px 0 0 22px}
 html[lang=ar] .bc-labels span{letter-spacing:0;text-transform:none;font-size:13px}
 .bc{grid-template-columns:minmax(0,520px) 1fr}
 @media (max-width:800px){.bc{grid-template-columns:1fr}}
+
+/* thumbnail proof: two Test & compare sets, under the hook test */
+.th-sets{display:grid;gap:clamp(28px,4vw,44px);margin-top:8px}
+.th-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px}
+.th-head h4{font-family:var(--display);font-size:clamp(18px,2vw,22px);font-weight:700;letter-spacing:-.01em;margin:0}
+.th-watch{font-weight:600;padding:0}
+.thtest .thumbs{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.thtest .thumbs a{display:block;border-radius:14px}
+.thtest .thumbs a:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.thtest .thumbs img{height:auto;background:#111;box-shadow:0 14px 30px -18px rgba(0,0,0,.45)}
+.thtest .thumbs figcaption{font-family:var(--body);font-size:14px;font-weight:600;color:var(--paper);margin-top:8px}
+@media (max-width:600px){.thtest .thumbs{grid-template-columns:repeat(3,82%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.thtest .thumbs figure{scroll-snap-align:start}}
+.thtest .thumbs--sq{max-width:780px}
+.thtest .thumbs--sq img{aspect-ratio:1/1}
+@media (max-width:600px){.thtest .thumbs--sq{grid-template-columns:repeat(3,70%)}}
+
+/* load speed: the slate lifts by itself after ~2 s even if the scripts are slow (app.js skips the entrance then) */
+.slate{animation:slateLift .4s ease 1.8s forwards}
+@keyframes slateLift{to{opacity:0;visibility:hidden;pointer-events:none}}

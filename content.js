@@ -10,6 +10,22 @@ paths: {"brand": ["deliveroo", "eyewa", "noonad"], "creator": ["greatest", "what
 bcases: [{"k": "noon", "raw": {"en": "Phone footage of the creator talking, several long takes.", "ar": "لقطات جوال لصانع المحتوى وهو يتكلم، كذا لقطة طويلة."}, "did": {"en": "Cut into a talking head ad, with the product, captions and sound placed into the talk.", "ar": "صارت إعلان كلام مباشر، والمنتج والكابشن والصوت داخل الكلام."}}, {"k": "eyewa", "nowatch": true, "raw": {"en": "Horizontal 4K shot in the store.", "ar": "لقطات 4K عرضية من المحل."}, "did": {"en": "Turned into a vertical ad with a hook, on screen text and pace.", "ar": "صارت إعلان طولي بهوك وكتابة على الشاشة وإيقاع."}}, {"k": "deepal", "raw": {"en": "Shots of the car and the creator, as I received them.", "ar": "لقطات السيارة وصانع المحتوى مثل ما وصلتني."}, "did": {"en": "Cut into the ad, with on screen text, sound design and a football match placed on the car screen.", "ar": "صارت إعلان بكتابة على الشاشة ومؤثرات صوت، وماتش كورة على شاشة السيارة."}}, {"k": "deliveroo", "raw": {"en": "A long take of the creator talking.", "ar": "لقطة طويلة لصانع المحتوى وهو يتكلم."}, "did": {"en": "Cut down into the ad, with illustrated players, the app on screen and the bag recoloured in Deliveroo colours.", "ar": "صارت إعلان، ومعاه لاعبين مرسومين والتطبيق على الشاشة، والكيس بألوان Deliveroo."}}],
 proof: {"en": [{"img": "proof1.jpg", "q": "“First, tell him thank you, you did not fall short.” Then: “No, it is all fine. On the contrary, let him edit at his own pace so the best work comes out.” (forwarded messages)", "who": "Shared by Mahmoud Fahmawy, creator"}, {"img": "proof2.jpg", "q": "I asked how likely he is to recommend me, from 1 to 10. The reply: “Honestly, 10.” (forwarded message)", "who": "Shared by Mahmoud Fahmawy, creator"}, {"img": "proof3.jpg", "q": "“Honestly, I am the one who is happy, in all honesty. God willing, we keep going together.” A later message, after his notes, ends with “10/10”.", "who": "Ibrahim, football creator"}], "ar": [{"img": "proof1.jpg", "q": "«اول اشي احكيلو شكرا الك و ما قصرت» و«و لا كلو تمام بالعكس خلي يمنتج على راحتو عشان يطلع احلى شغل» (رسائل محوّلة)", "who": "أرسلها محمود فهماوي، صانع محتوى"}, {"img": "proof2.jpg", "q": "سألته من 1 لـ 10 قد إيه يرشحني لحد ثاني، ورد: «والله ١٠» (رسالة محوّلة)", "who": "أرسلها محمود فهماوي، صانع محتوى"}, {"img": "proof3.jpg", "q": "«والله انا الي يسعدني صراحة بكل امانه، ان شاء الله مكملين مع بعض». ورسالة بعدها، بعد ملاحظاته، آخرها «10/10».", "who": "إبراهيم، صانع محتوى كورة"}]},
 lfFacts: { en: ['5:41 long', '16:9 for YouTube', 'Data cards with sources', 'English captions'], ar: ['مدته 5:41', '16:9 ليوتيوب', 'كروت أرقام بالمصدر', 'كابشن إنجليزي'] },
+/* Thumbnail proof: 2 sets x 3 versions, 1280x720, made from frames of the two videos (k = the work item, so the title and video stay in sync). txt = the words on the image. */
+thumbs: [
+ {k:'arsenal', v:[
+  {f:'arsenal-a.jpg', txt:'Why a cannon?', en:'A · the question', ar:'A · السؤال'},
+  {f:'arsenal-b.jpg', txt:'Gun factory?', en:'B · the origin, as a question', ar:'B · الأصل كسؤال'},
+  {f:'arsenal-c.jpg', txt:'What happened in 1886?', en:'C · the mystery', ar:'C · اللغز'}]},
+ {k:'madrid', v:[
+  {f:'madrid-a.jpg', txt:'Official member', en:'A · the status', ar:'A · العضوية'},
+  {f:'madrid-b.jpg', txt:'Worth it?', en:'B · the question', ar:'B · السؤال'},
+  {f:'madrid-c.jpg', txt:'What do members get?', en:'C · a new promise, closer crop', ar:'C · وعد جديد ولقطة أقرب'}]},
+ /* client work, made by the owner (confirmed 28 Nov 2026): square reel covers, one look across the series. The scenes are AI-made, so the heading says so. No k, so no video button. */
+ {sq:1, en:"Covers for a client's AI tutorial reels · one style for the series, scenes made with AI tools", ar:'أغلفة لريلز عميل بيشرح أدوات AI · شكل واحد للسلسلة، والمشاهد معمولة بأدوات AI', v:[
+  {f:'alaa-paris.jpg', txt:'How to do this?', en:'Paris', ar:'باريس'},
+  {f:'alaa-hologram.jpg', txt:'How to do this?', en:'Hologram', ar:'هولوجرام'},
+  {f:'alaa-eye.jpg', txt:'How to do this?', en:'The eye', ar:'العين'}]}
+],
 work: [
  {k:'greatest', c:'football', full:'', live:{"u": "https://www.youtube.com/shorts/Yb8S4bpxvUk", "en": "429,771 views on YouTube", "ar": "429,771 مشاهدة على يوتيوب", "s": "430K views"}, en:["Who is the most complete coach? · football story", "Three coaches compared on one animated scoreboard that fills in, category by category."], ar:["مين الأشمل والأفضل تاريخياً؟ · قصة كورة", "مقارنة بين ثلاث مدربين على لوحة نقاط متحركة تتعبى قسم قسم."]},
  {k:'whatif', c:'football', full:'', live:{"u": "https://www.youtube.com/shorts/e4uyOYRMppU", "en": "247,881 views on YouTube", "ar": "247,881 مشاهدة على يوتيوب", "s": "248K views"}, en:["What if, my dear… · football story", "Imagined scenarios with player cut outs and kinetic Arabic captions, like Messi in the Premier League."], ar:["ماذا لو يا عزيزي… · قصة كورة", "سيناريوهات خيالية بقص صور اللاعبين وكابشن عربي متحرك، مثل ميسي في الدوري الإنجليزي."]},
@@ -52,9 +68,9 @@ work: [
 ],
 t: {
  en: {
-  exNote:'Same for everyone. Mention it in your brief.',
+  exNote:'Same for everyone. Mention it in your brief. New thumbnails are a separate paid add-on, with 3 versions to test.',
   ex3:'A version for another platform',
-  ex2:'A custom thumbnail',
+  ex2:'A thumbnail teardown: one concrete fix for your latest thumbnail',
   ex1:'A second hook version',
   exH:'First project: pick one extra',
   procStatus:'I read every brief myself and reply with questions and a written price.',
@@ -103,7 +119,8 @@ t: {
   hookB:"Opening B: the date",
   hookC:"Opening C: the question",
   thH:"Thumbnails built to be tested",
-  thSub:"Three options for the same video, ready for YouTube Test and Compare or for your reel covers. You keep the one people click.",
+  thSub:"Two sets made from frames of my own videos. Each is one idea in three versions for YouTube Test & compare, which shows each version to part of your viewers and keeps the one with the most watch time.",
+  thOpen:'Open full size',
   edH:'Why my edits hold attention: I studied psychology before I cut a single frame.',
   edSub:'Every cut decides whether someone keeps watching. I studied why people stop scrolling and why they stay, and I build each opening on it.',
   bnH:"What you get when you work with me",
@@ -131,9 +148,9 @@ t: {
   foot:'Based in Egypt (Cairo time). Working with clients in the Gulf, and open to projects in Europe and the US.'
  },
  ar: {
-  exNote:'نفسها للكل. اذكرها في البريف.',
+  exNote:'نفسها للكل. اذكرها في البريف. تصميم صور مصغرة جديدة إضافة مدفوعة لوحدها، بثلاث نسخ للاختبار.',
   ex3:'نسخة لمنصة ثانية',
-  ex2:'صورة مصغرة مخصصة',
+  ex2:'مراجعة لصورتك المصغرة: تعديل واحد واضح لآخر صورة عندك',
   ex1:'نسخة هوك ثانية',
   exH:'أول مشروع: اختار إضافة وحدة',
   procStatus:'أقرأ كل بريف بنفسي وأرد بأسئلة وسعر مكتوب.',
@@ -182,7 +199,8 @@ t: {
   hookB:"البداية B: الموعد",
   hookC:"البداية C: السؤال",
   thH:"صور مصغرة جاهزة للاختبار",
-  thSub:"ثلاث خيارات لنفس الفيديو، جاهزة لاختبار Test and Compare في يوتيوب أو كغلاف للريلز. وتعتمد اللي الناس تضغط عليه.",
+  thSub:"مجموعتين من لقطات فيديوهاتي. كل مجموعة فكرة وحدة بثلاث نسخ لاختبار <bdi dir='ltr'>Test&nbsp;&amp;&nbsp;compare</bdi> في يوتيوب: يعرض كل نسخة لجزء من جمهورك، ويثبّت النسخة اللي جابت أكثر وقت مشاهدة.",
+  thOpen:'افتح الصورة بحجمها الكامل',
   edH:'ليش مونتاجي يمسك الانتباه؟ درست علم النفس قبل ما أقص أول لقطة.',
   edSub:'كل قطع يقرر إذا المشاهد بيكمل أو لا. درست ليش الناس توقف السكرول وليش تكمل، وأبني كل بداية على هذا.',
   bnH:"وش تاخذ لما تشتغل معي",
