@@ -19,5 +19,5 @@ window.CONFIG = {
   behance: "",      // https://www.behance.net/yourname
   x: "",            // https://x.com/yourname
   calendly: "",      // لو عندك لينك حجز مكالمة
-  umami: ""        // عداد الزيارات: الصق هنا Website ID من حساب Umami المجاني، وسيبه فاضي لو مش عايز عداد
+  umami: "8fd6e960-229d-4ecf-817f-e04b5285a7c3"        // عداد الزيارات: الصق هنا Website ID من حساب Umami المجاني، وسيبه فاضي لو مش عايز عداد
 };
