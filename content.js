@@ -128,7 +128,7 @@ t: {
   title:'Video editor, 25M+ YouTube views on Shorts I edited', navCta:'Start my project',
   kicker:'Mohamed Othman · video editor for brands, creators and agencies',
   h1a:'Edits that stop the scroll.', h1b:'25M+ YouTube views on Shorts I edited.',
-  heroSub:'I edit brand ads, football stories and AI ads so people keep watching past the first seconds. For brands and creators in the Gulf, and open to projects in Europe and the US.',
+  heroSub:'I edit brand ads, football stories and AI ads so people keep watching past the first seconds. Available now for new projects with brands and creators in the Gulf, Europe and the US.',
   heroNote:'First cut within 24 hours of your footage for short videos. Longer, 3D or AI work gets a date in your quote. Fixed price in writing before any work starts.',
   cta1:'Start my project', cta2:'Watch the work', concept1:"AI concepts: Lay's, Tesla",
   probH:'You paid for the shoot. People scrolled past before the product showed up.',
@@ -145,7 +145,7 @@ t: {
   briefH:'Send your brief. Short videos get a first cut within 24 hours of your footage.', briefSub:'Five short steps. Most are one tap. You see the full message before anything is sent.',
   back:'Back', next:'Next', full:'Open the full video', close:'Close', orDirect:'Prefer to message directly?',
   waHello:'Hello, I found your portfolio and I would like to talk about a video project.',
-  foot:'Based in Egypt (Cairo time). Working with clients in the Gulf, and open to projects in Europe and the US.'
+  foot:'Based in Egypt (Cairo time). Available for new projects with clients in the Gulf, Europe and the US.'
  },
  ar: {
   exNote:'نفسها للكل. اذكرها في البريف. تصميم صور مصغرة جديدة إضافة مدفوعة لوحدها، بثلاث نسخ للاختبار.',
@@ -208,7 +208,7 @@ t: {
   title:'مونتير بأكثر من 25 مليون مشاهدة يوتيوب لشورتس منتجتها', navCta:'ابدأ مشروعي',
   kicker:'محمد عثمان · مونتير للبراندات وصناع المحتوى والوكالات',
   h1a:'مونتاج يوقف السكرول.', h1b:'+25 مليون مشاهدة يوتيوب لشورتس منتجتها.',
-  heroSub:'أمنتج إعلانات البراندات وقصص الكورة وإعلانات الـ AI عشان الناس تكمل الفيديو بعد أول ثواني. لبراندات وصناع محتوى في الخليج، ومفتوح لمشاريع من أوروبا وأمريكا.',
+  heroSub:'أمنتج إعلانات البراندات وقصص الكورة وإعلانات الـ AI عشان الناس تكمل الفيديو بعد أول ثواني. متاح دلوقتي لمشاريع جديدة مع براندات وصناع محتوى من الخليج وأوروبا وأمريكا.',
   heroNote:'أول نسخة خلال 24 ساعة من استلام اللقطات للفيديو القصير، والفيديو الطويل أو الـ 3D أو الـ AI ياخذ موعد في عرض السعر. وسعر ثابت مكتوب قبل ما يبدأ أي شغل.',
   cta1:'ابدأ مشروعي', cta2:'شوف الشغل', concept1:"أفكار AI: Lay's وTesla",
   probH:'دفعت على التصوير، والناس عدّت قبل ما يظهر المنتج.',
@@ -225,7 +225,7 @@ t: {
   briefH:'أرسل البريف، والفيديو القصير توصلك أول نسخة منه خلال 24 ساعة من استلام اللقطات.', briefSub:'خمس خطوات قصيرة، وأغلبها ضغطة وحدة. تشوف الرسالة كاملة قبل ما ينرسل أي شي.',
   back:'رجوع', next:'التالي', full:'افتح الفيديو كامل', close:'إغلاق', orDirect:'تفضل تراسلني مباشرة؟',
   waHello:'السلام عليكم، شفت أعمالك وحاب أتكلم معك عن مشروع فيديو.',
-  foot:'مقيم في مصر (بتوقيت القاهرة)، وأشتغل مع عملاء في الخليج، ومفتوح لمشاريع من أوروبا وأمريكا.'
+  foot:'مقيم في مصر (بتوقيت القاهرة)، ومتاح لمشاريع جديدة مع عملاء من الخليج وأوروبا وأمريكا.'
  }
 },
 forList: {
