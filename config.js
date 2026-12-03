@@ -18,6 +18,7 @@ window.CONFIG = {
   linkedin: "",     // https://www.linkedin.com/in/yourname
   behance: "",      // https://www.behance.net/yourname
   x: "",            // https://x.com/yourname
-  calendly: "",      // لو عندك لينك حجز مكالمة
+  calendly: "",
+  slots: "",        // عدد المشاريع اللي تقدر تاخدها الأسبوع ده (مثال: 2). اكتبه بس لو حقيقي وحدّثه كل أسبوع؛ فاضي = جملة «أستقبل مشاريع جديدة هذا الأسبوع» من غير رقم      // لو عندك لينك حجز مكالمة
   umami: "8fd6e960-229d-4ecf-817f-e04b5285a7c3"        // عداد الزيارات: الصق هنا Website ID من حساب Umami المجاني، وسيبه فاضي لو مش عايز عداد
 };

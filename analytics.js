@@ -26,7 +26,8 @@ document.addEventListener('click', e => {
   else if (a.matches('a[href^="mailto:"], a[href*="mail.google.com"]')) moTrack('contact_email', { from });
   else if (a.matches('#mailInstead')) moTrack('brief_sent_email');
   else if (a.matches('#next')) moTrack('brief_next', { step: ($('#stepCount') || {}).textContent || '' });
-  else if (a.matches('#moreWork')) moTrack('work_more');
+  else if (a.matches('.js-arch')) moTrack('work_more', { from, g: a.dataset.g });
+  else if (a.matches('#archBrief')) moTrack('archive_brief');
   else if (a.matches('#filters button')) moTrack('work_filter', { f: a.dataset.f });
   else if (a.matches('.case-link')) moTrack('case_channel', { c: a.dataset.c });
   else if (a.matches('#nowOpen')) moTrack('work_watch');

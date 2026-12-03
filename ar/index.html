@@ -27,7 +27,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="../media/favicon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../media/favicon.png">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="stylesheet" href="../v4.css">
 </head>
 <body>
@@ -37,7 +38,7 @@
 
 <header class="bar">
   <div class="wrap bar-row">
-    <a class="brand" href="#top"><img src="../media/logo-square.png" alt=""><span>Mohamed Othman</span></a>
+    <a class="brand" href="#top"><img src="../media/logo-mo.svg" alt="" width="28" height="28"><span>Mohamed Othman</span></a>
     <div class="tc" aria-label="موقعك في الصفحة كتايم كود"><i class="rec" aria-hidden="true"></i><span id="tc">00:00:00:00</span></div>
     <nav class="ruler" id="ruler" aria-label="الأقسام"><div class="ruler-track"></div><div class="ruler-fill" id="rulerFill"></div></nav>
     <div class="bar-act">
@@ -54,7 +55,7 @@
 <section class="hero" data-seq="hook" data-label-en="Opening" data-label-ar="الافتتاحية">
   <div class="wrap hero-grid">
     <div>
-      <p class="kicker" data-t="kicker">مونتير للعلامات التجارية والوكالات وصنّاع المحتوى. مقيم في مصر بتوقيت القاهرة، ويعمل مع الخليج وأوروبا وأمريكا.</p>
+      <p class="kicker" data-t="kicker">مونتير للعلامات التجارية والوكالات وصنّاع المحتوى. مقيم في مصر بتوقيت القاهرة، وأعمل مع الخليج وأوروبا وأمريكا.</p>
       <h1 data-t="h1">دفعت تكلفة التصوير والإعلان، فلا تخسر المشاهد في أول ثانيتين.</h1>
       <p class="lede" data-t="lede">أُمنتج إعلانات العلامات التجارية وقصص كرة القدم وإعلانات الذكاء الاصطناعي، ليواصل الناس المشاهدة بعد الثواني الأولى. اختر من أنت، وتعرض الصفحة الأعمال الأقرب إليك أولاً.</p>
       <div class="who" role="group" aria-label="لمن هذه الصفحة">
@@ -69,7 +70,7 @@
       </div>
     </div>
     <div class="monitor" aria-label="شاشة العرض">
-      <div class="mon-top"><b id="monName">Selects</b><span class="mono" id="monTc">00:00:00:00</span></div>
+      <div class="mon-top"><b id="monName" data-t="selects">المختارات</b><span class="mono" id="monTc">00:00:00:00</span></div>
       <div class="screen">
         <video id="heroVid" muted playsinline autoplay preload="metadata"></video>
         <i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i>
@@ -138,7 +139,8 @@
       <h2 data-t="selH">مختاراتي.</h2>
       <p data-t="selP">ستة أعمال أبدأ بها: إعلانات حقيقية، ومشاهد بالذكاء الاصطناعي، ومؤثرات بصرية للسيارات، وموشن جرافيك. مرّر أو اضغط للتشغيل.</p>
     </div>
-    <div class="selects" id="selGrid"></div>
+    <div class="selects" id="selGrid"><!--pre--><button class="sel" data-k="deepal"><div class="thumb"><img src="../media/deepal.jpg" alt="" loading="lazy"><video data-src="../media/deepal.mp4" poster="../media/deepal.jpg" muted="" playsinline="" loop="" preload="none"></video></div>       <div class="sel-b"><span>سيارات</span><h3>ديبال G318 · إعلان سيارة</h3><p>تصوير داخل السيارة والمعرض: المدى والمقصورة والقيادة، مع نصوص متحركة متناغمة مع الإيقاع.</p></div></button><button class="sel" data-k="deliveroo"><div class="thumb"><img src="../media/deliveroo.jpg" alt="" loading="lazy"><video data-src="../media/deliveroo.mp4" poster="../media/deliveroo.jpg" muted="" playsinline="" loop="" preload="none"></video></div>       <div class="sel-b"><span>إعلانات</span><h3>Deliveroo · توقع مباراة كأس العالم</h3><p>صيغة توقع المباراة مع لاعبين بأسلوب الأنمي، والتطبيق جزء من القصة ليصبح الطلب جزءاً من اللعبة.</p></div></button><button class="sel" data-k="lays"><div class="thumb"><img src="../media/lays.jpg" alt="" loading="lazy"><video data-src="../media/lays.mp4" poster="../media/lays.jpg" muted="" playsinline="" loop="" preload="none"></video></div>       <div class="sel-b"><span>الذكاء الاصطناعي</span><h3>Lay’s كأس العالم · فكرة إعلان بالذكاء الاصطناعي</h3><p>المقدّم داخل ملاعب وجماهير مولّدة بالذكاء الاصطناعي، بإيقاع يقارب 69 قطعاً في الدقيقة.</p></div></button><button class="sel" data-k="tesla"><div class="thumb"><img src="../media/tesla.jpg" alt="" loading="lazy"><video data-src="../media/tesla.mp4" poster="../media/tesla.jpg" muted="" playsinline="" loop="" preload="none"></video></div>       <div class="sel-b"><span>سيارات</span><h3>Tesla · فكرة إعلان بالذكاء الاصطناعي</h3><p>السيارة ترتفع وسط الدخان، ثم يبدأ المقدّم.</p></div></button><button class="sel" data-k="arsenal"><div class="thumb"><img src="../media/arsenal.jpg" alt="" loading="lazy"><video data-src="../media/arsenal.mp4" poster="../media/arsenal.jpg" muted="" playsinline="" loop="" preload="none"></video></div>       <div class="sel-b"><span>كرة القدم</span><h3>أرسنال · قصة المدفع</h3><p>تاريخ النادي على After Effects: تحريك الشعار وبطاقات أرشيفية وخط زمني.</p></div></button><button class="sel" data-k="v10car"><div class="thumb"><img src="../media/v10car.jpg" alt="" loading="lazy"><video data-src="../media/v10car.mp4" poster="../media/v10car.jpg" muted="" playsinline="" loop="" preload="none"></video></div>       <div class="sel-b"><span>سيارات</span><h3>لاندكروزر · تعديل بالذكاء الاصطناعي</h3><p>لاندكروزر عادية تتحول إلى نسخة للطرق الوعرة بالذكاء الاصطناعي، لقطة بعد لقطة.</p></div></button><!--/pre--></div>
+    <div class="gateway" id="gateway"><!--pre--><p>تبحث عن أسلوب محدد؟ تصفّح باقي الأرشيف (<bdi class="n" dir="ltr">34</bdi> عملاً إضافياً):</p><div class="gw-pills"><a class="gw-pill js-arch" href="#archive" data-g="brand">إعلانات البراندات</a><a class="gw-pill js-arch" href="#archive" data-g="aicars">الذكاء الاصطناعي والسيارات</a><a class="gw-pill js-arch" href="#archive" data-g="football">قصص كرة القدم</a><a class="gw-pill js-arch" href="#archive" data-g="anim">أنيميشن و3D</a><a class="gw-pill js-arch" href="#archive" data-g="vlog">فلوجات</a><a class="gw-pill js-arch" href="#archive" data-g="all">الكل (<bdi class="n" dir="ltr">40</bdi>)</a></div><!--/pre--></div>
   </div>
 </section>
 
@@ -211,7 +213,7 @@
       <p data-t="offerP">لكل مشروع سعر واحد ثابت ومكتوب قبل البدء، يحدده الطول والأسلوب والموعد.</p>
     </div>
     <p class="avail"><i></i><span data-t="avail">أستقبل مشاريع جديدة هذا الأسبوع، وأول نسخة خلال 24 ساعة من وصول اللقطات للفيديوهات القصيرة.</span></p>
-    <div class="offers" id="offers"></div>
+    <div class="offers" id="offers"><!--pre--><article class="offer "><span class="tag">ابدأ من هنا</span><h3>تجربة: فيديو قصير واحد</h3><ul><li>فيديو قصير أو إعلان واحد من لقطاتك</li><li>أول نسخة خلال 24 ساعة من وصول اللقطات</li><li>جولتا تعديل</li><li>إضافة لأول مشروع، تختار واحدة: بداية ثانية، أو مراجعة للصورة المصغرة، أو مقاس لمنصة أخرى</li></ul><p class="unit">عرض سعر ثابت ومكتوب قبل البدء</p><a class="btn btn-line" href="#brief" data-pkg="pilot">اطلب عرض سعر للتجربة</a></article><article class="offer featured"><span class="tag">الأنسب للحملات</span><h3>حملة متكاملة</h3><ul><li>من <bdi class="n" dir="ltr">4</bdi> إلى <bdi class="n" dir="ltr">8</bdi> فيديوهات قصيرة، أو إعلان رئيسي مع نسخ مختصرة</li><li>بدايتان أو ثلاث للفيديو الأهم</li><li>كل المقاسات: <bdi class="n" dir="ltr">9:16 • 4:5 • 1:1 • 16:9</bdi></li><li>ترجمة عربية وإنجليزية</li><li>دليل أسلوب لعلامتك</li></ul><p class="unit">يُحدد لكل حملة بعرض سعر مكتوب</p><a class="btn btn-signal" href="#brief" data-pkg="sprint">حدّد نطاق حملتك</a></article><article class="offer "><span class="tag">لقطات يستحيل تصويرها</span><h3>مشاهد وإعلانات بالذكاء الاصطناعي</h3><ul><li>فكرة إعلان كاملة بالذكاء الاصطناعي، أو لقطات ومؤثرات تُدمج في لقطاتك الحقيقية</li><li><bdi class="n" dir="ltr">Kling • Veo • Seedance • Blender • After Effects</bdi></li><li>قائمة بكل عنصر مصنوع بالذكاء الاصطناعي عند التسليم</li></ul><p class="unit">الموعد يُحدد في عرض السعر</p><a class="btn btn-line" href="#brief" data-pkg="ai">صف اللقطة التي تريدها</a></article><article class="offer "><span class="tag">بعد أول مشروع</span><h3>شريك شهري</h3><ul><li>يوم تسليم ثابت كل أسبوع</li><li>مراجعة شهرية لمدة 20 دقيقة</li><li>دليل الأسلوب محدّث باستمرار</li><li>صور مصغرة لاختبار يوتيوب، تُسعّر لكل فيديو</li><li>الدفع شهراً بشهر، ويمكنك التوقف في أي شهر</li></ul><p class="unit">يبدأ بعد مشروع تجريبي</p><a class="btn btn-line" href="#brief" data-pkg="monthly">اسأل عن الاشتراك الشهري</a></article><!--/pre--></div>
     <div class="terms"><span data-t="term1">سعر ثابت ومكتوب قبل البدء</span><span data-t="term2">نصف المبلغ عند البدء ونصفه عند التسليم، للمشروع الواحد</span><span data-t="term3">أول نسخة خلال 24 ساعة من وصول اللقطات، للفيديوهات القصيرة</span></div>
     <div class="fit">
       <div><h3 data-t="fitYH">مناسب لك إذا</h3><p data-t="fitY">كنت تقيّم الفيديو بمدة المشاهدة والنتيجة، ولديك لقطات أو ملخص واضح، وتريد متخصصاً واحداً من الهوك حتى النسخة النهائية.</p></div>
@@ -228,7 +230,7 @@
       <h2 data-t="briefH">ملخص مشروعك في 3 خطوات.</h2>
       <p data-t="briefP">ما تختاره هنا فقط يدخل في الرسالة، وتقرؤها قبل إرسال أي شيء.</p>
     </div>
-    <p class="avail"><i></i><span data-t="avail">أستقبل مشاريع جديدة هذا الأسبوع، وأول نسخة خلال 24 ساعة من وصول اللقطات للفيديوهات القصيرة.</span></p>
+    <p class="avail reply"><i></i><span data-t="availBrief">أردّ بنفسي خلال ساعات بسعر واحد ثابت وموعد تسليم مكتوب.</span></p>
     <div class="brief">
       <div>
         <div class="q"><h3><span>1</span><b data-t="q1">ما المشروع الذي نبدأ به؟</b></h3><div class="chips" data-q="what"></div></div>
@@ -241,7 +243,6 @@
           <input id="fBrand" data-ph="phBrand" placeholder="العلامة التجارية أو القناة">
           <input id="fLink" class="wide" data-ph="phLink" placeholder="رابط اللقطات أو القناة (اختياري)" inputmode="url">
         </div>
-        <div class="liked" id="liked" hidden><span data-t="likedL">أُضيف من اختياراتك:</span><button id="likedBtn" hidden></button><button id="calcBtn" hidden></button></div>
         <p class="notready"><span data-t="notReady">لست مستعداً لمشروع كامل الآن؟ أرسل رابطاً واحداً واذكر الغرض منه، وسأرد بأول ما سأغيّره.</span> <a id="nrLink" href="#" target="_blank" rel="noopener" data-t="notReadyA">أرسل رابطاً</a></p>
       </div>
       <aside class="preview" id="form" aria-label="معاينة الرسالة">
@@ -257,28 +258,28 @@
   </div>
 </section>
 
-<!-- 9 FAQ + ARCHIVE -->
+<!-- 9 FAQ -->
 <section id="faq">
   <div class="wrap">
     <div class="sec-head"><span class="sec-tc">00:00:00:00</span><h2 data-t="faqH">أسئلة يطرحها العملاء أولاً.</h2></div>
-    <div class="faq" id="faqList"></div>
-  </div>
-</section>
-<section id="archive" data-seq="archive" data-label-en="Archive" data-label-ar="الأرشيف">
-  <div class="wrap">
-    <div class="arch-open"><button class="btn btn-line" id="moreWork" aria-expanded="false"></button></div>
-    <div id="archBody" hidden>
-      <div class="sec-head mt40"><span class="sec-tc">00:00:00:00</span><h2 data-t="archH">أرشيف الأعمال الكامل.</h2><p data-t="archP">كل الأعمال، من الأثقل مونتاجاً إلى الأبسط. اضغط على أي عمل عليه علامة «بساطة مقصودة» لترى الآلية التي وراءه.</p></div>
-      <div class="bin">
-        <div class="bin-bar"><div class="bins" id="filters"></div><span class="bin-count" id="binCount"></span></div>
-        <div class="grid" id="grid"></div>
-      </div>
-    </div>
+    <div class="faq" id="faqList"><!--pre--><details><summary>أعمل في منطقة زمنية مختلفة، فهل سيبطئ العمل عن بُعد المشروع؟</summary><p>لا. أعمل من مصر بتوقيت القاهرة، وهو يتقاطع مع يوم العمل في الخليج وأوروبا ومع صباح أمريكا. نتفق في البداية على قناة واحدة، غالباً واتساب، وعلى مواعيد التسليم. يمكنك إرسال ملاحظاتك في أي وقت، وأؤكد كل موعد تسليم كتابياً، وأنضم إلى مكالمة في وقت يناسبك عند الحاجة.</p></details><details><summary>كم جولة تعديل تشمل الخدمة؟</summary><p>جولتان. الجولة تعني إرسال كل ملاحظاتك معاً وتطبيقها دفعة واحدة. أما الجولة الثالثة، أو تغيير الاتجاه بعد النسخة الأولى، فيُسعّر قبل أن أبدأ، فلا مفاجآت في الفاتورة.</p></details><details><summary>لمن تعود ملكية الفيديوهات النهائية وملفات المشروع؟</summary><p>الفيديوهات النهائية ملكك بعد سداد الدفعة الأخيرة، وتستخدمها على أي قناة تديرها. إذا تضمّن الفيديو موسيقى مرخّصة أو لقطات أرشيفية أو مواد بالذكاء الاصطناعي، أوضح لك المصدر وشروط الترخيص قبل النشر. ملفات المشروع مثل ملفات After Effects غير مشمولة افتراضياً، وأوفرها عند الطلب بسعر نتفق عليه أولاً. وقد أعرض العمل النهائي في معرض أعمالي ما لم تطلب غير ذلك، وأوقّع اتفاقية عدم إفصاح عند الحاجة.</p></details><details><summary>كيف يتم الدفع؟</summary><p>أرسل عرض سعر مكتوباً قبل بدء أي شيء. للمشروع الواحد، يبدأ العمل بنصف المبلغ ويُستحق النصف الآخر عند التسليم، وتُسلَّم الملفات النهائية بعد وصول الدفعة الأخيرة. وإذا تغيّر النطاق، أخبرك بالسعر قبل أي عمل إضافي.</p></details><details><summary>هل يمكنك مطابقة أسلوبنا الحالي؟</summary><p>نعم. أرسل دليل علامتك وفيديوهاتك السابقة ومرجعاً أو اثنين يعجبانك. أطابق الخطوط والألوان والإيقاع والصوت، وأخبرك في ردي الأول إن رأيت ما يستحق التغيير ولماذا. وللعملاء المستمرين أحتفظ بدليل أسلوب، ليبدو كل فيديو من القناة نفسها.</p></details><!--/pre--></div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap"><span data-t="foot">مقيم في مصر بتوقيت القاهرة، ومتاح لمشاريع جديدة مع عملاء من الخليج وأوروبا وأمريكا.</span><span class="sel-all">mohamedothmanai.edit@gmail.com</span></div></footer>
+<dialog class="drawer" id="archive" aria-labelledby="archH">
+  <div class="dr-in">
+    <div class="dr-head">
+      <div><h2 id="archH" data-t="archH">أرشيف الأعمال الكامل.</h2><p data-t="archP">كل الأعمال، من الأثقل مونتاجاً إلى الأبسط. اضغط على أي عمل عليه علامة «بساطة مقصودة» لترى الآلية التي وراءه.</p></div>
+      <button class="dr-x" id="archClose" aria-label="إغلاق">×</button>
+    </div>
+    <div class="bin-bar"><div class="bins" id="filters"></div><span class="bin-count" id="binCount"></span></div>
+    <div class="dr-body"><div class="grid" id="grid"></div></div>
+    <div class="dr-bar"><span data-t="drBarL">تريد مشروعاً بهذا الأسلوب؟</span><button class="btn btn-signal" id="archBrief" data-t="drBarB">ابدأ ملخص المشروع بهذا الأسلوب ←</button></div>
+  </div>
+</dialog>
+
+<footer><div class="wrap"><a class="foot-arch js-arch" href="#archive" data-g="all" data-t="footArch">تصفّح الأرشيف كاملاً</a><span data-t="foot">مقيم في مصر بتوقيت القاهرة، ومتاح لمشاريع جديدة مع عملاء من الخليج وأوروبا وأمريكا.</span><span class="sel-all">mohamedothmanai.edit@gmail.com</span></div></footer>
 
 <script defer src="../config.js"></script>
 <script defer src="../content.js"></script>

@@ -26,7 +26,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="media/favicon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="media/favicon.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="v4.css">
 </head>
 <body>
@@ -36,7 +37,7 @@
 
 <header class="bar">
   <div class="wrap bar-row">
-    <a class="brand" href="#top"><img src="media/logo-square.png" alt=""><span>Mohamed Othman</span></a>
+    <a class="brand" href="#top"><img src="media/logo-mo.svg" alt="" width="28" height="28"><span>Mohamed Othman</span></a>
     <div class="tc" aria-label="Your place on the page, as a timecode"><i class="rec" aria-hidden="true"></i><span id="tc">00:00:00:00</span></div>
     <nav class="ruler" id="ruler" aria-label="Sections"><div class="ruler-track"></div><div class="ruler-fill" id="rulerFill"></div></nav>
     <div class="bar-act">
@@ -68,7 +69,7 @@
       </div>
     </div>
     <div class="monitor" aria-label="Program monitor">
-      <div class="mon-top"><b id="monName">Selects</b><span class="mono" id="monTc">00:00:00:00</span></div>
+      <div class="mon-top"><b id="monName" data-t="selects">Selects</b><span class="mono" id="monTc">00:00:00:00</span></div>
       <div class="screen">
         <video id="heroVid" muted playsinline autoplay preload="metadata"></video>
         <i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i>
@@ -137,7 +138,8 @@
       <h2 data-t="selH">My selects.</h2>
       <p data-t="selP">Six pieces I would show first: real brand ads, AI scenes, car VFX and motion graphics. Hover or tap to play.</p>
     </div>
-    <div class="selects" id="selGrid"></div>
+    <div class="selects" id="selGrid"><!--pre--><button class="sel" data-k="deepal"><div class="thumb"><img src="media/deepal.jpg" alt="" loading="lazy"><video data-src="media/deepal.mp4" poster="media/deepal.jpg" muted="" playsinline="" loop="" preload="none"></video></div>       <div class="sel-b"><span>Cars</span><h3>Deepal G318 · car ad</h3><p>Filmed in the car and the showroom: range, cabin and the drive, with captions that keep pace.</p></div></button><button class="sel" data-k="deliveroo"><div class="thumb"><img src="media/deliveroo.jpg" alt="" loading="lazy"><video data-src="media/deliveroo.mp4" poster="media/deliveroo.jpg" muted="" playsinline="" loop="" preload="none"></video></div>       <div class="sel-b"><span>Brand ads</span><h3>Deliveroo · World Cup prediction</h3><p>A match prediction format with anime players and the app built into the story, so the order feels like part of the game.</p></div></button><button class="sel" data-k="lays"><div class="thumb"><img src="media/lays.jpg" alt="" loading="lazy"><video data-src="media/lays.mp4" poster="media/lays.jpg" muted="" playsinline="" loop="" preload="none"></video></div>       <div class="sel-b"><span>AI</span><h3>Lay's World Cup · AI concept</h3><p>The presenter placed inside AI stadiums and crowds, then cut at about 69 cuts a minute.</p></div></button><button class="sel" data-k="tesla"><div class="thumb"><img src="media/tesla.jpg" alt="" loading="lazy"><video data-src="media/tesla.mp4" poster="media/tesla.jpg" muted="" playsinline="" loop="" preload="none"></video></div>       <div class="sel-b"><span>Cars</span><h3>Tesla · AI concept</h3><p>The car lifts off in a cloud of smoke, then hands over to the presenter.</p></div></button><button class="sel" data-k="arsenal"><div class="thumb"><img src="media/arsenal.jpg" alt="" loading="lazy"><video data-src="media/arsenal.mp4" poster="media/arsenal.jpg" muted="" playsinline="" loop="" preload="none"></video></div>       <div class="sel-b"><span>Football</span><h3>Arsenal · the story of the cannon</h3><p>Club history in After Effects: logo animation, archive cards, a timeline.</p></div></button><button class="sel" data-k="v10car"><div class="thumb"><img src="media/v10car.jpg" alt="" loading="lazy"><video data-src="media/v10car.mp4" poster="media/v10car.jpg" muted="" playsinline="" loop="" preload="none"></video></div>       <div class="sel-b"><span>Cars</span><h3>Land Cruiser · AI build</h3><p>A stock Land Cruiser assembled into an off road build with AI, shot by shot.</p></div></button><!--/pre--></div>
+    <div class="gateway" id="gateway"><!--pre--><p>Looking for a specific style? Browse the full archive (<bdi class="n" dir="ltr">34</bdi> more edits):</p><div class="gw-pills"><a class="gw-pill js-arch" href="#archive" data-g="brand">Brand Ads</a><a class="gw-pill js-arch" href="#archive" data-g="aicars">AI &amp; Cars</a><a class="gw-pill js-arch" href="#archive" data-g="football">Football Stories</a><a class="gw-pill js-arch" href="#archive" data-g="anim">Animation &amp; 3D</a><a class="gw-pill js-arch" href="#archive" data-g="vlog">Vlogs</a><a class="gw-pill js-arch" href="#archive" data-g="all">All (<bdi class="n" dir="ltr">40</bdi>)</a></div><!--/pre--></div>
   </div>
 </section>
 
@@ -210,7 +212,7 @@
       <p data-t="offerP">Every project gets one fixed price in writing before any work starts, set by the length, the style and the deadline.</p>
     </div>
     <p class="avail"><i></i><span data-t="avail">Taking new projects this week. First cut within 24 h of your footage, for short videos.</span></p>
-    <div class="offers" id="offers"></div>
+    <div class="offers" id="offers"><!--pre--><article class="offer "><span class="tag">Start here</span><h3>Pilot: one short video</h3><ul><li>One short video or ad from your footage</li><li>First cut within 24 h of your footage</li><li>Two rounds of changes</li><li>First-project extra, pick one: a second opening, a thumbnail teardown or a size for another platform</li></ul><p class="unit">Fixed written quote before work starts</p><a class="btn btn-line" href="#brief" data-pkg="pilot">Request a pilot quote</a></article><article class="offer featured"><span class="tag">Recommended</span><h3>Campaign sprint</h3><ul><li><bdi class="n" dir="ltr">4</bdi> to <bdi class="n" dir="ltr">8</bdi> short cuts, or one hero ad with cutdowns</li><li>2 or 3 openings on the key video</li><li>Every size: <bdi class="n" dir="ltr">9:16 • 4:5 • 1:1 • 16:9</bdi></li><li>Arabic and English captions</li><li>A style sheet for your brand</li></ul><p class="unit">Scoped per campaign, fixed written quote</p><a class="btn btn-signal" href="#brief" data-pkg="sprint">Scope my sprint</a></article><article class="offer "><span class="tag">Shots you can’t film</span><h3>AI scenes and AI ads</h3><ul><li>A full AI ad concept, or AI and VFX shots blended into your real footage</li><li><bdi class="n" dir="ltr">Kling • Veo • Seedance • Blender • After Effects</bdi></li><li>Every AI element listed at handover</li></ul><p class="unit">Timeline set in your quote</p><a class="btn btn-line" href="#brief" data-pkg="ai">Describe the shot</a></article><article class="offer "><span class="tag">After a first project</span><h3>Monthly partner</h3><ul><li>A fixed delivery day each week</li><li>A 20-minute review each month</li><li>Your style sheet kept current</li><li>Thumbnails for YouTube Test &amp; compare, quoted per video</li><li>Billed month by month, stop any month</li></ul><p class="unit">Starts after a pilot</p><a class="btn btn-line" href="#brief" data-pkg="monthly">Ask about monthly</a></article><!--/pre--></div>
     <div class="terms"><span data-t="term1">Fixed price in writing before work starts</span><span data-t="term2">Half to start, half on delivery, for a single project</span><span data-t="term3">First cut within 24 h of your footage, short videos</span></div>
     <div class="fit">
       <div><h3 data-t="fitYH">Built for you if</h3><p data-t="fitY">you judge video by watch time and results, have footage or a real brief, and want one specialist from the hook to the final cut.</p></div>
@@ -227,7 +229,7 @@
       <h2 data-t="briefH">Your project in three steps.</h2>
       <p data-t="briefP">Only what you choose here goes into the message, and you read it before anything is sent.</p>
     </div>
-    <p class="avail"><i></i><span data-t="avail">Taking new projects this week. First cut within 24 h of your footage, for short videos.</span></p>
+    <p class="avail reply"><i></i><span data-t="availBrief">I reply myself within hours with one fixed price and a delivery date in writing.</span></p>
     <div class="brief">
       <div>
         <div class="q"><h3><span>1</span><b data-t="q1">What should we start with?</b></h3><div class="chips" data-q="what"></div></div>
@@ -240,7 +242,6 @@
           <input id="fBrand" data-ph="phBrand" placeholder="Brand or channel">
           <input id="fLink" class="wide" data-ph="phLink" placeholder="Link to your footage or channel (optional)" inputmode="url">
         </div>
-        <div class="liked" id="liked" hidden><span data-t="likedL">Added from your clicks:</span><button id="likedBtn" hidden></button><button id="calcBtn" hidden></button></div>
         <p class="notready"><span data-t="notReady">Not ready for a full project? Send one link and what it is for, and I’ll reply with the first thing I would change.</span> <a id="nrLink" href="#" target="_blank" rel="noopener" data-t="notReadyA">Send a link</a></p>
       </div>
       <aside class="preview" id="form" aria-label="Message preview">
@@ -256,28 +257,28 @@
   </div>
 </section>
 
-<!-- 9 FAQ + ARCHIVE -->
+<!-- 9 FAQ -->
 <section id="faq">
   <div class="wrap">
     <div class="sec-head"><span class="sec-tc">00:00:00:00</span><h2 data-t="faqH">Questions clients ask first.</h2></div>
-    <div class="faq" id="faqList"></div>
-  </div>
-</section>
-<section id="archive" data-seq="archive" data-label-en="Archive" data-label-ar="الأرشيف">
-  <div class="wrap">
-    <div class="arch-open"><button class="btn btn-line" id="moreWork" aria-expanded="false"></button></div>
-    <div id="archBody" hidden>
-      <div class="sec-head mt40"><span class="sec-tc">00:00:00:00</span><h2 data-t="archH">The full archive.</h2><p data-t="archP">Every piece, from the heaviest edit to the lightest. Tap one marked light on purpose to see the mechanism behind it.</p></div>
-      <div class="bin">
-        <div class="bin-bar"><div class="bins" id="filters"></div><span class="bin-count" id="binCount"></span></div>
-        <div class="grid" id="grid"></div>
-      </div>
-    </div>
+    <div class="faq" id="faqList"><!--pre--><details><summary>I am in a different time zone. Will remote work slow us down?</summary><p>No. I am in Egypt (Cairo time), which overlaps the working day in the Gulf and Europe and the morning in the US. At the start we agree one channel, usually WhatsApp, and the delivery dates. You can send notes at any time, and I confirm each delivery date in writing. When a call helps, I join at a time that suits you.</p></details><details><summary>How many revisions are included?</summary><p>Two rounds. A round means all your notes sent together and applied in one pass. A third round, or a change of direction after the first cut, is quoted before I start, so there are no surprises on the invoice.</p></details><details><summary>Who owns the final videos and the project files?</summary><p>You own the final videos. Once the final payment is made, you can use them on any channel you run. If a video uses licensed music, stock footage or AI generated material, I tell you the source and the license terms before you publish. Project files, such as After Effects projects, are not included by default. I provide them on request, with the price agreed first. Unless you ask me not to, I may show the finished work in my portfolio, and I sign an NDA when you need one.</p></details><details><summary>How does payment work?</summary><p>I send a written quote before anything starts. For a single project, half starts the work and half is due on delivery. Final files are released when the final payment clears. If the scope changes, I tell you the price before I do the extra work.</p></details><details><summary>Can you match our existing style?</summary><p>Yes. Send your brand guide, past videos and one or two references you like. I match the type, colours, pacing and sound, and I tell you in my first reply if I see something worth changing, and why. For ongoing clients I keep a style sheet, so every video looks like it came from the same channel.</p></details><!--/pre--></div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap"><span data-t="foot">Based in Egypt (Cairo time). Available for new projects with clients in the Gulf, Europe and the US.</span><span class="sel-all">mohamedothmanai.edit@gmail.com</span></div></footer>
+<dialog class="drawer" id="archive" aria-labelledby="archH">
+  <div class="dr-in">
+    <div class="dr-head">
+      <div><h2 id="archH" data-t="archH">The full archive.</h2><p data-t="archP">Every piece, from the heaviest edit to the lightest. Tap one marked light on purpose to see the mechanism behind it.</p></div>
+      <button class="dr-x" id="archClose" aria-label="Close">×</button>
+    </div>
+    <div class="bin-bar"><div class="bins" id="filters"></div><span class="bin-count" id="binCount"></span></div>
+    <div class="dr-body"><div class="grid" id="grid"></div></div>
+    <div class="dr-bar"><span data-t="drBarL">Want an edit in this style?</span><button class="btn btn-signal" id="archBrief" data-t="drBarB">Build brief with this style →</button></div>
+  </div>
+</dialog>
+
+<footer><div class="wrap"><a class="foot-arch js-arch" href="#archive" data-g="all" data-t="footArch">Browse the full archive</a><span data-t="foot">Based in Egypt (Cairo time). Available for new projects with clients in the Gulf, Europe and the US.</span><span class="sel-all">mohamedothmanai.edit@gmail.com</span></div></footer>
 
 <script defer src="config.js"></script>
 <script defer src="content.js"></script>

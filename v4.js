@@ -3,7 +3,7 @@
 
 const ROOT = document.documentElement.dataset.root || '';
 const X = window.CONTENT, M = ROOT + 'media/', WA = '201027886089';
-let L = document.documentElement.lang === 'ar' ? 'ar' : 'en', persona = null, liked = null, pkg = null;
+let L = document.documentElement.lang === 'ar' ? 'ar' : 'en', persona = null, liked = null, pkg = null, style = null;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const W = k => X.work.find(x => x.k === k);
 const AR_WORK = {
@@ -48,7 +48,7 @@ const N = s => `<bdi class="n" dir="ltr">${s}</bdi>`;
 
 /* ---------- copy: English is in the markup; Arabic is white professional Arabic ---------- */
 const T = { en:{}, ar:{
-  navCta:'ابدأ مشروعك', kicker:'مونتير للعلامات التجارية والوكالات وصنّاع المحتوى. مقيم في مصر بتوقيت القاهرة، ويعمل مع الخليج وأوروبا وأمريكا.',
+  navCta:'ابدأ مشروعك', kicker:'مونتير للعلامات التجارية والوكالات وصنّاع المحتوى. مقيم في مصر بتوقيت القاهرة، وأعمل مع الخليج وأوروبا وأمريكا.',
   h1:'دفعت تكلفة التصوير والإعلان، فلا تخسر المشاهد في أول ثانيتين.',
   lede:'أُمنتج إعلانات العلامات التجارية وقصص كرة القدم وإعلانات الذكاء الاصطناعي، ليواصل الناس المشاهدة بعد الثواني الأولى. اختر من أنت، وتعرض الصفحة الأعمال الأقرب إليك أولاً.',
   whoL:'أنا هنا من أجل', pBrand:'علامة تجارية', pAgency:'وكالة', pCreator:'صانع محتوى', ctaBrief:'ابدأ مشروعك', ctaLab:'أوقف المونتاج',
@@ -86,7 +86,12 @@ const EN2 = {
   whyL:'Why it is light', patL:'The mechanism that keeps people watching', ltTag:'light on purpose', selects:'Selects',
   archOpen:'Open the full archive ({n} more pieces)', archClose:'Close the archive', items:'pieces', copied:'Copied', seeCh:'See the channel', calcL:'From my numbers', calcMsg:'From my numbers: {p} of impressions ended before second 3.'
 };
+Object.assign(EN2, { gwL:'Looking for a specific style? Browse the full archive ({n} more edits):', likedL:'Added from your clicks:', styleL:'Style',
+  availSlots:'{n} project slots open this week. First cut within 24 h of your footage, for short videos.', close:'Close' });
 const AR2 = {
+  gwL:'تبحث عن أسلوب محدد؟ تصفّح باقي الأرشيف ({n} عملاً إضافياً):', styleL:'الأسلوب', close:'إغلاق',
+  availBrief:'أردّ بنفسي خلال ساعات بسعر واحد ثابت وموعد تسليم مكتوب.', drBarL:'تريد مشروعاً بهذا الأسلوب؟', drBarB:'ابدأ ملخص المشروع بهذا الأسلوب ←',
+  footArch:'تصفّح الأرشيف كاملاً',
   stFinal:'النسخة النهائية كما نُشرت', stRaw:'اللقطات الخام كما وصلتني', roFinal:'كل المسارات تعمل: الإعلان كما نُشر.', roRaw:'المسار متوقف: هذه اللقطات التي وصلتني، في اللحظة نفسها.',
   offV2:'بدون V2: لا نص ولا جرافيك، فالإطار الأول لا يطرح أي سؤال على المشاهد.', offV1:'بدون V1: اللقطة الخام كما صُوّرت، بكل توقفاتها.',
   quizRight:'صحيح. ', quizWrong:'الإجابة هي B. ', quizBody:'أكثر شورت مشاهدةً في هذه الصفحة (<bdi dir="ltr">429,771</bdi> مشاهدة على يوتيوب، قراءة 20 نوفمبر 2026) مبني على B. والمونتاج الثقيل ينجح أيضاً، و<bdi dir="ltr">Lay’s</bdi> وأرسنال ضمن مختاراتي. المهم هو الآلية، لا كمية المؤثرات.',
@@ -173,20 +178,23 @@ function render(){
   $('#lang').textContent = L==='ar'?'English':'العربية'; $('#lang').lang = L==='ar'?'en':'ar';
   $$('[data-t]').forEach(e => { const v = t(e.dataset.t); if (v) { if (/<bdi/.test(v)) e.innerHTML = v; else e.textContent = v; } });
   $$('[data-ph]').forEach(e => e.placeholder = t(e.dataset.ph));
-  updateSel(); buildSelects(); buildTabs(); setLabText(); buildCases(); buildQuiz(); buildLights(); calc();
+  const sl = +((window.CONFIG || {}).slots || 0), av = $('[data-t="avail"]');
+  if (sl > 0 && av) av.textContent = L==='ar' ? 'متاح ' + (sl===1 ? 'لمشروع جديد واحد' : sl===2 ? 'لمشروعين جديدين' : 'لـ' + sl + ' مشاريع جديدة') + ' هذا الأسبوع، وأول نسخة خلال 24 ساعة من وصول اللقطات للفيديوهات القصيرة.' : t('availSlots').replace('{n}', sl);
+  $('#archClose').setAttribute('aria-label', t('close'));
+  updateSel(); buildSelects(); buildGateway(); buildTabs(); setLabText(); buildCases(); buildQuiz(); buildLights(); calc();
   buildOffers(); buildChips(); buildFaq(); buildArchive(); updateMsg(); buildRuler(); onScroll();
 }
 
 /* ---------- ruler: scroll position as timecode (nothing timed or stored) ---------- */
 const secs = () => $$('section[data-seq]');
-const NAV = { en:{mute:'Edit off', selects:'Selects', first3:'First 3s', offer:'Offers', brief:'Brief'},
-  ar:{mute:'تفكيك المونتاج', selects:'المختارات', first3:'أول 3 ثوانٍ', offer:'الباقات', brief:'ملخص المشروع'} };
+const NAV = { en:{mute:'Edit off', selects:'Selects', first3:'First 3s', offer:'Offers', brief:'Brief', archive:'Archive'},
+  ar:{mute:'تفكيك المونتاج', selects:'المختارات', first3:'أول 3 ثوانٍ', offer:'الباقات', brief:'ملخص المشروع', archive:'الأرشيف'} };
 function buildRuler(){
   const r = $('#ruler'); r.querySelectorAll('.mark').forEach(m=>m.remove());
   const H = Math.max(1, document.documentElement.scrollHeight - innerHeight);
   const keys = Object.keys(NAV.en);
-  keys.forEach((k, i) => { const s = document.querySelector(`section[data-seq="${k}"]`); if (!s) return;
-    const a = document.createElement('a'); a.className='mark'; a.href = '#' + s.id;
+  keys.forEach((k, i) => { const s = k==='archive' ? $('#archive') : document.querySelector(`section[data-seq="${k}"]`); if (!s) return;
+    const a = document.createElement('a'); a.className = k==='archive' ? 'mark js-arch' : 'mark'; a.href = '#' + s.id; if (k==='archive') a.dataset.g = 'all';
     a.style[L==='ar'?'right':'left'] = ((i + 0.5) / keys.length * 100) + '%'; a.textContent = NAV[L][k]; a.dataset.seq = k; r.appendChild(a); });
   $$('section').forEach(s => { const tc = s.querySelector('.sec-tc'); if (tc) tc.textContent = fmt(Math.min(1, Math.max(0,(s.offsetTop-80)/H))*60); });
 }
@@ -212,7 +220,7 @@ $$('.pill').forEach(b => b.onclick = () => {
   $$('.pill').forEach(x => x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed', on);
   persona = on ? b.dataset.p : null; pl = PLAY[persona || 'none']; playSel(0);
   pick.what = persona==='brand'||persona==='agency' ? 0 : persona==='creator' ? 1 : null;
-  buildSelects(); buildOffers(); buildChips(); buildArchive(); updateMsg();
+  buildSelects(); buildGateway(); buildOffers(); buildChips(); buildArchive(); updateMsg();
 });
 
 /* ---------- switch my edit off: real split clips (raw left, final right) ---------- */
@@ -302,12 +310,15 @@ function buildChips(){
 }
 let calcPct = null;
 function showLiked(){
-  $('#liked').hidden = !liked && !calcPct;
-  $('#likedBtn').hidden = !liked; if (liked) $('#likedBtn').textContent = liked + '  ×';
-  $('#calcBtn').hidden = !calcPct; if (calcPct) $('#calcBtn').textContent = t('calcL') + ': ' + calcPct + '  ×';
+  const old = $('#liked'); if (old) old.remove();
+  if (style || liked || calcPct) {
+    const b = (id, txt) => `<button id="${id}">${txt}  ×</button>`;
+    $('.brief .fields').insertAdjacentHTML('afterend', `<div class="liked" id="liked"><span>${t('likedL')}</span>`
+      + (style ? b('styleBtn', t('styleL') + ': ' + GL[L][style]) : '') + (liked ? b('likedBtn', liked) : '') + (calcPct ? b('calcBtn', t('calcL') + ': ' + calcPct) : '') + `</div>`);
+  }
   updateMsg(); }
-$('#calcBtn').onclick = () => { calcPct = null; showLiked(); };
-$('#likedBtn').onclick = () => { liked = null; showLiked(); };
+document.addEventListener('click', e => { const b = e.target.closest('#liked button'); if (!b) return;
+  if (b.id === 'likedBtn') liked = null; else if (b.id === 'calcBtn') calcPct = null; else style = null; showLiked(); });
 $('#cCta').addEventListener('click', () => { calcPct = $('#oPct').textContent; showLiked(); });
 ['#fName','#fBrand','#fLink'].forEach(s => $(s).addEventListener('input', updateMsg)); $('#altHook').addEventListener('change', updateMsg);
 function updateMsg(){
@@ -317,7 +328,7 @@ function updateMsg(){
   const lines = [A?'مرحباً محمد، وصلت إليك من موقعك \u2066mohamedothman.site\u2069.':'Hi Mohamed, I found you on mohamedothman.site.',
     pk && (A?'الباقة: ':'Package: ') + pk, v('what') && (A?'أحتاج: ':'I need: ') + v('what'), v('many') && (A?'العدد: ':'How many: ') + v('many'),
     $('#altHook').checked && (A?'أضف بداية ثانية للاختبار: نعم':'Add a second opening to test: yes'), v('when') && (A?'أول فيديو: ':'First one: ') + v('when'),
-    link && (A?'الرابط: ':'Link: ') + link, liked && (A?'أعجبني: ':'I liked: ') + liked, calcPct && t('calcMsg').replace('{p}', calcPct), [name, brand].filter(Boolean).join(A?'، ':', ')].filter(Boolean);
+    link && (A?'الرابط: ':'Link: ') + link, style && (A?'الأسلوب: ':'Style: ') + GL[L][style], liked && (A?'أعجبني: ':'I liked: ') + liked, calcPct && t('calcMsg').replace('{p}', calcPct), [name, brand].filter(Boolean).join(A?'، ':', ')].filter(Boolean);
   const text = lines.join('\n'); $('#msg').textContent = text;
   $('#waBtn').href = `https://wa.me/${WA}?text=` + encodeURIComponent(text);
   $('#nrLink').href = `https://wa.me/${WA}?text=` + encodeURIComponent(A ? 'مرحباً محمد، هذا فيديو أود معرفة رأيك فيه: ' : 'Hi Mohamed, here is a video I would like your view on: ');
@@ -328,26 +339,62 @@ $('#copyBtn').onclick = () => { const sel = () => { const r = document.createRan
 /* ---------- faq ---------- */
 function buildFaq(){ $('#faqList').innerHTML = (FAQ[L]||[]).map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join(''); }
 
-/* ---------- archive: collapsed at the bottom ---------- */
-let F = 'all', archOpen = false;
-function buildArchive(){
+/* ---------- archive: a drawer, opened from the selects, the ruler or the footer ---------- */
+const GROUPS = ['brand','aicars','football','anim','vlog','all'];
+const GL = { en:{brand:'Brand Ads', aicars:'AI & Cars', football:'Football Stories', anim:'Animation & 3D', vlog:'Vlogs', all:'All'},
+  ar:{brand:'إعلانات البراندات', aicars:'الذكاء الاصطناعي والسيارات', football:'قصص كرة القدم', anim:'أنيميشن و3D', vlog:'فلوجات', all:'الكل'} };
+const grpOf = w => (w.c==='brand' || w.k==='deepal') ? 'brand' : (w.c==='ai' || w.c==='cars') ? 'aicars' : GROUPS.includes(w.c) ? w.c : null;
+const inG = (w, g) => g==='all' || (g==='brand' ? grpOf(w)==='brand' : g==='aicars' ? (w.c==='ai' || w.c==='cars') : w.c===g);
+const gLabel = g => g==='all' ? `${GL[L].all} (${N(X.work.length)})` : GL[L][g];
+const WHAT = { brand:0, aicars:2, football:1, anim:1, vlog:1 };
+/* real brand commercials, then AI concepts, first for brands, agencies and new visitors; creators see stories, vlogs and explainers first */
+const tier = w => persona==='creator' ? (['football','vlog','anim'].includes(w.c) ? 0 : 1)
+  : grpOf(w)==='brand' ? 0 : ['lays','tesla','v10car'].includes(w.k) ? 1 : 2;
+let F = 'all', lastK = null, toBrief = false, keepY = 0;
+const dlg = $('#archive');
+function buildGateway(){
   const more = X.work.length - SEL[persona||'none'].length;
-  $('#moreWork').innerHTML = archOpen ? t('archClose') : t('archOpen').replace('{n}', more);
-  $('#moreWork').setAttribute('aria-expanded', archOpen); $('#archBody').hidden = !archOpen;
-  if (!archOpen) return;
-  $('#filters').innerHTML = X.filters.map(f => `<button data-f="${f}" aria-pressed="${f===F}">${X.t[L]['f_'+f] || f}</button>`).join('');
-  $$('#filters button').forEach(b => b.onclick = () => { F = b.dataset.f; buildArchive(); });
+  $('#gateway').innerHTML = `<p>${t('gwL').replace('{n}', N(more))}</p><div class="gw-pills">`
+    + GROUPS.map(g => `<a class="gw-pill js-arch" href="#archive" data-g="${g}">${gLabel(g)}</a>`).join('') + `</div>`;
+}
+function buildArchive(){
+  if (!dlg.open) return;
+  $('#filters').innerHTML = GROUPS.map(g => `<button data-f="${g}" aria-pressed="${g===F}">${gLabel(g)}</button>`).join('');
+  $$('#filters button').forEach(b => b.onclick = () => { F = b.dataset.f; buildArchive(); $('.dr-body').scrollTop = 0; });
+  const on = $('#filters [aria-pressed="true"]'); if (on) on.scrollIntoView({block:'nearest', inline:'center'});
   const r = k => { const i = RANK.indexOf(k); return i<0 ? 999 : i; };
-  const items = X.work.filter(w => F==='all' || w.c===F).sort((a,b)=>r(a.k)-r(b.k));
+  const items = X.work.filter(w => inG(w, F)).sort((a,b) => (F==='all' ? tier(a)-tier(b) : 0) || r(a.k)-r(b.k));
   $('#binCount').textContent = items.length + ' ' + t('items');
   $('#grid').innerHTML = items.map(w => { const lt = LIGHT[w.k], n = liveN(w);
     return `<button class="item" data-k="${w.k}"><div class="thumb"><img src="${M+w.k}.jpg" alt="" loading="lazy"><video data-src="${M+w.k}.mp4" poster="${M+w.k}.jpg" muted playsinline loop preload="none"></video>${lt?`<div class="why"><b>${t('whyL')}</b>${lt[L][0]}<b>${t('patL')}</b>${lt[L][1]}</div>`:''}</div>
     <h4>${w[L][0]}</h4>${lt?`<span class="lt-tag">${t('ltTag')}</span>`:''}<p><span>${X.t[L]['f_'+w.c]||w.c}</span>${n>=AUTH?`<span class="pv">${w.live.s}</span>`:''}</p></button>`; }).join('');
   $$('.item').forEach(b => { const v = b.querySelector('video'); const go = () => { if (!v.src) v.src = v.dataset.src; v.play().catch(()=>{}); };
     b.onmouseenter = go; b.onfocus = go; b.onmouseleave = () => v.pause();
-    b.onclick = () => { go(); if (b.querySelector('.why')) b.classList.toggle('open'); liked = title0(W(b.dataset.k)); showLiked(); }; });
+    b.onclick = () => { go(); if (b.querySelector('.why')) b.classList.toggle('open'); lastK = b.dataset.k; liked = title0(W(b.dataset.k)); showLiked(); }; });
 }
-$('#moreWork').onclick = () => { archOpen = !archOpen; buildArchive(); buildRuler(); };
+function openArch(g){
+  F = GROUPS.includes(g) ? g : 'all'; keepY = scrollY; toBrief = false;
+  document.documentElement.style.setProperty('--sbw', (innerWidth - document.documentElement.clientWidth) + 'px');
+  document.documentElement.classList.add('lock');
+  dlg.showModal(); buildArchive(); $('.dr-body').scrollTop = 0;
+}
+document.addEventListener('click', e => { const a = e.target.closest('.js-arch'); if (!a) return; e.preventDefault(); openArch(a.dataset.g); });
+$('#archClose').onclick = () => dlg.close();
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener('close', () => {
+  $$('#grid video').forEach(v => v.pause());
+  document.documentElement.classList.remove('lock');
+  if (toBrief) $('#brief').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  else window.scrollTo({top: keepY, behavior: 'instant'});
+  toBrief = false;
+});
+$('#archBrief').onclick = () => {
+  const g = F !== 'all' ? F : (lastK ? grpOf(W(lastK)) : null);
+  if (g) { style = g; pick.what = WHAT[g]; }
+  else if (pick.what === null && persona) pick.what = persona==='creator' ? 1 : 0;
+  toBrief = true; dlg.close(); buildChips(); showLiked();
+};
+if (location.hash === '#archive') setTimeout(() => openArch('all'), 0);
 
 loadLab(); render(); playSel(0); setTimeout(()=>{buildRuler();onScroll();}, 400);
 
