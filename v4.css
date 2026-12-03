@@ -308,3 +308,4 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 .case-did{font-size:15px;color:var(--mute)}
 .skip{position:absolute;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip:focus{width:auto;height:auto;clip-path:none;inset-inline-start:16px;top:16px;z-index:100;background:var(--text);color:var(--base);padding:8px 12px;border-radius:8px}
+a.lang{display:inline-flex;align-items:center;text-decoration:none;color:inherit;cursor:pointer}

@@ -1,8 +1,9 @@
 /* mohamedothman.site v4.1: all copy and work items come from content.js */
 (() => {
 
-const X = window.CONTENT, M = 'media/', WA = '201027886089';
-let L = 'en', persona = null, liked = null, pkg = null;
+const ROOT = document.documentElement.dataset.root || '';
+const X = window.CONTENT, M = ROOT + 'media/', WA = '201027886089';
+let L = document.documentElement.lang === 'ar' ? 'ar' : 'en', persona = null, liked = null, pkg = null;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const W = k => X.work.find(x => x.k === k);
 const AR_WORK = {
@@ -92,8 +93,8 @@ const AR2 = {
   whyL:'لماذا هو بسيط', patL:'الآلية النفسية وراء الاحتفاظ', ltTag:'بساطة مقصودة', selects:'المختارات',
   archOpen:'افتح الأرشيف الكامل: <bdi dir="ltr">{n}</bdi> عملاً إضافياً', archClose:'أغلق الأرشيف', items:'عملاً', copied:'تم النسخ', seeCh:'شاهد القناة'
 };
-$$('[data-t]').forEach(e => T.en[e.dataset.t] = e.textContent.trim());
-$$('[data-ph]').forEach(e => T.en[e.dataset.ph] = e.placeholder);
+$$('[data-t]').forEach(e => { const k = e.dataset.t; if (L === 'en') T.en[k] = e.textContent.trim(); else if (T.ar[k] == null) T.ar[k] = e.textContent.trim(); });
+$$('[data-ph]').forEach(e => { const k = e.dataset.ph; if (L === 'en') T.en[k] = e.placeholder; else if (T.ar[k] == null) T.ar[k] = e.placeholder; });
 Object.assign(T.en, EN2); Object.assign(T.ar, AR2);
 const t = k => (T[L][k] ?? T.en[k] ?? k);
 
@@ -348,7 +349,6 @@ function buildArchive(){
 }
 $('#moreWork').onclick = () => { archOpen = !archOpen; buildArchive(); buildRuler(); };
 
-$('#lang').onclick = () => { L = L==='en'?'ar':'en'; render(); };
 loadLab(); render(); playSel(0); setTimeout(()=>{buildRuler();onScroll();}, 400);
 
 $$('.clip').forEach(c => { c.style.left = c.dataset.l + '%'; c.style.width = c.dataset.w + '%'; });
