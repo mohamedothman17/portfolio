@@ -267,6 +267,7 @@ html[dir="rtl"] .sw[aria-checked="true"]::after{transform:translateX(-16px)}
 .preview pre{padding:16px;font:400 14px/1.65 var(--body);white-space:pre-wrap;color:var(--text);min-height:190px}
 .preview-a{display:flex;flex-wrap:wrap;gap:10px;padding:14px;border-top:1px solid var(--line)}
 .preview-n{padding:0 14px 14px;font-size:13px;color:var(--dim)}
+.preview-mail{padding:0 14px 10px;font-size:13px;color:var(--dim);overflow-wrap:anywhere}.preview-mail a{color:var(--soft);text-decoration:underline;text-underline-offset:3px}
 .notready{margin-top:22px;font-size:15px;color:var(--mute)}
 .notready a{color:var(--scope)}
 @media (max-width:900px){.brief{grid-template-columns:1fr}.preview{position:static}.fields{grid-template-columns:1fr}}

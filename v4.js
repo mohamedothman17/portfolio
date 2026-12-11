@@ -74,7 +74,7 @@ const T = { en:{}, ar:{
   altL:'أضف بداية ثانية للاختبار', altN:'بدايتان على الفيديو نفسه تكشفان أيهما يُبقي المشاهد أكثر، وتُسعّر في عرضك المكتوب.',
   phName:'اسمك', phBrand:'العلامة التجارية أو القناة', phLink:'رابط اللقطات أو القناة (اختياري)', likedL:'أُضيف من اختياراتك:',
   notReady:'لست مستعداً لمشروع كامل الآن؟ أرسل رابطاً واحداً واذكر الغرض منه، وسأرد بأول ما سأغيّره.', notReadyA:'أرسل رابطاً',
-  prevH:'معاينة الرسالة', send:'أرسل عبر واتساب', copy:'انسخ', copied:'تم النسخ',
+  prevH:'معاينة الرسالة', send:'أرسل عبر واتساب', copy:'انسخ', copied:'تم النسخ', sendMail:'أرسل بالإيميل', orMail:'أو راسلني بالإيميل:',
   prevN:'لا يُرسل شيء حتى تضغط إرسال في واتساب. أرد بنفسي بثلاثة أسئلة على الأكثر، ثم سعر واحد ثابت وموعد مكتوب.',
   faqH:'أسئلة يطرحها العملاء أولاً.', archH:'أرشيف الأعمال الكامل.', archP:'كل الأعمال، من الأثقل مونتاجاً إلى الأبسط. اضغط على أي عمل عليه علامة «بساطة مقصودة» لترى الآلية التي وراءه.',
   foot:'مقيم في مصر بتوقيت القاهرة، ومتاح لمشاريع جديدة مع عملاء من الخليج وأوروبا وأمريكا.', avail:'أستقبل مشاريع جديدة هذا الأسبوع، وأول نسخة خلال 24 ساعة من وصول اللقطات للفيديوهات القصيرة.', calcL:'من أرقامي', calcMsg:'من أرقامي: {p} من مرات الظهور انتهت قبل الثانية الثالثة.'
@@ -84,7 +84,7 @@ const EN2 = {
   offV2:'Without V2: no text and no graphics, so the first frame asks the viewer nothing.', offV1:'Without V1: the raw take as it was shot, with every pause still in.',
   quizRight:'Right. ', quizWrong:'It was B. ', quizBody:'The most viewed Short on this page (429,771 YouTube views, read 20 Nov 2026) is built on B. Heavy edits work too: Lay’s and Arsenal are in my selects. What matters is the mechanism, not the amount of effects.',
   whyL:'Why it is light', patL:'The mechanism that keeps people watching', ltTag:'light on purpose', selects:'Selects',
-  archOpen:'Open the full archive ({n} more pieces)', archClose:'Close the archive', items:'pieces', copied:'Copied', seeCh:'See the channel', calcL:'From my numbers', calcMsg:'From my numbers: {p} of impressions ended before second 3.'
+  archOpen:'Open the full archive ({n} more pieces)', archClose:'Close the archive', items:'pieces', copied:'Copied', sendMail:'Send by email', orMail:'Or email me:', seeCh:'See the channel', calcL:'From my numbers', calcMsg:'From my numbers: {p} of impressions ended before second 3.'
 };
 Object.assign(EN2, { gwL:'Looking for a specific style? Browse the full archive ({n} more edits):', likedL:'Added from your clicks:', styleL:'Style',
   availSlots:'{n} project slots open this week. First cut within 24 h of your footage, for short videos.', close:'Close' });
@@ -331,6 +331,7 @@ function updateMsg(){
     link && (A?'الرابط: ':'Link: ') + link, style && (A?'الأسلوب: ':'Style: ') + GL[L][style], liked && (A?'أعجبني: ':'I liked: ') + liked, calcPct && t('calcMsg').replace('{p}', calcPct), [name, brand].filter(Boolean).join(A?'، ':', ')].filter(Boolean);
   const text = lines.join('\n'); $('#msg').textContent = text;
   $('#waBtn').href = `https://wa.me/${WA}?text=` + encodeURIComponent(text);
+  { const mb = $('#mailBtn'); if (mb) mb.href = 'mailto:hello@mohamedothman.site?subject=' + encodeURIComponent(A ? 'مشروع فيديو من الموقع' : 'Video project from the site') + '&body=' + encodeURIComponent(text); }
   $('#nrLink').href = `https://wa.me/${WA}?text=` + encodeURIComponent(A ? 'مرحباً محمد، هذا فيديو أود معرفة رأيك فيه: ' : 'Hi Mohamed, here is a video I would like your view on: ');
 }
 $('#copyBtn').onclick = () => { const sel = () => { const r = document.createRange(); r.selectNodeContents($('#msg')); const g = getSelection(); g.removeAllRanges(); g.addRange(r); };

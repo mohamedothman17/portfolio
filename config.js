@@ -12,6 +12,7 @@ window.CONFIG = {
 
   whatsapp: "201027886089",     // رقمك دولي من غير + ولا مسافات ومن غير الصفر اللي بعد 20، مثال: 201012345678
   email: "mohamedothmanai.edit@gmail.com",
+  email2: "hello@mohamedothman.site",   // إيميل الدومين (بيتحول تلقائي على الجيميل)
   instagram: "https://www.instagram.com/othman00o/",
   tiktok: "",       // https://www.tiktok.com/@yourname
   youtube: "",      // https://youtube.com/@yourname
