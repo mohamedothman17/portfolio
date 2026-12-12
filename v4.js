@@ -210,11 +210,17 @@ addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize',
 const hv = $('#heroVid'); let pl = PLAY.none, pi = 0, hold;
 function updateSel(){ const w = W(pl[pi]); if (!w) return; $('#monName').textContent = t('selects');
   $('#heroCount').textContent = (pi+1)+'/'+pl.length; $('#selTitle').textContent = w[L][0]; $('#selDesc').textContent = w[L][1]; }
-function playSel(i){ pi = (i + pl.length) % pl.length; const k = pl[pi]; hv.poster = M + k + '.jpg'; hv.src = M + k + '.mp4'; hv.play().catch(()=>{}); updateSel();
+let intro = false;
+function playReel(){ intro = true; hv.poster = M + 'showreel.jpg'; hv.src = M + 'showreel.mp4'; hv.play().catch(()=>{});
+  $('#monName').textContent = L==='ar' ? 'عرض الأعمال' : 'Showreel'; $('#heroCount').textContent = '▶';
+  $('#selTitle').textContent = L==='ar' ? 'لقطات من شغلي في 20 ثانية' : 'My work in 20 seconds';
+  $('#selDesc').textContent = L==='ar' ? 'إعلانات براندات، وقصص كورة، وإعلانات AI. بعدها تبدأ المختارات.' : 'Brand ads, football stories and AI ads. The selects start right after.';
+  clearTimeout(hold); hold = setTimeout(()=>playSel(0), 23000); }
+function playSel(i){ intro = false; pi = (i + pl.length) % pl.length; const k = pl[pi]; hv.poster = M + k + '.jpg'; hv.src = M + k + '.mp4'; hv.play().catch(()=>{}); updateSel();
   clearTimeout(hold); hold = setTimeout(()=>playSel(pi+1), 7000); }
-hv.addEventListener('ended', ()=>playSel(pi+1));
-hv.addEventListener('timeupdate', () => { $('#monTc').textContent = fmt(hv.currentTime); $('#heroScrub').style.width = Math.min(100, hv.currentTime/7*100)+'%'; });
-$('#heroNext').onclick = () => playSel(pi+1); $('#heroPrev').onclick = () => playSel(pi-1);
+hv.addEventListener('ended', ()=>playSel(intro ? 0 : pi+1));
+hv.addEventListener('timeupdate', () => { $('#monTc').textContent = fmt(hv.currentTime); $('#heroScrub').style.width = Math.min(100, hv.currentTime/(intro ? (hv.duration||21) : 7)*100)+'%'; });
+$('#heroNext').onclick = () => playSel(intro ? 0 : pi+1); $('#heroPrev').onclick = () => intro ? playSel(pl.length-1) : playSel(pi-1);
 $$('.pill').forEach(b => b.onclick = () => {
   const on = b.getAttribute('aria-pressed') !== 'true';
   $$('.pill').forEach(x => x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed', on);
@@ -397,7 +403,7 @@ $('#archBrief').onclick = () => {
 };
 if (location.hash === '#archive') setTimeout(() => openArch('all'), 0);
 
-loadLab(); render(); playSel(0); setTimeout(()=>{buildRuler();onScroll();}, 400);
+loadLab(); render(); playReel(); setTimeout(()=>{buildRuler();onScroll();}, 400);
 
 $$('.clip').forEach(c => { c.style.left = c.dataset.l + '%'; c.style.width = c.dataset.w + '%'; });
 })();
