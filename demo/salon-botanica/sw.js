@@ -1,7 +1,7 @@
 /* Salon Botanica service worker (client app and desk).
    RAISE VERSION ON EVERY DEPLOY: it drops the old cache and shows "A new version is ready" in open apps. */
 'use strict';
-const VERSION = '2026-12-23-1';
+const VERSION = '2026-12-23-2';
 const SCOPE = self.registration.scope;                       // works at the domain root or in a subfolder
 const LOCAL = ['localhost', '127.0.0.1', '[::1]'].includes(self.location.hostname);
 const PREFIX = 'botanica|' + SCOPE + '|';                    // other projects on the same origin are left alone

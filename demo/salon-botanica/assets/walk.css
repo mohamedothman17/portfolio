@@ -43,3 +43,6 @@
 .walk-stage canvas{transition:opacity .4s,transform .8s ease-out}
 .walk-stage canvas.push{transform:scale(1.07);transition:opacity .4s,transform 16s cubic-bezier(.2,.6,.3,1)}
 @media (prefers-reduced-motion:reduce){.walk-stage canvas.push{transform:none}}
+
+/* motion switched off: the walk is one still, so only the opening words show (the closing line would sit on top of them) */
+@media (prefers-reduced-motion:reduce){.walk-stage .payoff{display:none!important}}
