@@ -904,7 +904,7 @@
     const cur = consentRead() || { analytics: false, marketing: false };
     const b = document.createElement('section');
     b.className = 'mb-cookie'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Cookie and privacy choices');
-    b.innerHTML = `<p class="mb-ck-t"><b>Your privacy, your choice.</b> We keep what the site needs to work (your booking, sign-in). With your OK we also count visits to improve the site (analytics) and let ad platforms see that you booked (marketing). <a href="account.html">Your account</a> · Demo: nothing is sent.</p>
+    b.innerHTML = `<p class="mb-ck-t"><b>Your privacy, your choice.</b> We keep what the site needs to work (your booking, sign-in). With your OK we also count visits to improve the site (analytics) and let ad platforms see that you booked and remember who sent you here (marketing). <a href="account.html">Your account</a> · Demo: nothing is sent.</p>
       <form class="mb-ck-choose" ${open ? '' : 'hidden'}>
         <label class="check"><input type="checkbox" checked disabled> <span><b>Essential</b> · booking, sign-in, your choices (always on)</span></label>
         <label class="check"><input type="checkbox" name="analytics" ${cur.analytics ? 'checked' : ''}> <span><b>Analytics</b> · count visits and steps, no ads</span></label>

@@ -9,5 +9,6 @@
   "offers": true,
   "popups": true,
   "smart-pricing": true,
-  "tryon-settings": true
+  "tryon-settings": true,
+  "partners": true
 }
