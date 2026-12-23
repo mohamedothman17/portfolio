@@ -14,6 +14,7 @@ p{max-width:58ch;margin-top:18px;color:var(--soft)}
 .open video{max-width:400px;justify-self:end;background:#EEEBDF}
 section{margin-top:clamp(80px,11vw,150px)}
 .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,22px);margin-top:34px}
+.eight{grid-template-columns:repeat(4,minmax(0,1fr))}
 .site{display:block;margin-top:34px}
 .btn{display:inline-block;margin-top:26px;padding:15px 28px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:500}
 .btn:hover{background:#24402f}
@@ -24,5 +25,5 @@ section{margin-top:clamp(80px,11vw,150px)}
 @media(max-width:760px){
   .open{grid-template-columns:1fr}.open video{justify-self:start;max-width:100%}
   .posts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(clamp(20px,4vw,40px)*-1);padding-inline:clamp(20px,4vw,40px)}
-  .posts img{flex:0 0 80%;scroll-snap-align:center}
+  .posts img{flex:0 0 80%;width:80%;min-width:0;scroll-snap-align:center}
 }
