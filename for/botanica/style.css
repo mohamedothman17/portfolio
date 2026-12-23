@@ -1,0 +1,28 @@
+:root{--paper:#F1EEE6;--ink:#16201A;--soft:#46504A;--green:#0F1D16;--line:rgba(22,32,26,.2)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.65 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img,video{display:block;width:100%;height:auto}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:focus-visible,video:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+main{max-width:1180px;margin:0 auto;padding:clamp(48px,8vw,104px) clamp(20px,4vw,40px) 0}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;text-wrap:balance}
+h1{font-size:clamp(46px,8vw,92px);line-height:1.04}
+h2{font-size:clamp(32px,4.4vw,50px);line-height:1.12}
+p{max-width:58ch;margin-top:18px;color:var(--soft)}
+.open{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.open video{max-width:400px;justify-self:end;background:#EEEBDF}
+section{margin-top:clamp(80px,11vw,150px)}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,22px);margin-top:34px}
+.site{display:block;margin-top:34px}
+.btn{display:inline-block;margin-top:26px;padding:15px 28px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:500}
+.btn:hover{background:#24402f}
+.wide video{margin-top:34px;background:var(--green)}
+.end{border-top:1px solid var(--line);padding:clamp(40px,6vw,72px) 0 clamp(56px,8vw,96px)}
+.sign{font:400 26px/1.3 Marcellus,Georgia,serif;color:var(--ink);margin-top:30px}
+.small{font-size:15px}
+@media(max-width:760px){
+  .open{grid-template-columns:1fr}.open video{justify-self:start;max-width:100%}
+  .posts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(clamp(20px,4vw,40px)*-1);padding-inline:clamp(20px,4vw,40px)}
+  .posts img{flex:0 0 80%;scroll-snap-align:center}
+}
