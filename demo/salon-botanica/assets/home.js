@@ -70,20 +70,21 @@
     if (RM || !manifest) return;
     walk && walk.destroy(); film && film.destroy(); walk = film = null; storyStarted = false;
     wc.classList.remove('ready'); sc.classList.remove('ready');
-    const m = manifest;
-    const mk = (name, canvas, extra, v = variant) => { const key = `${name}-${v}${hq && m[`${name}-${v}-hq`] ? '-hq' : ''}`, d = m[key]; return new FrameSequence(Object.assign({ cache: key.endsWith('hq') ? 14 : 22, base: `assets/media/seq/${key}/`, n: d.n, fps: d.fps, w: d.w, h: d.h, canvas }, extra)); };
+    const m = manifest, lite = mobile() && portrait();   // phones: half the frames, smaller, the rest only once she scrolls
+    const mk = (name, canvas, extra, v = variant) => { const key = `${name}-${v}${lite && m[`${name}-${v}-lite`] ? '-lite' : hq && m[`${name}-${v}-hq`] ? '-hq' : ''}`, d = m[key]; return new FrameSequence(Object.assign({ cache: key.endsWith('hq') ? 14 : 22, base: `assets/media/seq/${key}/`, n: d.n, fps: d.fps, w: d.w, h: d.h, canvas }, extra)); };
     const fN = mobile() ? 70 : 90;
     const fs = window.Foam && new Foam(23, fN, 0.12);
     window.Foam && Foam.load(() => { walk && (walk.dirty = true); film && (film.dirty = true); forceFrame = true; });
     /* the walk was filmed upright: every screen plays the upright cut, full screen on phones and as the right-hand half on desktop (look.css) */
     const v = variant;
-    walk = mk('walk', wc, { parallel: 6, onCoarse: () => { if (variant === v) setTimeout(startStory, 150); } }, 'port');
+    walk = mk('walk', wc, { parallel: 6, hold: lite, onCoarse: () => { if (!lite && variant === v) setTimeout(startStory, 150); } }, 'port');
     film = mk('story', sc, { overlay: fs && ((c, W, H, k) => fs.draw(c, W, H, k, lastNow / 1000)), parallel: 4 });
     layout();                         // sizes both canvases
     walk.start();
-    setTimeout(() => { if (variant === v) startStory(); }, 4500);     // failsafe if the walk is slow
+    if (!lite) setTimeout(() => { if (variant === v) startStory(); }, 4500);     // failsafe if the walk is slow
   }
   if (!RM) fetch('assets/media/seq/manifest.json').then(r => r.json()).then(m => { manifest = m; buildFilms(); }).catch(() => {});
+  ['scroll', 'touchstart', 'wheel', 'keydown'].forEach(t => addEventListener(t, () => walk && walk.wake(), { passive: true }));
   /* orientation / aspect change: swap the sequences, posters and idle loop in place (no page reload) */
   function switchVariant(nv){
     variant = nv; hq = pickHQ(); setPosters();
@@ -119,7 +120,7 @@
     if (y + VH < storyTop || y > storyBottom) return;
     const t = sT;
     if (film){
-      if (!storyStarted && y + VH * 1.5 > storyTop) startStory();
+      if (!storyStarted && y + VH * 2.5 > storyTop) startStory();
       // the story opens under a lather that pops away as you scroll in (tau 0.5 = fully covered at the pin, 1 = gone)
       const tk = 0.5 + 0.5 * clamp((t - 0.1) / 0.35); film.ovK = window.Foam && Foam.ready() && tk < 0.999 ? Math.round(tk * 240) / 240 : 0;
       film.ovT = film.ovK ? Math.floor(lastNow / 50) : 0;        // the band lives at 20 fps while it is on screen

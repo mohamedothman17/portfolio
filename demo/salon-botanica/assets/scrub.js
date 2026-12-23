@@ -21,7 +21,7 @@
       this.inflight = new Set(); this.cache = new Map(); this.deciding = new Set();
       this.order = this.buildOrder(); this.cursor = 0; this.loaded = 0; this.coarseDone = false;
       this.cw = 0; this.ch = 0; this.lastSig = ''; this.dirty = true; this.first = false;
-      this.focus = 0; this.dir = 1; this.anchorX = 0.5; this.stopped = false; this.started = false;
+      this.focus = 0; this.dir = 1; this.anchorX = 0.5; this.stopped = false; this.started = false; this.hold = !!o.hold;
     }
     buildOrder(){
       const o = [0], seen = new Set([0]);
@@ -33,8 +33,11 @@
     }
     url(i){ return this.base + String(i + 1).padStart(4, '0') + '.webp'; }
     start(){ if (this.started) return; this.started = true; for (let k = 0; k < this.parallel; k++) this.pump(); }
+    /* hold: only the coarse frames load until wake() (first scroll or touch) */
+    wake(){ if (!this.hold) return; this.hold = false; if (this.started) for (let k = this.inflight.size; k < this.parallel; k++) this.pump(); }
     /* the next frame to fetch: nearest missing frame in front of the playhead first, then the static order */
     pick(){
+      if (this.hold){ for (let c = 0; c < this.coarse; c++){ const i = this.order[c]; if (!this.have[i] && !this.inflight.has(i)) return i; } return -1; }
       const f = Math.round(this.focus);
       for (let d = 0; d <= 10; d++){
         const j = f + d * this.dir, k = f - (d >> 1) * this.dir;

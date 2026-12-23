@@ -7,7 +7,7 @@
   const root = $('#bk'); if (!root) return;
   const qs = new URLSearchParams(location.search);
   const STEPS = ['Service', 'Stylist', 'Day and time', 'Your details', 'Booked'];
-  const st = { step: 0, cat: null, serviceId: null, staffId: null, date: null, time: null, booking: null, ref: (qs.get('ref') || '').toUpperCase() };
+  const st = { step: 0, cat: null, serviceId: null, staffId: null, date: null, time: null, booking: null, ref: (qs.get('ref') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 24) };
   let D = null; // data snapshot
   const PHONE = '<a href="tel:+35315590783">01 559 0783</a>';
   const span = () => { const a = []; for (let i = 0; i < 42; i++) a.push(U.addDays(U.today(), i)); return a; };
@@ -43,8 +43,8 @@
     checkStylist();
     // nobody does it: stop at the stylist step, which gives the phone number
     if (st.serviceId && !D.staff.some(p => canDo(p, svc()))) st.staffId = null;
-    if (qs.get('date')){ st.date = qs.get('date'); st.picked = true; }
-    if (qs.get('time')) st.time = qs.get('time');
+    if (/^\d{4}-\d{2}-\d{2}$/.test(qs.get('date') || '')){ st.date = qs.get('date'); st.picked = true; }   // links are untrusted: only a real date or time gets in
+    if (/^\d{1,2}:\d{2}$/.test(qs.get('time') || '')) st.time = qs.get('time');
     if (st.serviceId && st.staffId) st.step = 2; else if (st.serviceId) st.step = 1;
     if (!st.cat) st.cat = st.staffId && st.staffId !== 'any' ? stylist().cats[0] : D.cats[0].id;
   }
