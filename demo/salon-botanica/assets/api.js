@@ -5,6 +5,18 @@
    - SUPABASE: set window.SB_CONFIG = { mode:'supabase', url:'https://xxx.supabase.co', anonKey:'...' } in
      assets/config.js and load supabase-js v2 before this file. Tables and RLS are in supabase/schema.sql.
    Every method returns a Promise so pages never care which adapter is live. */
+/* Every code the salon gives out: 10 characters from the browser's secure random source, then 2 worked out from the salon's name and those 10.
+   So no two are alike, the name is inside without being readable, and a mistyped code is noticed. Same sum as salon_code() in supabase/security.sql.
+   The random part is what makes a code hard to guess. The last 2 only catch typing mistakes. */
+(function(){
+  'use strict';
+  const SET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', NAME = 'SALON BOTANICA';
+  const mark = body => { let h = 7; for (const c of NAME + body) h = (h * 31 + c.charCodeAt(0)) % 1000003; return SET[h % 32] + SET[Math.floor(h / 32) % 32]; };
+  const make = () => { const b = [...crypto.getRandomValues(new Uint8Array(10))].map(x => SET[x % 32]).join(''); return (b + mark(b)).replace(/(.{4})(?=.)/g, '$1-'); };
+  const ok = code => { const c = String(code).toUpperCase().replace(/^(BOT|BP|BA)-/, '').replace(/[^A-Z0-9]/g, ''); return c.length === 12 && mark(c.slice(0, 10)) === c.slice(10); };
+  window.BotanicaCode = { make, ok };
+})();
+
 (function(){
   'use strict';
   const KEY = 'sb-demo-v1';

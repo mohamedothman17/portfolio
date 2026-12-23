@@ -216,7 +216,7 @@
       <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Code</th><th class="num">Value</th><th>State</th><th>Made</th><th>Note</th><th><span class="sr">Action</span></th></tr></thead><tbody>${l.map(v => `<tr><td style="font-family:var(--mono)">${esc(v.code)}</td><td class="num">${eur(v.amount)}</td><td>${{ active: 'Open', redeemed: 'Used', void: 'Refunded' }[v.status] || esc(v.status)}</td><td>${esc(O.day(v.created, 1))}</td><td>${esc(v.note || '')}</td><td>${v.status === 'active' ? `<button class="dbtn sm" type="button" data-act="used" data-id="${esc(v.id)}" ${dis}>Mark as used</button>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
     $('#vcNew').onsubmit = async e => { e.preventDefault(); const v = await newVoucher(+$('#vcA').value, $('#vcN').value.trim()); if (v){ toast('Voucher ' + v.code + ' made.'); await loadD(); vVouchers(); } };
   }
-  async function newVoucher(a, note){ if (!(a >= 5)){ toast('A voucher starts at €5.'); return null; } const code = 'BOT-GIFT-' + [...crypto.getRandomValues(new Uint8Array(4))].map(b => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[b % 31]).join(''); const v = await api.insert('vouchers', { code, amount: a, status: 'active', note, created: O.today() }); log('Made voucher ' + code, eur(a)); return v; }
+  async function newVoucher(a, note){ if (!(a >= 5)){ toast('A voucher starts at €5.'); return null; } const code = 'BOT-' + window.BotanicaCode.make(); const v = await api.insert('vouchers', { code, amount: a, status: 'active', note, created: O.today() }); log('Made voucher ' + code, eur(a)); return v; }
 
   /* ---------------- surprise rewards ---------------- */
   function vRewards(){

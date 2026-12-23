@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const card = (o, codeTxt) => `<div class="gv d-${esc(o.design)}" role="img" aria-label="Gift voucher preview: ${eur(o.amount)}${o.to ? ' for ' + esc(o.to) : ''}">${leaf}
     <div class="gv-top"><span class="gv-brand">Salon Botanica</span><span class="gv-amt">€${Math.round(o.amount || 0)}</span></div>
     <div class="gv-mid"><div class="gv-to">${o.to ? 'For ' + esc(o.to) : 'For someone lovely'}</div>${o.msg ? `<div class="gv-msg">${esc(o.msg)}</div>` : ''}</div>
-    <div class="gv-foot"><span>${codeTxt ? esc(codeTxt) : 'BOT-GIFT-····'}</span><span>${o.from ? 'From ' + esc(o.from) : 'Swords, Co. Dublin'}</span></div></div>`;
+    <div class="gv-foot"><span>${codeTxt ? esc(codeTxt) : 'BOT-····-····-····'}</span><span>${o.from ? 'From ' + esc(o.from) : 'Swords, Co. Dublin'}</span></div></div>`;
   function render(){
     root.innerHTML = `<div class="vc-grid">
       <form class="vc-form" id="vcForm" novalidate>
@@ -171,7 +171,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
       // Paid: create the voucher. Demo writes through SBAPI (dashboard Offers > vouchers); live, the server's webhook does this after verifying the payment.
-      const vcode = 'BOT-GIFT-' + Array.from({ length: 4 }, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 31)]).join('');
+      const vcode = 'BOT-' + window.BotanicaCode.make();
       const sendOn = st.when === 'date' ? st.date : U.today();
       try {
         if (P.settings().mode !== 'live') await api.insert('vouchers', { code: vcode, amount: a, status: 'active', note: 'Bought online via ' + P.label(r.provider) + ' (' + (r.ref || r.paymentId) + ') for ' + st.to.trim() + ', send ' + sendOn, created: U.today(), online: true, design: st.design, recipient: st.to.trim(), recipientEmail: st.toEmail.trim(), buyer: st.from.trim(), buyerEmail: st.fromEmail.trim(), message: st.msg.trim(), sendOn, paymentId: r.paymentId });

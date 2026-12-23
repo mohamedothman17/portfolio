@@ -178,7 +178,7 @@
   function bridge(ev){ const q = read('bridge', []); q.push(Object.assign({ id: uid('ev'), at: new Date().toISOString() }, ev)); write('bridge', q); }
   function takeBridge(){ const q = read('bridge', []); write('bridge', []); return q; }
   function newPayment(o){
-    return Object.assign({ id: uid('pay'), ref: 'BP-' + code(6), provider: 'stripe', method: 'card', methodDetail: '', purpose: 'service', amount: 0, currency: 'EUR', status: 'pending', refunded: 0, clientId: '', clientName: '', email: '', bookingId: '', invoiceId: '', invoiceNo: '', linkId: '', subscriptionId: '', voucherCode: '', description: '', created: new Date().toISOString(), mode: settings().mode, test: true, outcome: '' }, o);
+    return Object.assign({ id: uid('pay'), ref: 'BP-' + window.BotanicaCode.make(), provider: 'stripe', method: 'card', methodDetail: '', purpose: 'service', amount: 0, currency: 'EUR', status: 'pending', refunded: 0, clientId: '', clientName: '', email: '', bookingId: '', invoiceId: '', invoiceNo: '', linkId: '', subscriptionId: '', voucherCode: '', description: '', created: new Date().toISOString(), mode: settings().mode, test: true, outcome: '' }, o);
   }
   function payments(f){
     f = f || {}; ensureSeed();
@@ -235,7 +235,7 @@
     if (!(amount > 0)) return { status: 'failed', reason: 'The amount must be more than zero.', paymentId: '', provider: '', method: '' };
     if (!PURPOSES[o.purpose]) o.purpose = 'service';
     const s = settings(), provider = pickProvider(o.purpose, o.provider);
-    const base = { provider, purpose: o.purpose, amount, currency: o.currency || 'EUR', clientId: o.clientId || '', clientName: o.clientName || '', email: o.email || '', bookingId: o.bookingId || '', linkId: o.linkId || '', subscriptionId: o.subscriptionId || '', invoiceId: o.invoiceId || '', description: o.description || PURPOSES[o.purpose] };
+    const base = { provider, purpose: o.purpose, amount, currency: o.currency || 'EUR', clientId: o.clientId || '', clientName: o.clientName || '', email: o.email || '', bookingId: o.bookingId || '', linkId: o.linkId || '', linkCode: o.linkCode || '', subscriptionId: o.subscriptionId || '', invoiceId: o.invoiceId || '', description: o.description || PURPOSES[o.purpose] };
     if (provider === 'manual'){
       const p = upsert('payments', newPayment(Object.assign(base, { method: 'in_salon', methodDetail: 'To pay in salon', status: 'pending' })));
       return { status: 'pending', paymentId: p.id, provider, method: 'in_salon', ref: p.ref };
@@ -307,7 +307,7 @@
     o = o || {}; const amount = r2(o.amount);
     if (!(amount > 0)) throw new Error('Enter an amount.');
     if (settings().mode === 'live') return server('payment-link', Object.assign({}, o, { amount }));
-    const l = { id: uid('lnk'), code: code(8), amount, currency: 'EUR', description: o.description || 'Payment to Salon Botanica', purpose: o.purpose || 'link', clientId: o.clientId || '', clientName: o.clientName || '', bookingId: o.bookingId || '', invoiceDraft: !!o.invoiceDraft, status: 'open', created: today(), expires: addDays(today(), o.expiresDays || 7), paymentId: '' };
+    const l = { id: uid('lnk'), code: window.BotanicaCode.make(), amount, currency: 'EUR', description: o.description || 'Payment to Salon Botanica', purpose: o.purpose || 'link', clientId: o.clientId || '', clientName: o.clientName || '', bookingId: o.bookingId || '', invoiceDraft: !!o.invoiceDraft, status: 'open', created: today(), expires: addDays(today(), o.expiresDays || 7), paymentId: '' };
     l.url = linkUrl(l.code);
     upsert('links', l); return l;
   }
@@ -315,7 +315,7 @@
   async function payLink(c){
     const l = getLink(c); if (!l) return { status: 'failed', reason: 'This payment link was not found.' };
     if (l.status !== 'open') return { status: 'failed', reason: 'This link is ' + l.status + '.' };
-    const r = await checkout({ purpose: 'link', amount: l.amount, description: l.description, clientId: l.clientId, clientName: l.clientName, bookingId: l.bookingId, linkId: l.id });
+    const r = await checkout({ purpose: 'link', amount: l.amount, description: l.description, clientId: l.clientId, clientName: l.clientName, bookingId: l.bookingId, linkId: l.id, linkCode: l.code });
     if (r.status === 'paid'){ const x = getLink(c); x.status = 'paid'; x.paymentId = r.paymentId; x.paid = today(); upsert('links', x); }
     return r;
   }

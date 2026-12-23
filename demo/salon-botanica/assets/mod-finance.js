@@ -720,7 +720,7 @@
         </section>
         <section class="panel pay"><h2>Payment</h2>
           <div class="inline-form"><div class="field sm"><label for="dKind">Discount</label>${sel('dKind', [['pct', '%'], ['amt', '€']], pos.disc.kind, 'data-chg="pos-disc"')}</div><div class="field sm"><label for="dVal">Amount</label><input id="dVal" type="number" min="0" step="0.5" value="${pos.disc.val || ''}" data-chg="pos-disc"></div><div class="field"><label for="dWhy">Reason</label><input id="dWhy" value="${esc(pos.disc.reason)}" data-chg="pos-disc" placeholder="Optional"></div></div>
-          <div class="inline-form"><div class="field"><label for="vCode">Gift voucher code</label><input id="vCode" value="${esc(pos.vcode)}" placeholder="BOT-GIFT-…" data-chg="pos-vcode" autocomplete="off"></div>
+          <div class="inline-form"><div class="field"><label for="vCode">Gift voucher code</label><input id="vCode" value="${esc(pos.vcode)}" placeholder="BOT-…" data-chg="pos-vcode" autocomplete="off"></div>
             ${pos.vcode ? `<div class="field sm"><label for="vAmt">Use €</label><input id="vAmt" type="number" min="0" step="0.01" value="${pos.vamt || ''}" placeholder="${Math.min(vBalance(pos.vcode), pl.rest + pl.vA)}" data-chg="pos-vamt"></div>` : ''}</div>
           ${pos.vcode ? `<p class="note" style="margin-top:-6px">${vBalance(pos.vcode) > 0 ? 'Balance ' + eur(vBalance(pos.vcode)) + (pl.vA ? ', using ' + eur(pl.vA) : '') : '<span class="neg">Code not found or already used.</span>'}</p>` : ''}
           ${credit > 0 ? `<label class="toggle" style="margin-bottom:8px"><input type="checkbox" data-chg="pos-ref" ${pos.refOn ? 'checked' : ''}> Use referral credit ${eur(credit)} (from the CRM)</label>` : ''}
@@ -782,7 +782,7 @@
     // voucher sales: create the codes now
     inv.lines.forEach(l => {
       if (l.type === 'voucher' && l.ref === 'NEW'){
-        const code = 'BOT-GIFT-' + Array.from({ length: 4 }, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 31)]).join('');
+        const code = 'BOT-' + window.BotanicaCode.make();
         l.ref = code; l.name = 'Gift voucher ' + code;
         F.vl.push({ id: U.uid('vl'), d: inv.d, code, type: 'sold', a: l.unit * l.qty, inv: inv.id, note: 'Sold at the till' });
         api.insert('vouchers', { code, amount: l.unit * l.qty, status: 'active', note: 'Sold at the till (' + inv.no + ')', created: inv.d }).catch(() => {});

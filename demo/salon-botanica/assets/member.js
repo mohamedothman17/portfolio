@@ -46,7 +46,6 @@
   const RM = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isMobile = () => window.matchMedia ? matchMedia('(max-width: 767px), (pointer: coarse)').matches : innerWidth < 768;
   const ASSETS = (() => { try { return new URL('assets/', location.href).href; } catch (e) { return 'assets/'; } })();
-  const code4 = () => Array.from({ length: 4 }, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 31)]).join('');
   const normCode = c => String(c || '').trim().toUpperCase().replace(/\s+/g, '');
   const otp6 = () => { try { const a = new Uint32Array(1); crypto.getRandomValues(a); return String(a[0] % 1000000).padStart(6, '0'); } catch (e) { return String(Math.floor(Math.random() * 1e6)).padStart(6, '0'); } };
   const waitFor = async (fn, ms) => { const t0 = Date.now(); while (Date.now() - t0 < (ms || 4000)){ try { const v = fn(); if (v) return v; } catch (e) {} await sleep(60); } return null; };
@@ -531,7 +530,7 @@
     let c = codes.find(x => x.offerId === o.id && x.memberId === m.id);
     if (!c){
       const pre = (o.title.replace(/[^A-Za-z]/g, '').toUpperCase().slice(0, 4) || 'BOT');
-      let k; do { k = pre + '-' + code4() + code4().slice(0, 2); } while (codes.some(x => x.code === k));
+      let k; do { k = pre + '-' + window.BotanicaCode.make(); } while (codes.some(x => x.code === k));
       c = { code: k, offerId: o.id, memberId: m.id, clientId: m.clientId || '', created: nowISO(), used: false };
       codes.push(c); put('codes', codes);
     }
