@@ -344,3 +344,15 @@ html[dir="rtl"] .drawer[open]{animation-name:drInR}
 .site-links b{display:block;font:600 13px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
 .site-links a{display:block;color:var(--soft);text-decoration:none;font-size:15px;padding:3px 0}
 .site-links a:hover{color:var(--text)}
+/* ===== websites ===== */
+.webs{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+.web{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);text-decoration:none;display:flex;flex-direction:column;transition:border-color .2s}
+.web:hover{border-color:var(--line2)}
+.web img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.web:nth-child(2) img{flex:1;min-height:0;object-position:left top}
+.web div{padding:18px 20px 20px;display:grid;gap:6px}
+.web span{font:500 12px var(--body);color:var(--scope)}
+.web h3{font:600 22px/1.2 var(--display)}
+.web p{font-size:15px;color:var(--mute)}
+.webs-more{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:860px){.webs{grid-template-columns:1fr}}

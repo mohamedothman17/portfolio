@@ -9,6 +9,8 @@
 - AI video ads: concepts and edits built with AI image and video tools.
 - Long-form YouTube editing for creator channels.
 
+- Websites: design and build of sites with booking, shop, courses and an owner dashboard. Examples: OSOM (his own live platform, https://osom.site) and a concept site for Salon Botanica, Ireland (not commissioned by the salon).
+
 ## How he works
 - Two revision rounds, written quote before work starts, half up front and half on delivery.
 - Matches an existing brand style; keeps a style sheet for ongoing clients.
@@ -19,6 +21,11 @@
 - [Real estate video editor](https://mohamedothman.site/services/real-estate-video-editor/)
 - [Football content editor](https://mohamedothman.site/services/football-content-editor/)
 - [AI video ads editor](https://mohamedothman.site/services/ai-video-ads/)
+
+## Websites
+- [Websites and booking systems](https://mohamedothman.site/work/websites/)
+- [Salon Botanica, concept website and films](https://mohamedothman.site/work/salon-botanica/)
+- [OSOM, psychology research platform](https://mohamedothman.site/work/osom/)
 
 ## Case studies
 - [Fahmawy football challenge Shorts: 18.6M YouTube views](https://mohamedothman.site/work/fahmawy/)

@@ -1,0 +1,361 @@
+{
+ "made": "2026-12-22",
+ "status": "Demo. Confirm every item marked SAMPLE before launch.",
+ "brand_rule": "Real brands only where the salon's own posts show them: L'Oréal Professionnel Metal Detox. Nothing shows whether the salon sells these two to clients or only uses them.",
+ "terms": {
+  "postage 5.95, free from 60, 2 to 3 working days, 10% bundle saving": "SAMPLE",
+  "returns 14 days": "Irish online purchases: https://www.ccpc.ie/consumer-advice/consumer-rights/buying-goods/buying-online ; hygiene exception: https://www.citizensinformation.ie/en/consumer/shopping/shopping-online/ (both read 22 Dec 2026). The salon confirms its wording."
+ },
+ "metal_detox_87_percent": "Maker's figure: instrumental test after pre-treatment + technical procedure + shampoo + mask. The page says so.",
+ "other_pictures": [
+  "shelf-wide, shelf-tall, routine-*, *-hero, *-close: same 3D renders"
+ ],
+ "items": [
+  {
+   "id": "hydrating-shampoo",
+   "name": "Hydrating shampoo",
+   "brand": "Botanica",
+   "sku": "BT-SH-001",
+   "size": "250 ml",
+   "real_product": false,
+   "price": {
+    "value": 24,
+    "status": "SAMPLE: the salon has not given its retail prices"
+   },
+   "cost_stock_low_level": "SAMPLE",
+   "dose_per_use_ml": {
+    "value": 8,
+    "status": "SAMPLE estimate, used for cost per wash"
+   },
+   "size_source": "SAMPLE",
+   "facts": [
+    "General salon knowledge. No claim about a real formula: this bottle does not exist."
+   ],
+   "facts_read": null,
+   "pictures": [
+    {
+     "file": "hydrating-shampoo.webp",
+     "kind": "3D render made on this machine with three.js (_build/shop-render). No paid generation."
+    },
+    {
+     "file": "hydrating-shampoo-close.webp",
+     "kind": "3D render made on this machine with three.js (_build/shop-render). No paid generation."
+    }
+   ],
+   "finance_row": "r-shamp"
+  },
+  {
+   "id": "hydrating-conditioner",
+   "name": "Hydrating conditioner",
+   "brand": "Botanica",
+   "sku": "BT-CO-001",
+   "size": "250 ml",
+   "real_product": false,
+   "price": {
+    "value": 24,
+    "status": "SAMPLE: the salon has not given its retail prices"
+   },
+   "cost_stock_low_level": "SAMPLE",
+   "dose_per_use_ml": {
+    "value": 10,
+    "status": "SAMPLE estimate, used for cost per wash"
+   },
+   "size_source": "SAMPLE",
+   "facts": [
+    "General salon knowledge. No claim about a real formula: this bottle does not exist."
+   ],
+   "facts_read": null,
+   "pictures": [
+    {
+     "file": "hydrating-conditioner.webp",
+     "kind": "3D render made on this machine with three.js (_build/shop-render). No paid generation."
+    },
+    {
+     "file": "hydrating-conditioner-close.webp",
+     "kind": "3D render made on this machine with three.js (_build/shop-render). No paid generation."
+    }
+   ],
+   "finance_row": "r-cond"
+  },
+  {
+   "id": "purple-toning-shampoo",
+   "name": "Purple toning shampoo",
+   "brand": "Botanica",
+   "sku": "BT-SH-002",
+   "size": "250 ml",
+   "real_product": false,
+   "price": {
+    "value": 25,
+    "status": "SAMPLE: the salon has not given its retail prices"
+   },
+   "cost_stock_low_level": "SAMPLE",
+   "dose_per_use_ml": {
+    "value": 8,
+    "status": "SAMPLE estimate, used for cost per wash"
+   },
+   "size_source": "SAMPLE",
+   "facts": [
+    "General salon knowledge. No claim about a real formula: this bottle does not exist."
+   ],
+   "facts_read": null,
+   "pictures": [
+    {
+     "file": "purple-toning-shampoo.webp",
+     "kind": "3D render made on this machine with three.js (_build/shop-render). No paid generation."
+    },
+    {
+     "file": "purple-toning-shampoo-close.webp",
+     "kind": "3D render made on this machine with three.js (_build/shop-render). No paid generation."
+    }
+   ],
+   "finance_row": "r-purple"
+  },
+  {
+   "id": "metal-detox-shampoo",
+   "name": "Metal Detox shampoo",
+   "brand": "L’Oréal Professionnel",
+   "sku": "LP-MD-SH1500",
+   "size": "1.5 litre",
+   "real_product": true,
+   "price": {
+    "value": 72,
+    "status": "SAMPLE: the salon has not given its retail prices"
+   },
+   "cost_stock_low_level": "SAMPLE",
+   "dose_per_use_ml": {
+    "value": 10,
+    "status": "SAMPLE estimate, used for cost per wash"
+   },
+   "size_source": "Read from the label in the salon's own photo",
+   "facts": [
+    "https://us.lorealprofessionnel.com/all-products/hair-care/metal-detox-sulfate-free-shampoo"
+   ],
+   "facts_read": "2026-12-22",
+   "pictures": [
+    {
+     "file": "metal-detox-shampoo.webp",
+     "kind": "Crop of the salon's own photo, @salonbotanica.ie, 28 Jan 2025, https://www.instagram.com/salonbotanica.ie/p/DFYBNk7sFTd/ (not yet approved by the salon)"
+    }
+   ],
+   "finance_row": "sh-LP-MD-SH1500"
+  },
+  {
+   "id": "metal-detox-mask",
+   "name": "Metal Detox mask",
+   "brand": "L’Oréal Professionnel",
+   "sku": "LP-MD-MA500",
+   "size": "500 ml",
+   "real_product": true,
+   "price": {
+    "value": 54,
+    "status": "SAMPLE: the salon has not given its retail prices"
+   },
+   "cost_stock_low_level": "SAMPLE",
+   "dose_per_use_ml": {
+    "value": 15,
+    "status": "SAMPLE estimate, used for cost per wash"
+   },
+   "size_source": "Read from the label in the salon's own photo",
+   "facts": [
+    "https://us.lorealprofessionnel.com/all-products/hair-care/metal-detox-hair-mask/"
+   ],
+   "facts_read": "2026-12-22",
+   "pictures": [
+    {
+     "file": "metal-detox-mask.webp",
+     "kind": "Crop of the salon's own photo, @salonbotanica.ie, 28 Jan 2025, https://www.instagram.com/salonbotanica.ie/p/DFYBNk7sFTd/ (not yet approved by the salon)"
+    }
+   ],
+   "finance_row": "sh-LP-MD-MA500"
+  },
+  {
+   "id": "repair-mask",
+   "name": "Repair mask",
+   "brand": "Botanica",
+   "sku": "BT-MA-001",
+   "size": "200 ml",
+   "real_product": false,
+   "price": {
+    "value": 32,
+    "status": "SAMPLE: the salon has not given its retail prices"
+   },
+   "cost_stock_low_level": "SAMPLE",
+   "dose_per_use_ml": {
+    "value": 12,
+    "status": "SAMPLE estimate, used for cost per wash"
+   },
+   "size_source": "SAMPLE",
+   "facts": [
+    "General salon knowledge. No claim about a real formula: this bottle does not exist."
+   ],
+   "facts_read": null,
+   "pictures": [
+    {
+     "file": "repair-mask.webp",
+     "kind": "3D render made on this machine with three.js (_build/shop-render). No paid generation."
+    },
+    {
+     "file": "repair-mask-close.webp",
+     "kind": "3D render made on this machine with three.js (_build/shop-render). No paid generation."
+    }
+   ],
+   "finance_row": "r-mask"
+  },
+  {
+   "id": "shine-oil",
+   "name": "Shine oil",
+   "brand": "Botanica",
+   "sku": "BT-OI-001",
+   "size": "50 ml",
+   "real_product": false,
+   "price": {
+    "value": 29,
+    "status": "SAMPLE: the salon has not given its retail prices"
+   },
+   "cost_stock_low_level": "SAMPLE",
+   "dose_per_use_ml": {
+    "value": 0.5,
+    "status": "SAMPLE estimate, used for cost per wash"
+   },
+   "size_source": "SAMPLE",
+   "facts": [
+    "General salon knowledge. No claim about a real formula: this bottle does not exist."
+   ],
+   "facts_read": null,
+   "pictures": [
+    {
+     "file": "shine-oil.webp",
+     "kind": "3D render made on this machine with three.js (_build/shop-render). No paid generation."
+    },
+    {
+     "file": "shine-oil-close.webp",
+     "kind": "3D render made on this machine with three.js (_build/shop-render). No paid generation."
+    }
+   ],
+   "finance_row": "r-oil"
+  },
+  {
+   "id": "heat-protect-spray",
+   "name": "Heat protect spray",
+   "brand": "Botanica",
+   "sku": "BT-HP-001",
+   "size": "150 ml",
+   "real_product": false,
+   "price": {
+    "value": 21,
+    "status": "SAMPLE: the salon has not given its retail prices"
+   },
+   "cost_stock_low_level": "SAMPLE",
+   "dose_per_use_ml": {
+    "value": 2,
+    "status": "SAMPLE estimate, used for cost per wash"
+   },
+   "size_source": "SAMPLE",
+   "facts": [
+    "General salon knowledge. No claim about a real formula: this bottle does not exist."
+   ],
+   "facts_read": null,
+   "pictures": [
+    {
+     "file": "heat-protect-spray.webp",
+     "kind": "3D render made on this machine with three.js (_build/shop-render). No paid generation."
+    },
+    {
+     "file": "heat-protect-spray-close.webp",
+     "kind": "3D render made on this machine with three.js (_build/shop-render). No paid generation."
+    }
+   ],
+   "finance_row": "r-heat"
+  },
+  {
+   "id": "texture-spray",
+   "name": "Texture spray",
+   "brand": "Botanica",
+   "sku": "BT-ST-001",
+   "size": "200 ml",
+   "real_product": false,
+   "price": {
+    "value": 23,
+    "status": "SAMPLE: the salon has not given its retail prices"
+   },
+   "cost_stock_low_level": "SAMPLE",
+   "dose_per_use_ml": {
+    "value": 3,
+    "status": "SAMPLE estimate, used for cost per wash"
+   },
+   "size_source": "SAMPLE",
+   "facts": [
+    "General salon knowledge. No claim about a real formula: this bottle does not exist."
+   ],
+   "facts_read": null,
+   "pictures": [
+    {
+     "file": "texture-spray.webp",
+     "kind": "3D render made on this machine with three.js (_build/shop-render). No paid generation."
+    },
+    {
+     "file": "texture-spray-close.webp",
+     "kind": "3D render made on this machine with three.js (_build/shop-render). No paid generation."
+    }
+   ],
+   "finance_row": "r-tex"
+  },
+  {
+   "id": "bond-repair-kit",
+   "name": "Bond repair home kit",
+   "brand": "Botanica",
+   "sku": "BT-KT-001",
+   "size": "3 x 100 ml",
+   "real_product": false,
+   "price": {
+    "value": 45,
+    "status": "SAMPLE: the salon has not given its retail prices"
+   },
+   "cost_stock_low_level": "SAMPLE",
+   "dose_per_use_ml": {
+    "value": 25,
+    "status": "SAMPLE estimate, used for cost per wash"
+   },
+   "size_source": "SAMPLE",
+   "facts": [
+    "General salon knowledge. No claim about a real formula: this bottle does not exist."
+   ],
+   "facts_read": null,
+   "pictures": [
+    {
+     "file": "bond-repair-kit.webp",
+     "kind": "3D render made on this machine with three.js (_build/shop-render). No paid generation."
+    },
+    {
+     "file": "bond-repair-kit-close.webp",
+     "kind": "3D render made on this machine with three.js (_build/shop-render). No paid generation."
+    }
+   ],
+   "finance_row": "r-bond"
+  },
+  {
+   "id": "keeping-it-blonde",
+   "name": "Keeping it blonde",
+   "kind": "digital, PDF guide",
+   "real_product": false,
+   "status": "SAMPLE written for this demo. Marked as a sample on the product page, on the cover page and last page of the PDF, and in the owner's list. Not checked by the salon.",
+   "price": {
+    "value": 9,
+    "status": "SAMPLE"
+   },
+   "files": [
+    "files/keeping-it-blonde-1.0.pdf",
+    "guide-page-1..5.webp",
+    "guide-cover.webp"
+   ],
+   "made_with": "_build/shop-guide (HTML printed to PDF on this machine)",
+   "facts": [
+    "General salon home care, same knowledge as the product pages"
+   ]
+  }
+ ],
+ "digital_terms": {
+  "withdrawal_right": "The buyer agrees before the download starts: https://www.ccpc.ie/information-for-businesses/selling-goods-and-services/selling-digital-content-or-services (read 22 Dec 2026)",
+  "vat_on_downloads": "NOT CONFIRMED. Set to the standard rate; the accountant decides, also for buyers outside Ireland."
+ }
+}

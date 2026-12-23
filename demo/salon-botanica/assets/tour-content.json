@@ -1,0 +1,148 @@
+{
+  "_help": "Texts for the guided tours. Edit freely: keep each 'text' to one or two short lines. 'target' is the part of the page to light up (a CSS selector; a step is skipped when it is not on the page). 'hint' is the small animation: tap, drag, type or none. 'try' makes the person do it before moving on: {\"dom\": selector that appears}, {\"click\": selector}, {\"change\": selector} or {\"toast\": words in the confirmation}. 'area' + 'action' hide a step from roles that cannot use it (calendar, clients, finance, payments, inbox, content, notify, members, analytics, settings, staff, courses).",
+  "owner": {
+    "dashboard#overview": { "title": "Your overview", "steps": [
+      { "target": ".dash-side .desk-nav, .desk-more", "title": "Everything has a place", "text": "Pages that belong together share one group, with a line that says what each is for.", "hint": "none" },
+      { "target": ".desk-find, .desk-menu", "title": "What do you want to do?", "text": "Type it in your own words, such as 'add a discount', and go straight there.", "hint": "type" },
+      { "target": ".ov-hello", "title": "Your day in one line", "text": "How many clients, when it gets busy and who is off. It updates as bookings come in.", "hint": "none" },
+      { "target": ".fx-today", "title": "Today at the salon", "text": "The Swords weather, how busy the day is, who is busiest and the next free slot to offer a caller.", "hint": "none" },
+      { "target": ".ov-stats", "title": "Today at a glance", "text": "Bookings, this week's estimate, chair time and no-shows.", "hint": "none" },
+      { "target": ".ov-floor", "title": "The salon floor", "text": "One chair per stylist. A lit lamp means someone is in the chair. Tap a chair to open that booking.", "hint": "tap", "try": { "dom": "#modal[open]" }, "tryLabel": "Tap any chair", "area": "calendar", "action": "view" },
+      { "target": ".ov-vine-wrap", "title": "The day, growing", "text": "Every leaf is a booking, coloured by service. Tap one to open it.", "hint": "tap", "area": "calendar", "action": "view" },
+      { "target": ".ov-cards", "title": "Arriving next", "text": "Who is due in. Tap a card to check the details or mark them arrived.", "hint": "tap", "area": "calendar", "action": "view" },
+      { "target": "#ovTasks", "title": "My tasks", "text": "Jobs the owner gave you. Tick them off when done.", "hint": "tap" },
+      { "target": "#ovMonth", "title": "This month", "text": "Clients, bookings and who worked most. Pick another month at the top right.", "hint": "none" },
+      { "target": ".desk-theme", "title": "Light or dark", "text": "Switch the look whenever you like. Your choice is saved for you.", "hint": "tap" },
+      { "target": ".tr-help", "title": "Help is always here", "text": "Press ? on any page to replay its short tour.", "hint": "tap" }
+    ]},
+    "dashboard#calendar": { "title": "The diary", "steps": [
+      { "target": ".cal-bar", "title": "Day or week", "text": "Switch views, move between days or jump to a date.", "hint": "tap", "area": "calendar", "action": "view" },
+      { "target": ".cal-wrap", "title": "Drag to move a booking", "text": "Drag a booking to another time or stylist. Clashes and hours are checked for you.", "hint": "drag", "try": { "toast": "Moved to" }, "tryLabel": "Drag any booking", "area": "calendar", "action": "edit" },
+      { "target": "[data-act=new-booking]", "title": "New booking", "text": "Add a phone or walk-in booking here, or tap an empty slot.", "hint": "tap", "try": { "dom": "#modal[open]" }, "tryLabel": "Open a new booking", "area": "calendar", "action": "edit" }
+    ]},
+    "dashboard#staff": { "title": "Your team", "steps": [
+      { "target": ".staff-grid", "title": "Your team", "text": "Each stylist, their role, days and the services they do.", "hint": "none", "area": "staff", "action": "view" },
+      { "target": ".staff-card label.dbtn", "title": "Add a photo", "text": "A shoulders-up photo shows on the site, the booking page and the salon floor.", "hint": "tap", "try": { "toast": "Photo saved" }, "tryLabel": "Upload a photo", "area": "staff", "action": "edit" },
+      { "target": ".rc-panel", "title": "Who gets recommended", "text": "Boost, lower or pause a stylist, pick by service, and see who a client would be offered right now.", "hint": "none", "area": "settings", "action": "view" },
+      { "target": ".sm-media", "title": "Welcome and help clips", "text": "Add a short welcome clip and a 'how I can help you' clip for each person. Clients see them when they choose a stylist.", "hint": "tap", "area": "staff", "action": "view" },
+      { "target": "[data-act=edit-staff]", "title": "Hours and services", "text": "Set working days and what each person does. Bookings follow this.", "hint": "tap", "area": "staff", "action": "edit" }
+    ]},
+    "dashboard#services": { "title": "Services & prices", "steps": [
+      { "target": "#view .panel", "title": "Your menu", "text": "Every service, how long it takes and its 'from' price.", "hint": "none", "area": "settings", "action": "view" },
+      { "target": "[data-f=price]", "title": "Change a price", "text": "Type a new price. It saves at once and the booking page shows it.", "hint": "type", "try": { "toast": "Saved" }, "tryLabel": "Change any price", "area": "settings", "action": "edit" }
+    ]},
+    "dashboard#settings": { "title": "Settings", "steps": [
+      { "target": "[data-act=save-hours]", "title": "Opening hours", "text": "Set the days and hours the salon is open, then save.", "hint": "tap", "area": "settings", "action": "edit" },
+      { "target": "#sndPanel", "title": "Sounds", "text": "Pick a sound for each event and who hears it. Lock the ones that must stay on.", "hint": "none", "area": "settings", "action": "edit" },
+      { "target": "[data-snd-sim]", "title": "Hear it", "text": "Press Simulate to hear how a new booking sounds.", "hint": "tap", "try": { "click": "[data-snd-sim]" }, "tryLabel": "Press Simulate", "area": "settings", "action": "edit" }
+    ]},
+    "dashboard#clients": { "title": "Clients", "steps": [
+      { "target": "#cq", "title": "Find anyone fast", "text": "Search by name, phone or email.", "hint": "type", "area": "clients", "action": "view" },
+      { "target": ".client-list", "title": "Your client list", "text": "Tap a name to see their visits, spend and notes.", "hint": "tap", "try": { "click": "[data-act=pick-client]" }, "tryLabel": "Tap any client", "area": "clients", "action": "view" },
+      { "target": "#clForm", "title": "Notes that matter", "text": "Keep colour formulas and allergies here. Only tick marketing if they said yes.", "hint": "none", "area": "clients", "action": "edit" }
+    ]},
+    "editor": { "title": "Website editor", "steps": [
+      { "target": "#view", "title": "Change your website", "text": "Texts, photos, prices and sections of the public site, edited here.", "hint": "none", "area": "content", "action": "view" },
+      { "target": ".ce-seg", "title": "Pick what to edit", "text": "Choose a page or section; the preview shows what clients will see.", "hint": "tap", "area": "content", "action": "edit" },
+      { "target": "#viewTools", "title": "Save or publish", "text": "Changes stay a draft until you publish them. Nothing goes live by itself.", "hint": "tap", "area": "content", "action": "edit" }
+    ]},
+    "offers#discounts": { "title": "Discounts", "steps": [
+      { "target": ".di-list", "title": "Your discounts", "text": "Every offer, when it runs and which services it covers.", "hint": "none", "area": "members", "action": "view" },
+      { "target": ".di-set", "title": "Set one up", "text": "Choose the services, the amount and the dates. Clients see the old and new price.", "hint": "tap", "area": "members", "action": "edit" },
+      { "target": ".di-prev", "title": "Before and after", "text": "This is how the price shows on the site. You can hide the old price if you prefer.", "hint": "none", "area": "members", "action": "view" },
+      { "target": "#viewTools", "title": "New discount", "text": "Start a new offer here.", "hint": "tap", "area": "members", "action": "edit" }
+    ]},
+    "offers": { "title": "Offers", "steps": [
+      { "target": "#view", "title": "Every offer in one place", "text": "Seasonal, custom and member offers, discounts and vouchers live here.", "hint": "none", "area": "members", "action": "view" },
+      { "target": "#viewTools", "title": "Make an offer", "text": "Start a new offer for any reason, not only a season. Clients see the old and new price.", "hint": "tap", "area": "members", "action": "edit" }
+    ]},
+    "popups": {"title": "Popups", "steps": [
+      {"target": "#view", "title": "Every popup in one place", "text": "Each card shows how the popup looks now and whether it is on.", "hint": "none", "area": "members", "action": "view"},
+      {"target": "#viewTools", "title": "Make your own", "text": "Pick a design or add your picture. You see it before clients do.", "hint": "tap", "area": "members", "action": "edit"}
+    ]},
+    "smartprice": {"title": "Smart pricing", "steps": [
+      {"target": "#view", "title": "What each price leaves you", "text": "Every price, minus VAT, pay, product and chair time. Sample figures are marked.", "hint": "none", "area": "finance", "action": "view"}
+    ]},
+    "products": { "title": "Shop", "steps": [
+      { "target": "#view", "title": "Your products", "text": "Each product, its stock and its own page on the site.", "hint": "none", "area": "content", "action": "view" },
+      { "target": "#viewTools", "title": "Add products", "text": "Add one product, or several at once, with photos and a short description.", "hint": "tap", "area": "content", "action": "edit" }
+    ]},
+    "courses-admin": { "title": "Academy", "steps": [
+      { "target": "#view", "title": "Your courses", "text": "Courses, dates, students and models, managed here.", "hint": "none", "area": "courses", "action": "view" },
+      { "target": "#viewTools", "title": "Add a course", "text": "Upload a course or a download, set the dates and seats.", "hint": "tap", "area": "courses", "action": "edit" }
+    ]},
+    "crm": { "title": "Clients", "steps": [
+      { "target": ".client-list", "title": "Every client", "text": "Search by name, phone or code. VIP, regular, new, at risk and lost are worked out for you.", "hint": "tap", "area": "clients", "action": "view" },
+      { "target": ".c360", "title": "Client story", "text": "Visits, spend, colour notes, patch test and what to offer next, in one place.", "hint": "none", "area": "clients", "action": "view" },
+      { "target": "#deskArea .da-tabs", "title": "More about clients", "text": "Labels and follow-ups, members and reviews are one tap away.", "hint": "none", "area": "clients", "action": "view" }
+    ]},
+    "finance": { "title": "Money", "steps": [
+      { "target": "#viewTools", "title": "Open the till", "text": "Check clients out, take card or cash, and print or send the receipt.", "hint": "tap", "area": "finance", "action": "edit" },
+      { "target": "#view", "title": "Your numbers", "text": "Takings, VAT to pay, vouchers and stock that needs ordering.", "hint": "none", "area": "finance", "action": "view" },
+      { "target": "#deskArea .da-secs", "title": "Everything money", "text": "Invoices, costs, VAT, staff pay and the accountant export.", "hint": "none", "area": "finance", "action": "view" }
+    ]},
+    "inbox": { "title": "Messages", "steps": [
+      { "target": ".ib-r", "title": "One inbox", "text": "Instagram, Facebook, WhatsApp, TikTok, reviews and email together.", "hint": "tap", "try": { "click": ".ib-r" }, "tryLabel": "Open a message", "area": "inbox", "action": "view" },
+      { "target": "#ibAcc", "title": "One account at a time", "text": "Pick an account to see only its messages, or keep All accounts.", "hint": "tap", "area": "inbox", "action": "view" },
+      { "target": "#viewTools", "title": "Replies stay yours", "text": "Replies are drafted for you. Nothing is sent until you press send.", "hint": "none", "area": "inbox", "action": "edit" }
+    ]},
+    "inbox#connections": { "title": "Connected accounts", "steps": [
+      { "target": ".so-cards", "title": "Your accounts", "text": "Each connected account, what it may do and when it last brought something in.", "hint": "none", "area": "inbox", "action": "view" },
+      { "target": ".so-card", "title": "Connect or check one", "text": "Open an account to connect it, see its permissions or disconnect it.", "hint": "tap", "area": "inbox", "action": "edit" },
+      { "target": "[data-soc=pauseall-on], [data-soc=pauseall-off]", "title": "Pause everything", "text": "One button stops all sending from every account. Only the owner can switch it back on.", "hint": "tap", "area": "inbox", "action": "edit" }
+    ]},
+
+    "content": { "title": "Posts", "steps": [
+      { "target": "#view", "title": "Your content calendar", "text": "Posts per platform with captions and ready replies.", "hint": "none", "area": "content", "action": "view" },
+      { "target": "#viewTools", "title": "Plan a post", "text": "Add a post, then send it for approval.", "hint": "tap", "area": "content", "action": "edit" }
+    ]},
+    "notify": { "title": "To send", "steps": [
+      { "target": "#ntTabs", "title": "Messages to clients", "text": "Late clients, reminders and broadcasts wait here for your OK.", "hint": "tap", "area": "notify", "action": "view" },
+      { "target": "#ntView .nt-item", "title": "Approve, edit or skip", "text": "Read the draft, change a word, then send it from your own phone or email.", "hint": "tap", "area": "notify", "action": "approve" }
+    ]},
+    "payments": { "title": "Payments", "steps": [
+      { "target": "#view", "title": "Take payments your way", "text": "Connect the card provider you already use. Deposits, links and vouchers run through it.", "hint": "none", "area": "payments", "action": "view" },
+      { "target": "#deskArea .da-secs", "title": "Deposits & refunds", "text": "Set deposit rules and refund a payment. Refunds need a manager or the owner.", "hint": "none", "area": "payments", "action": "approve" }
+    ]},
+    "members": { "title": "Members", "steps": [
+      { "target": "#view", "title": "Your members", "text": "Who joined, what they earned and how they came to you.", "hint": "none", "area": "members", "action": "view" },
+      { "target": "#deskArea .da-tabs", "title": "Reviews are next door", "text": "Add your Google review link and answer reviews under Reviews.", "hint": "tap", "area": "members", "action": "view" }
+    ]},
+    "analytics": { "title": "Results", "steps": [
+      { "target": ".an-bar", "title": "Pick a period", "text": "Today, 7, 30 or 90 days, or your own dates.", "hint": "tap", "area": "analytics", "action": "view" },
+      { "target": ".an-kpis", "title": "The big numbers", "text": "Tap a tile to change the chart below.", "hint": "tap", "area": "analytics", "action": "view" }
+    ]},
+    "access": { "title": "Team & access", "steps": [
+      { "target": "#people", "title": "Who has access", "text": "Invite people and pick their role. Each person signs in with their own account.", "hint": "type", "area": "settings", "action": "view" },
+      { "target": "#roles", "title": "Roles", "text": "See what each role can view, edit or approve, or build your own role.", "hint": "none", "area": "settings", "action": "view" },
+      { "target": "#tasks", "title": "Give someone a job", "text": "Assign a task with a due date. It shows on their overview.", "hint": "type", "area": "settings", "action": "view" }
+    ]}
+  },
+  "checklist": {
+    "title": "Get your salon ready",
+    "done": "Your salon is ready. Nice work.",
+    "items": [
+      { "id": "photos", "label": "Add team photos", "href": "dashboard.html#staff", "tour": "dashboard#staff" },
+      { "id": "hours", "label": "Set opening hours", "href": "dashboard.html#settings", "tour": "dashboard#settings" },
+      { "id": "payments", "label": "Connect payments", "href": "payments.html", "tour": "payments" },
+      { "id": "deposit", "label": "Set a deposit rule", "href": "payments.html#rules", "tour": "payments" },
+      { "id": "review", "label": "Add your Google review link", "href": "popups.html#edit/review", "tour": "popups" },
+      { "id": "offer", "label": "Publish your first offer", "href": "offers.html#offers", "tour": "offers" },
+      { "id": "invite", "label": "Invite your staff", "href": "access.html#people", "tour": "access" },
+      { "id": "clips", "label": "Add welcome clips for your team", "href": "dashboard.html#staff", "tour": "dashboard#staff", "needs": "BotanicaStaffMedia" }
+    ]
+  },
+  "client": {
+    "book": { "title": "Booking in a minute", "steps": [
+      { "target": ".opt-list", "title": "Pick a service", "text": "Choose what you would like. Prices are 'from' prices.", "hint": "tap", "try": { "change": "input[name=svc]" }, "tryLabel": "Pick one" },
+      { "target": ".opt-staff", "title": "Choose your stylist", "text": "Pick someone you know, or 'Any' for the first free time.", "hint": "tap", "try": { "change": "input[name=sty]" }, "tryLabel": "Pick a stylist", "wait": true },
+      { "target": "#slots", "title": "Pick a time", "text": "Free times only. Tap one that suits you.", "hint": "tap", "try": { "click": "#slots [data-time]" }, "tryLabel": "Tap a time", "wait": true },
+      { "target": "#detForm", "title": "Your details", "text": "Add your colour idea if you have one. If a deposit applies, you see it here first.", "hint": "type", "wait": true }
+    ]},
+    "account": { "title": "Your account", "steps": [
+      { "target": ".ac-last", "title": "Your last visit", "text": "What you had and who did it.", "hint": "none" },
+      { "target": ".ac-again", "title": "Book again", "text": "One tap books the same service with the same stylist.", "hint": "tap" },
+      { "target": ".ac-wallet", "title": "Your rewards", "text": "Credits and perks you have earned, ready to use.", "hint": "none" }
+    ]}
+  }
+}

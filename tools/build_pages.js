@@ -148,7 +148,7 @@ if (guideList.length) {
 }
 
 /* ---------- sitemap ---------- */
-let sm = fs.readFileSync('sitemap.xml', 'utf8').replace(/\s*<url><loc>https:\/\/mohamedothman\.site\/(services|work|guides)\/[^<]*<\/loc><lastmod>[^<]*<\/lastmod><\/url>/g, '');
+let sm = fs.readFileSync('sitemap.xml', 'utf8').replace(/\s*<url><loc>https:\/\/mohamedothman\.site\/(services|work(?!\/(?:websites|salon-botanica|osom)\/)|guides)\/[^<]*<\/loc><lastmod>[^<]*<\/lastmod><\/url>/g, '');
 sm = sm.replace('</urlset>', written.map(u => `  <url><loc>${S + u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n') + '\n</urlset>');
 fs.writeFileSync('sitemap.xml', sm);
 fs.writeFileSync('_drafts/built.json', JSON.stringify(written, null, 1));

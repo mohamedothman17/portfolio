@@ -1,0 +1,13 @@
+{
+  "_help": "Owner pages and scripts added by later builds. Set one to true once its file exists: the sidebar lists the page (editor, discounts); the Staff view loads assets/staff-media.js (staff-media) and assets/recommend.js (recommend).",
+  "editor": true,
+  "discounts": true,
+  "staff-media": true,
+  "recommend": true,
+  "products": true,
+  "courses-admin": true,
+  "offers": true,
+  "popups": true,
+  "smart-pricing": true,
+  "tryon-settings": true
+}

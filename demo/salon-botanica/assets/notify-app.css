@@ -1,0 +1,32 @@
+/* Notification bell and panel (assets/notify-app.js). Scoped to nc- classes. */
+.nc-bell{position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer}
+.dash-top .nc-bell{margin-left:auto}
+.dash-mob .nc-bell{margin-left:auto;width:34px;height:34px}
+.nc-bell.nc-float{position:fixed;right:14px;top:calc(14px + env(safe-area-inset-top));z-index:60;background:#F7F4ED;color:#16201A;border:1px solid rgba(22,32,26,.2)}
+.nc-count{position:absolute;top:2px;right:0;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#B8893A;color:#16201A;font:600 11px/17px "Inter Tight",system-ui,sans-serif;text-align:center}
+.nc-bell:focus-visible,.nc-panel :focus-visible{outline:2px solid #B8893A;outline-offset:2px}
+.nc-panel{box-sizing:border-box;position:fixed;inset:0 0 0 auto;margin:0;width:min(400px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;padding:calc(16px + env(safe-area-inset-top)) 20px calc(16px + env(safe-area-inset-bottom));
+  border:0;border-left:1px solid rgba(22,32,26,.2);background:#F7F4ED;color:#16201A;font:400 15px/1.5 "Inter Tight",system-ui,sans-serif;text-align:left;overflow-y:auto;overscroll-behavior:contain}
+.nc-panel::backdrop{background:rgba(14,21,18,.45)}
+.nc-panel header{display:flex;justify-content:space-between;align-items:center}
+.nc-panel h2{margin:0;font:400 26px/1.2 Marcellus,Georgia,serif;color:#16201A;letter-spacing:0;text-transform:none}
+.nc-panel nav{display:flex;gap:20px;border-bottom:1px solid rgba(22,32,26,.16);margin:8px 0 10px}
+.nc-panel nav button,.nc-panel nav a{font:500 15px "Inter Tight",system-ui,sans-serif;background:none;border:0;border-bottom:2px solid transparent;padding:10px 0;color:#2F4A3A;cursor:pointer;text-decoration:none}
+.nc-panel nav [aria-pressed=true]{border-bottom-color:#B8893A;color:#16201A}
+.nc-panel ul{list-style:none;margin:0;padding:0}
+.nc-panel li{border-bottom:1px solid rgba(22,32,26,.12)}
+.nc-panel li a{display:block;padding:12px 0 12px 16px;color:#16201A;text-decoration:none;position:relative}
+.nc-panel li.new a::before{content:"";position:absolute;left:0;top:19px;width:8px;height:8px;border-radius:50%;background:#B8893A}
+.nc-panel li b,.nc-panel li span,.nc-panel li small{display:block}
+.nc-panel li b{font-weight:600}
+.nc-panel li small{color:#2F4A3A;font-size:12.5px}
+.nc-panel fieldset{border:0;border-bottom:1px solid rgba(22,32,26,.12);margin:0;padding:10px 0 14px}
+.nc-panel legend{padding:0;font:400 19px Marcellus,Georgia,serif;color:#16201A}
+.nc-panel label{display:flex;gap:10px;align-items:center;min-height:38px;color:#16201A;font:400 15px "Inter Tight",system-ui,sans-serif;text-transform:none;letter-spacing:0;margin:0}
+.nc-panel input[type=checkbox]{width:19px;height:19px;accent-color:#2F4A3A;flex:none;margin:0}
+.nc-panel input[type=time]{font:inherit;padding:6px 8px;border:1px solid rgba(22,32,26,.3);border-radius:4px;background:#fff;color:#16201A;width:auto}
+.nc-times{display:flex;gap:18px}
+.nc-phone{padding-top:14px}
+.nc-small{font-size:13px;color:#2F4A3A;margin:8px 0}
+.nc-empty{color:#2F4A3A}
+.nc-steps{margin:6px 0 10px;padding-left:20px;font-size:14px}

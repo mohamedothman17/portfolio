@@ -48,7 +48,8 @@ const N = s => `<bdi class="n" dir="ltr">${s}</bdi>`;
 
 /* ---------- copy: English is in the markup; Arabic is white professional Arabic ---------- */
 const T = { en:{}, ar:{
-  navCta:'ابدأ مشروعك', kicker:'مونتير للعلامات التجارية والوكالات وصنّاع المحتوى. مقيم في مصر بتوقيت القاهرة، وأعمل مع الخليج وأوروبا وأمريكا.',
+  navCta:'ابدأ مشروعك', webH:'وأصمم الموقع أيضاً.', webP:'حجز ومتجر ودورات ولوحة تحكم تديرها بنفسك. افتح المواقع وجرّبها.', web1s:'موقع تصوّري وأفلام', web1h:'صالون بوتانيكا، أيرلندا', web1p:'صالون لصبغ الشعر: حجز أونلاين، وتجربة اللون قبل الحجز، وأكاديمية، ومتجر، ولوحة تحكم لصاحبة الصالون. لم يُنفَّذ بتكليف من الصالون.', web2s:'منصتي الخاصة، تعمل الآن', web2h:'أوسوم', web2p:'البحث النفسي من السؤال إلى النتيجة، بالعربية والإنجليزية.', webMore:'كيف أبني المواقع',
+  kicker:'مونتير ومصمم مواقع للعلامات التجارية والوكالات وصنّاع المحتوى. مقيم في مصر بتوقيت القاهرة، وأعمل مع الخليج وأوروبا وأمريكا.',
   h1:'دفعت تكلفة التصوير والإعلان، فلا تخسر المشاهد في أول ثانيتين.',
   lede:'أُمنتج إعلانات العلامات التجارية وقصص كرة القدم وإعلانات الذكاء الاصطناعي، ليواصل الناس المشاهدة بعد الثواني الأولى. اختر من أنت، وتعرض الصفحة الأعمال الأقرب إليك أولاً.',
   whoL:'أنا هنا من أجل', pBrand:'علامة تجارية', pAgency:'وكالة', pCreator:'صانع محتوى', ctaBrief:'ابدأ مشروعك', ctaLab:'أوقف المونتاج',
@@ -149,7 +150,7 @@ const PKG_MAP = { pilot:{many:0}, sprint:{many:1}, ai:{what:2}, monthly:{many:2}
 
 /* ---------- brief options ---------- */
 const OPT = {
- what:{en:['Brand ad','Shorts or Reels','AI ad','Long video','Not sure yet'],ar:['إعلان لعلامة تجارية','شورتس أو ريلز','إعلان بالذكاء الاصطناعي','فيديو طويل','لم أحدد بعد']},
+ what:{en:['Brand ad','Shorts or Reels','AI ad','Long video','Not sure yet','A website'],ar:['إعلان لعلامة تجارية','شورتس أو ريلز','إعلان بالذكاء الاصطناعي','فيديو طويل','لم أحدد بعد','موقع']},
  many:{en:['One to start','4 to 8','Every month'],ar:['فيديو واحد للبداية','من 4 إلى 8','كل شهر']},
  when:{en:['This week','This month','Planning ahead'],ar:['هذا الأسبوع','هذا الشهر','لاحقاً']}
 };
@@ -187,8 +188,8 @@ function render(){
 
 /* ---------- ruler: scroll position as timecode (nothing timed or stored) ---------- */
 const secs = () => $$('section[data-seq]');
-const NAV = { en:{mute:'Edit off', selects:'Selects', first3:'First 3s', offer:'Offers', brief:'Brief', archive:'Archive'},
-  ar:{mute:'تفكيك المونتاج', selects:'المختارات', first3:'أول 3 ثوانٍ', offer:'الباقات', brief:'ملخص المشروع', archive:'الأرشيف'} };
+const NAV = { en:{mute:'Edit off', selects:'Selects', webs:'Websites', first3:'First 3s', offer:'Offers', brief:'Brief', archive:'Archive'},
+  ar:{mute:'تفكيك المونتاج', selects:'المختارات', webs:'المواقع', first3:'أول 3 ثوانٍ', offer:'الباقات', brief:'ملخص المشروع', archive:'الأرشيف'} };
 function buildRuler(){
   const r = $('#ruler'); r.querySelectorAll('.mark').forEach(m=>m.remove());
   const H = Math.max(1, document.documentElement.scrollHeight - innerHeight);

@@ -1,0 +1,33 @@
+/* "Your colour idea" (booking block, dashboard panel, client profile, try-on inspiration). Tokens come from site.css. */
+.cr-block{border:1px solid var(--line);border-radius:6px;background:var(--paper);padding:16px 16px 14px;display:grid;gap:10px}
+.cr-block h3{margin:0;font:700 14px var(--wide);font-stretch:125%;text-transform:uppercase;letter-spacing:.04em;color:var(--ink)}
+.cr-block .hint{font:400 12px var(--sans);text-transform:none;letter-spacing:0;color:var(--ink2)}
+.cr-block p{margin:4px 0 0}
+.cr-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cr-slot{aspect-ratio:1;border-radius:6px;border:1.5px dashed var(--sage);background:#fff;display:grid;place-items:center;text-align:center;font-size:12.5px;color:var(--ink2);position:relative;overflow:hidden;padding:0;cursor:pointer;min-height:44px}
+.cr-slot.has{border:0;cursor:default}.cr-slot img{width:100%;height:100%;object-fit:cover}
+.cr-slot b{font-size:22px;display:block;line-height:1}
+.cr-x{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(14,21,18,.72);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.cr-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cr-chip{border:1px solid var(--line);border-radius:99px;background:#fff;padding:9px 14px;font:500 13px var(--sans);color:var(--body);cursor:pointer;min-height:40px}
+.cr-chip[aria-pressed=true]{background:var(--sage-deep);border-color:var(--sage-deep);color:#fff}
+.cr-ai{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cr-brief{border-left:4px solid var(--brass);background:#fff;padding:12px 14px;border-radius:0 6px 6px 0;display:grid;gap:6px}
+.cr-brief textarea{width:100%;font:13px/1.5 var(--sans)}
+.cr-panel{border:1px solid var(--line);border-left:4px solid var(--brass);border-radius:0 6px 6px 0;background:var(--paper);padding:14px;margin:14px 0}
+.cr-panel h3{margin:0 0 8px;font:700 11px var(--tight);letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+.cr-ref{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.cr-ref img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;display:block}
+.cr-q{margin:8px 0;font-style:italic}
+.cr-tags{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.cr-tags span{background:var(--sage-deep);color:#fff;border-radius:99px;padding:3px 10px;font-size:12px}
+.cr-dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;border:1px solid var(--line)}
+.cr-panel details summary{cursor:pointer;font-weight:600;font-size:13px}
+.cr-panel pre{white-space:pre-wrap;font:13px/1.5 var(--sans);margin:8px 0 0}
+.cr-mini{display:flex;gap:8px;flex-wrap:wrap}.cr-mini figure{margin:0;width:92px;font-size:11px;color:var(--ink2)}
+.cr-mini img{width:92px;height:92px;object-fit:cover;border-radius:4px;display:block}
+/* try-on inspiration */
+.to-inspo{display:grid;gap:8px}
+.to-inspo .got{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--ink2)}
+.to-inspo .got img{width:56px;height:56px;border-radius:4px;object-fit:cover}
+.cr-block [hidden]{display:none!important}
+@media(min-width:700px){.cr-slots{grid-template-columns:repeat(3,minmax(0,160px))}}

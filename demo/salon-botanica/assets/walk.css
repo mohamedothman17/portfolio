@@ -1,0 +1,45 @@
+/* Walk-in hero + colour story: compositor-friendly scroll scrubbing (loaded after site.css, owns only these rules). */
+.walk-stage,.story-stage{contain:layout paint}
+.walk-stage canvas,.story-stage canvas{backface-visibility:hidden}
+.walk-intro,.walk-cue{will-change:opacity,transform}
+/* A backdrop-filter over a canvas that changes every frame re-blurs the whole haze area on every frame (the biggest
+   frame-time spike on the story). The haze keeps its soft radial darkening, just without the live blur. */
+.chap .haze{-webkit-backdrop-filter:none;backdrop-filter:none;-webkit-mask-image:none;mask-image:none;will-change:opacity;transition:opacity .5s ease;background:radial-gradient(closest-side,rgba(14,21,18,.74),rgba(14,21,18,.5) 50%,rgba(14,21,18,0))}
+/* the colour story pins for ~300vh of scroll (the section overlaps the walk by 100vh) */
+.story{height:400vh}
+.walk-stage canvas.ready,.story-stage canvas.ready{transition:opacity .5s ease-out}
+@media (prefers-reduced-motion:reduce){
+  .walk-stage canvas,.story-stage canvas{display:none}
+  .story{height:420vh}
+}
+
+/* ---------- foam edges (assets/media/foam/edge.webp: bone-coloured lather, solid body at the bottom, bubbles thinning upward) ---------- */
+.foam-edge{position:absolute;left:0;right:0;height:calc(var(--u)*115);pointer-events:none;z-index:6;contain:layout paint}
+.foam-edge i{position:absolute;left:-40px;right:-40px;top:0;bottom:0;background:url(media/foam/edge.webp) 0 0/auto 100% repeat-x;will-change:transform}
+.foam-edge .fe-f{opacity:.8}
+.foam-edge .fe-b{opacity:.25;background-size:auto 112%;background-position:380px 0;filter:none}
+/* story top: lather fringe rides over the end of the walk (the canvas lather continues underneath it) */
+.fe-story{top:calc(var(--u)*-89);z-index:6}
+.fe-story .fe-f,.fe-story .fe-b{background-position-y:0}
+/* bone sheet top: bubbles spill up over the film, solid bone below */
+.fe-sheet{top:calc(var(--u)*-89)}
+/* footer top: the same strip flipped, bubbles hang over the dark footer */
+.foot.has-foam{position:relative;padding-top:calc(48px + var(--u)*75)}
+.fe-foot{top:calc(var(--u)*-26);transform:scaleY(-1)}
+.sheet::before{display:none}
+@media (prefers-reduced-motion:reduce){.fe-story{display:none}.foam-edge i{will-change:auto}}
+/* "Our story" photo: rounding the img itself instead of overflow:hidden+radius on the .reveal wrapper removes the ~120 ms first-paint hitch (mask layer) */
+.story-card{overflow:visible;border-radius:0}
+.story-card img{border-radius:4px;display:block}
+
+/* living foam edges: the front layer glides sideways (compositor only, one tile per 90 s) and breathes; paused off screen */
+.foam-edge .fe-f{left:-40px;right:auto;width:calc(100% + var(--u)*920 + 80px);animation:feDrift 90s linear infinite,feBreath 7s ease-in-out infinite alternate;animation-play-state:paused}
+.foam-edge.live .fe-f{animation-play-state:running}
+@keyframes feDrift{to{translate:calc(var(--u)*-920) 0}}
+@keyframes feBreath{from{transform:translate3d(0,0,0) scaleY(1)}to{transform:translate3d(0,1.5px,0) scaleY(1.025)}}
+@media (prefers-reduced-motion:reduce){.foam-edge .fe-f{animation:none}}
+
+/* payoff still on the phone film: slow push on the held last frame (transition, so it reverses smoothly) */
+.walk-stage canvas{transition:opacity .4s,transform .8s ease-out}
+.walk-stage canvas.push{transform:scale(1.07);transition:opacity .4s,transform 16s cubic-bezier(.2,.6,.3,1)}
+@media (prefers-reduced-motion:reduce){.walk-stage canvas.push{transform:none}}

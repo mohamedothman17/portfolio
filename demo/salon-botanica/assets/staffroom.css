@@ -1,0 +1,27 @@
+:root{--paper:#F7F4ED;--ink:#16201A;--bone:#F1EEE6;--sage:#2F4A3A;--brass:#B8893A;--line:rgba(22,32,26,.15)}
+body.staff{margin:0;background:var(--bone);color:var(--ink);font:400 16px/1.55 "Inter Tight",system-ui,sans-serif}
+.staff h1,.staff h2,.staff h3{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0}
+.staff h1{font-size:30px}.staff h2{font-size:23px;margin:26px 0 10px}.staff h3{font-size:19px}
+.staff .sr-top{display:flex;align-items:center;gap:18px;padding:max(14px,env(safe-area-inset-top)) 18px 10px;max-width:720px;margin:0 auto}
+.sr-top a,.staff a{color:var(--sage)}
+.sr-main{max-width:720px;margin:0 auto;padding:0 18px calc(60px + env(safe-area-inset-bottom))}
+.sr-demo,.sr-small{font-size:13.5px;color:var(--sage)}
+.sr-tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);overflow-x:auto}
+.sr-tabs a{padding:10px 0;text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap}
+.sr-tabs a[aria-current]{border-color:var(--brass);color:var(--ink)}
+.sr-row{border-bottom:1px solid var(--line);padding:14px 0}
+.sr-row p{margin:4px 0}
+.staff label{display:block;font-size:14px;margin:10px 0 4px}
+.staff label.sr-check{display:flex;gap:10px;align-items:center}
+.staff input:not([type=checkbox]),.staff select,.staff textarea{box-sizing:border-box;width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid rgba(22,32,26,.3);border-radius:4px;padding:9px 10px;min-height:44px}
+.staff input[type=checkbox]{width:19px;height:19px;accent-color:var(--sage)}
+.sr-main button,.sr-btn{font:600 14.5px "Inter Tight",system-ui,sans-serif;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bone);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.sr-main button.line,.staff a.sr-btn.line{background:transparent;color:var(--ink);border-color:rgba(22,32,26,.3)}
+.staff a.sr-btn{color:var(--bone)}
+.sr-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.staff :focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.sr-draft{background:var(--paper);border-left:3px solid var(--brass);padding:10px 12px;margin:8px 0;font-size:14.5px}
+.sr-scroll{overflow-x:auto}
+.staff table{border-collapse:collapse;width:100%;font-size:14px}
+.staff th,.staff td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.staff .nc-bell{margin-left:auto}
