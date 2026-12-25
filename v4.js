@@ -7,6 +7,8 @@ let L = document.documentElement.lang === 'ar' ? 'ar' : 'en', persona = null, li
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const W = k => X.work.find(x => x.k === k);
 const AR_WORK = {
+ iforex:['iFOREX · إعلان تطبيق تداول','64 ثانية: المقدّم يتحدث والتطبيق يتحرك على هاتف ثلاثي الأبعاد، والمخططات والإشارات والرصيد تظهر مع كلامه.'],
+ leader:['مدرب قيادة · فيديو حديث مباشر','3 دقائق و19 ثانية من لقطة مكتب واحدة: نصوص ثلاثية الأبعاد وكولاج ومشاهد بالذكاء الاصطناعي، بنسختين عربية وإنجليزية.'],
  deepal:['ديبال G318 · إعلان سيارة','تصوير داخل السيارة والمعرض: المدى والمقصورة والقيادة، مع نصوص متحركة متناغمة مع الإيقاع.'],
  tesla:['Tesla · فكرة إعلان بالذكاء الاصطناعي','السيارة ترتفع وسط الدخان، ثم يبدأ المقدّم.'],
  lays:['Lay’s كأس العالم · فكرة إعلان بالذكاء الاصطناعي','المقدّم داخل ملاعب وجماهير مولّدة بالذكاء الاصطناعي، بإيقاع يقارب 69 قطعاً في الدقيقة.'],
@@ -59,7 +61,7 @@ const T = { en:{}, ar:{
   muteH:'أوقف المونتاج وشاهد الفرق.', muteP:'أربعة إعلانات حقيقية. أوقف أي مسار لترى اللقطات الخام التي وصلتني في اللحظة نفسها، بلا فلاتر أو خدع.',
   tV2:'الهوك والنص والجرافيك', tV1:'القص والإيقاع', layersL:'طبقات المونتاج العاملة', gotL:'ما وصلني', didL:'ما فعلته',
   fact:'وجدت <bdi dir="ltr">Facebook</bdi> مع <bdi dir="ltr">Nielsen</bdi> أن ما يصل إلى <bdi dir="ltr">47%</bdi> من قيمة الحملة المرئية يتحقق في أول ثلاث ثوانٍ.', factSrc:'المصدر: Meta',
-  selH:'مختاراتي.', selP:'ستة أعمال أبدأ بها: إعلانات حقيقية، ومشاهد بالذكاء الاصطناعي، ومؤثرات بصرية للسيارات، وموشن جرافيك. مرّر أو اضغط للتشغيل.',
+  selH:'مختاراتي.', selP:'تسعة أعمال أبدأ بها: إعلانات حقيقية، ومشاهد بالذكاء الاصطناعي، ومؤثرات بصرية للسيارات، وموشن جرافيك. مرّر أو اضغط للتشغيل.',
   proofH:'قناتان لصنّاع محتوى، بأرقام يوتيوب.', proofP:'الأرقام بجانب كلام صنّاع المحتوى أنفسهم. قراءة المشاهدات بين 20 و27 نوفمبر 2026، يوتيوب فقط.',
   lightH:'بساطة مقصودة: هندسة الانتباه.', lightP:'أكثر شورتين مشاهدةً في هذه الصفحة من أبسطها مونتاجاً. البساطة قرار: هنا سبب بساطة كل عمل، والآلية النفسية التي تُبقي المشاهد.',
   quizQ:'اختبار سريع: أي أسلوب أبقى مشاهدين أكثر بعد الثانية الثالثة؟', quizA:'انتقالات كثيفة ولقطات سريعة ومؤثرات ثلاثية الأبعاد في كل مكان', quizB:'مقدّم واحد ولوحة نقاط فارغة بثلاث خانات من أول إطار',
@@ -105,11 +107,9 @@ Object.assign(T.en, EN2); Object.assign(T.ar, AR2);
 const t = k => (T[L][k] ?? T.en[k] ?? k);
 
 /* ---------- curated by editing craft; persona re-wires monitor, selects and brief ---------- */
-const PLAY = { none:['deepal','tesla','lays','deliveroo','v10car','arsenal'], brand:['deepal','deliveroo','lays','aljazira','tesla','okx2'],
-  agency:['deepal','lays','arsenal','tesla','v10car','aljazira'], creator:['arsenal','kroos','barcavlog','legendstore','ronaldo','merengue'] };
-const SEL = { none:['deepal','deliveroo','lays','tesla','arsenal','v10car'], brand:['deepal','deliveroo','lays','tesla','okx2','aljazira'],
-  agency:['deepal','lays','arsenal','tesla','v10car','deliveroo'], creator:['arsenal','kroos','barcavlog','legendstore','ronaldo','merengue'] };
-const RANK = ['lays','arsenal','tesla','v10car','legendstore','deepal','barcavlog','ronaldo','kroos','merengue','madridtrip','aljazira','deliveroo','okx2','atleti','egypt','messispain','madrid','aiinterview','schoolsubjects','xabi','cola3d','colaletter','longform','reel5000','whatif','madridtitles','noonad','nooncard','okxanime','eyewa','noon','botim','lamine','katana','leagues','whoplayer','ronaldinho','rivaldokaka','greatest'];
+const PLAY = { none:['iforex','leader','deepal','tesla','lays','deliveroo','v10car','arsenal'], brand:['iforex','leader','deepal','deliveroo','lays','aljazira','tesla','okx2'], agency:['iforex','leader','deepal','lays','arsenal','tesla','v10car','aljazira'], creator:['iforex','leader','arsenal','kroos','barcavlog','legendstore','ronaldo','merengue'] };
+const SEL = { none:['iforex','leader','deepal','deliveroo','lays','tesla','arsenal','v10car','aljazira'], brand:['iforex','leader','deepal','deliveroo','lays','tesla','okx2','aljazira','v10car'], agency:['iforex','leader','deepal','lays','arsenal','tesla','v10car','deliveroo','aljazira'], creator:['iforex','leader','arsenal','kroos','barcavlog','legendstore','ronaldo','merengue','madridtrip'] };
+const RANK = ['iforex','leader','lays','arsenal','tesla','v10car','legendstore','deepal','barcavlog','ronaldo','kroos','merengue','madridtrip','aljazira','deliveroo','okx2','atleti','egypt','messispain','madrid','aiinterview','schoolsubjects','xabi','cola3d','colaletter','longform','reel5000','whatif','madridtitles','noonad','nooncard','okxanime','eyewa','noon','botim','lamine','katana','leagues','whoplayer','ronaldinho','rivaldokaka','greatest'];
 const AUTH = 100000; /* only authority metrics are shown on cards */
 const liveN = w => w && w.live ? +String(w.live.en).replace(/[^\d]/g,'') : 0;
 
@@ -357,7 +357,7 @@ const gLabel = g => g==='all' ? `${GL[L].all} (${N(X.work.length)})` : GL[L][g];
 const WHAT = { brand:0, aicars:2, football:1, anim:1, vlog:1 };
 /* real brand commercials, then AI concepts, first for brands, agencies and new visitors; creators see stories, vlogs and explainers first */
 const tier = w => persona==='creator' ? (['football','vlog','anim'].includes(w.c) ? 0 : 1)
-  : grpOf(w)==='brand' ? 0 : ['lays','tesla','v10car'].includes(w.k) ? 1 : 2;
+  : (grpOf(w)==='brand' || w.k==='leader') ? 0 : ['lays','tesla','v10car'].includes(w.k) ? 1 : 2;
 let F = 'all', lastK = null, toBrief = false, keepY = 0;
 const dlg = $('#archive');
 function buildGateway(){
